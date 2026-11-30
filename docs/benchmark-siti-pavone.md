@@ -1,194 +1,247 @@
-# Pavone S.A.S. — 10 riferimenti per il nuovo sito
+# Pavone S.A.S. — ricerca competitor e direzione dei 5 siti
 
-**Obiettivo:** raccogliere modelli reali da cui prendere ispirazione per riprogettare il sito di Pavone Articoli Tecnici. Non si tratta di copiare grafica o contenuti: analizziamo struttura, ricerca, catalogo, schede tecniche e funzioni commerciali da adattare all'identità e alle dimensioni di Pavone.
+**Aggiornato:** 30 novembre 2026  
+**Obiettivo:** progettare cinque esperienze front-end realmente differenti, ciascuna pensata per un pubblico specifico. Non cinque palette dello stesso template.
 
-Sito attuale: https://www.pavonearticolitecnici.it/
-
-## Sintesi: cosa vende Pavone
-
-Dal sito attuale emerge un distributore di forniture industriali e articoli tecnici: utensileria, antinfortunistica, materiali plastici e tecnici (Bachelite, Turcite, Adiprene), acciai, elementi normalizzati, alberi e bussole, O-ring e guarnizioni, antivibranti, pneumatica, sollevamento, saldatura, attrezzature e marchi professionali.
-
-## Impostazione fondamentale: un sito, due modalità
-
-Il sito deve avere un **menu di navigazione principale** e due modalità selezionabili in modo evidente, ad esempio con due voci sempre accessibili nell'intestazione:
-
-- **Vendita**
-- **Vista aziendale**
-
-Non sono due tipi di account e non sono un'area cliente e un pannello amministrativo. Sono due esperienze pubbliche, rivolte a esigenze diverse, all'interno dello stesso sito. Il passaggio da una modalità all'altra deve essere immediato e chiaro.
-
-### 1. Modalità Vendita
-
-È la modalità commerciale: l'utente entra perché deve trovare un prodotto, identificare un componente o chiedere un'offerta.
-
-Il menu di questa modalità può comprendere:
-- Catalogo prodotti e famiglie merceologiche.
-- Marchi.
-- Ricerca per nome, codice, marca e descrizione.
-- Materiali e componenti tecnici.
-- Schede prodotto con codici, caratteristiche, varianti, misure e documenti PDF, quando disponibili.
-- Richiedi preventivo e contatti commerciali.
-
-La homepage deve dare priorità alla ricerca, alle categorie più importanti, ai marchi e all'accesso rapido al commerciale. Il catalogo deve essere facile da esplorare anche per chi conosce solo il codice del prodotto.
-
-### 2. Modalità Vista aziendale
-
-È la modalità istituzionale: l'utente vuole conoscere Pavone, capire cosa fa, quali competenze offre e perché scegliere l'azienda.
-
-Il menu di questa modalità può comprendere:
-- Azienda e storia.
-- Chi siamo e competenze.
-- Settori serviti e applicazioni.
-- Servizi e supporto tecnico-commerciale.
-- Marchi e partner.
-- Contatti, sede e come raggiungerci.
-
-La homepage deve valorizzare identità, esperienza, affidabilità, persone, servizi e capacità di supportare il cliente. Non deve sembrare una seconda versione del catalogo.
-
-### Regole comuni alle due modalità
-
-- Il marchio Pavone e l'identità grafica restano coerenti.
-- Il selettore Vendita / Vista aziendale deve essere sempre riconoscibile.
-- Il menu e i contenuti principali cambiano in base alla modalità scelta.
-- I collegamenti tra le due modalità devono essere naturali: dalla scheda prodotto si può conoscere l'azienda; dalla pagina aziendale si può passare al catalogo.
-- Header, footer, contatti e stile devono mantenere continuità.
-- Prima si progetta e realizza l'esperienza front-end. Backend, database, gestione prodotti e integrazioni saranno valutati in una fase successiva.
+Sito aziendale: https://www.pavonearticolitecnici.it/
 
 ---
 
-## I 10 siti da studiare
+## 1. Punto di partenza: cosa vende davvero Pavone
 
-### 1. Verzolla — https://verzolla.com/
-**Tipo:** distributore di forniture industriali, riferimento italiano diretto.
+Dal sito aziendale risultano forniture industriali e articoli tecnici, materiali e semilavorati, utensileria, antinfortunistica, componenti per trasmissione, pneumatici/fluidici, guarnizioni e tenuta, sollevamento, attrezzature e prodotti di marchi professionali. L'azienda dichiara presenza sul territorio dal 1980 e supporto tecnico-commerciale.
 
-- Copre cuscinetti, movimento lineare, trasmissioni, oleodinamica, pneumatica e utensileria.
-- La suddivisione per grandi famiglie rende immediata la navigazione.
-- **Da prendere:** homepage per settori, accesso ai cataloghi, presentazione dei marchi e contatti delle sedi.
-- **Perché è utile a Pavone:** è uno dei riferimenti più vicini per ampiezza e natura dell'offerta.
+Riferimenti:
+- Sito e categorie Pavone: https://www.pavonearticolitecnici.it/ — https://www.pavonearticolitecnici.it/homepage
+- Presentazione aziendale: https://www.pavonearticolitecnici.it/l-azienda/azienda/chi-siamo/azienda
+- Fornitori e marchi: https://www.pavonearticolitecnici.it/links/azienda/fornitori/links-fornitori
 
-### 2. Capassi Group — https://www.capassi.it/
-**Tipo:** fornitore industriale con catalogo organizzato per famiglie.
+**Conseguenza progettuale:** Pavone non deve apparire come un semplice negozio di ferramenta. Può parlare a manutentori industriali, officine, artigiani, progettisti e — se l'assortimento viene confermato o ampliato — anche a maker, hobbisti e tecnici informatici/elettronici.
 
-- Organizza l'offerta in famiglie tecniche e accompagna la ricerca con codici, marchi e caratteristiche.
-- Propone una selezione guidata per aiutare chi non conosce il codice esatto.
-- **Da prendere:** ricerca per tipologia/marca/codice, schede di categoria, selezione guidata e gerarchia visiva.
-- **Perché è utile a Pavone:** può trasformare un catalogo ampio e disomogeneo in un percorso di ricerca semplice.
-
-### 3. MISUMI — https://it.misumi-ec.com/
-**Tipo:** e-commerce tecnico e componentistica configurabile.
-
-- Catalogo industriale molto ampio, componenti configurabili e disponibilità di dati CAD per molti articoli.
-- Percorso orientato alla specifica tecnica del componente.
-- **Da prendere:** filtri tecnici, tabelle dimensionali, varianti, documentazione scaricabile e ricerca precisa.
-- **Perché è utile a Pavone:** soprattutto per elementi normalizzati, alberi, bussole, staffaggi e materiali tecnici.
-
-### 4. Würth Italia — https://eshop.wuerth.it/it/
-**Tipo:** e-commerce professionale B2B.
-
-- Catalogo molto ampio, categorie professionali, prodotti correlati e strumenti per clienti aziendali.
-- Integra informazioni tecniche, gestione dell'account e modalità di consegna/ritiro.
-- **Da prendere:** scheda prodotto, prodotti correlati, navigazione per utilizzo e presentazione dei servizi B2B.
-- **Perché è utile a Pavone:** ottimo modello per utensileria, fissaggio, DPI e prodotti da officina.
-
-### 5. Hoffmann Group — https://www.hoffmann-group.com/IT/it/hoi/
-**Tipo:** specialista in utensili, metrologia e attrezzature industriali.
-
-- Catalogo strutturato, marchi, cataloghi digitali e collegamento tra consultazione e acquisto.
-- Le schede e i documenti supportano la scelta di prodotti professionali.
-- **Da prendere:** cataloghi sfogliabili, filtri per applicazione, schede tecniche, download e collegamento diretto al prodotto.
-- **Perché è utile a Pavone:** riferimento forte per utensileria, strumenti di misura, abrasivi, arredamento industriale e antinfortunistica.
-
-### 6. Manutan — https://www.manutan.it/
-**Tipo:** e-commerce B2B per aziende, officine e magazzini.
-
-- Navigazione per ambiente e necessità: officina, magazzino, sicurezza, imballaggio e forniture industriali.
-- Usa categorie visive, promozioni e cataloghi digitali.
-- **Da prendere:** homepage per ambienti di lavoro, immagini di categoria, promozioni e catalogo digitale.
-- **Perché è utile a Pavone:** può rendere più accessibili prodotti diversi anche a chi cerca una soluzione e non conosce il nome tecnico.
-
-### 7. Amazon Business — https://business.amazon.it/
-**Tipo:** marketplace e modello di esperienza d'acquisto.
-
-- Ricerca rapida, confronto tra alternative, recensioni, disponibilità e acquisti aziendali.
-- Funzioni B2B come gestione utenti, acquisti, fatture e richieste di preventivo.
-- **Da prendere:** barra di ricerca sempre evidente, filtri, ordinamento, confronto e semplicità del flusso.
-- **Da non copiare alla cieca:** la logica da marketplace generalista; Pavone deve mantenere consulenza tecnica e rapporto diretto con il cliente.
-
-### 8. Cuscinetti & Componenti — https://cuscinettiecomponenti.it/
-**Tipo:** e-commerce italiano specializzato in ricambi e componenti industriali.
-
-- Categorie molto dettagliate, ricerca per codice, marchi e supporto nell'identificazione del ricambio.
-- Comunica chiaramente consegna, disponibilità e assistenza.
-- **Da prendere:** ricerca per codice, tassonomia profonda, marchi partner, prodotti in evidenza e richiesta di aiuto per equivalenze.
-- **Perché è utile a Pavone:** è un riferimento concreto per cuscinetti, paraoli, O-ring, cinghie, bussole e trasmissioni.
-
-### 9. Friulana Cuscinetti — https://www.friulanacuscinetti.it/it/
-**Tipo:** fornitore industriale con shop e servizi su misura.
-
-- Combina prodotti standard, materiali tecnici e lavorazioni personalizzate.
-- Mette in evidenza servizi come taglio e lavorazioni su misura, oltre alle categorie tradizionali.
-- **Da prendere:** separazione tra prodotti a catalogo e lavorazioni/servizi, call to action per preventivi e presentazione dei materiali.
-- **Perché è utile a Pavone:** utile per valorizzare materiali come Bachelite, Turcite, Adiprene e semilavorati.
-
-### 10. ATTI Online Shop — https://shop.atti.it/
-**Tipo:** shop specializzato in automazione e trasmissione industriale.
-
-- Menu per famiglie tecniche: cinghie, cuscinetti, giunti, catene, attuatori, drives e pneumatica.
-- Il catalogo è organizzato in modo funzionale per il professionista.
-- **Da prendere:** menu categorie multilivello, organizzazione delle famiglie e presentazione dei marchi.
-- **Perché è utile a Pavone:** modello adatto a un catalogo tecnico ampio senza trasformare la homepage in un elenco confuso.
+Attenzione: la presenza di un segmento nel concept grafico non certifica che Pavone venda già ogni prodotto di quel segmento. In particolare elettronica, Arduino/Raspberry, componenti PC, networking e accessori IT sono una possibile estensione da validare con l'azienda prima di pubblicarli come catalogo reale.
 
 ---
 
-## Confronto rapido
+## 2. I cinque concept: pubblico, forma e funzione
 
-| Sito | Aspetto da studiare | Priorità per Pavone |
+Ogni sito mantiene il marchio Pavone e il selettore superiore **Sito 1–5**. All'interno di ogni sito ci sono esclusivamente due viste principali: **Business** e **Magazzino**. La stessa identità visiva resta coerente passando da una vista all'altra, ma cambia il contenuto.
+
+### Sito 1 — Industria e manutenzione
+
+**Pubblico:** responsabili manutenzione, buyer tecnici, capi reparto, produzione, impiantisti e officine industriali.
+
+**Bisogno:** trovare rapidamente il componente o il ricambio, identificare una famiglia tecnica e chiedere un'offerta senza perdere tempo.
+
+**Direzione visiva:** interfaccia da fornitore industriale contemporaneo. Griglia modulare, composizione asimmetrica, blocchi informativi, codici numerati, colori tecnici e accento arancio. Deve trasmettere precisione, affidabilità e velocità.
+
+**Business:** metodo di lavoro, supporto tecnico, continuità operativa, competenze e contatto commerciale.
+
+**Magazzino:** accesso immediato per famiglie, ricerca per codice/nome/marca, richieste rapide e schede tecniche.
+
+**Benchmark principali:** Verzolla, Capassi Group, RS, Würth, Hoffmann.
+
+### Sito 2 — Hobbisti e fai-da-te
+
+**Pubblico:** privati, appassionati di bricolage, maker domestici, modellisti e piccoli laboratori.
+
+**Bisogno:** capire cosa comprare anche senza conoscere il nome tecnico del prodotto. Ispirarsi, trovare il kit o l'attrezzo adatto, ricevere un consiglio.
+
+**Direzione visiva:** più calda, accessibile e giocosa. Forme arrotondate, card grandi, illustrazioni di oggetti e progetti, colori luminosi, testi semplici. Non deve sembrare un portale per uffici acquisti.
+
+**Business:** come Pavone può aiutare chi costruisce, ripara o organizza un piccolo laboratorio; consulenza e orientamento.
+
+**Magazzino:** percorsi per progetto/uso (riparare, tagliare, assemblare, organizzare il banco), kit e categorie spiegate in linguaggio semplice.
+
+**Benchmark principali:** Leroy Merlin, ToolShop Italia, Conrad.
+
+### Sito 3 — Maker, elettronica e IT
+
+**Pubblico:** maker, tecnici elettronici, installatori, sistemisti, laboratori digitali, scuole tecniche e piccoli integratori.
+
+**Bisogno:** trovare componenti e accessori identificati da codice e specifiche, organizzare un banco di lavoro, collegare hardware e accessori compatibili.
+
+**Direzione visiva:** laboratorio digitale, non e-commerce generico. Fondo scuro, griglia tecnica, tipografia monospazio, pannelli tipo terminale, tabelle specifiche e badge di compatibilità.
+
+**Business:** forniture per laboratori, installatori e tecnici; supporto nella selezione di attrezzature e materiali.
+
+**Magazzino:** ricerca per codice, produttore, interfaccia, tensione, dimensione e compatibilità; kit e accessori correlati.
+
+**Benchmark principali:** RS, TME, Robot Italy, Mouser, EMOC.
+
+**Da validare:** l'attuale sito Pavone non dimostra un catalogo strutturato di schede Arduino/Raspberry, componenti elettronici, computer, networking o hardware IT. Il concept serve a valutare un possibile nuovo pubblico e non va trasformato in una promessa commerciale senza conferma di assortimento, fornitori e competenze.
+
+### Sito 4 — Artigiani e officine
+
+**Pubblico:** artigiani, autoriparatori, installatori, manutentori, falegnami, fabbri e piccole imprese.
+
+**Bisogno:** trovare utensili, consumabili, accessori e attrezzature che servono nella giornata di lavoro; chiedere in modo diretto.
+
+**Direzione visiva:** officina concreta e materica. Fotografie ravvicinate di utensili e materiali, blocchi pieni, tipografia condensata, colori da segnaletica e pulsanti chiari. Mobile-first, leggibile anche sul banco di lavoro.
+
+**Business:** rapporto diretto, affidabilità, forniture ricorrenti e supporto pratico.
+
+**Magazzino:** navigazione per attività e luogo di lavoro (banco, aria compressa, sicurezza, organizzazione, taglio e finitura), oltre alle categorie tecniche.
+
+**Benchmark principali:** ToolShop Italia, Würth, Leroy Merlin, Manutan.
+
+### Sito 5 — Progettisti, ingegneri e uffici acquisti
+
+**Pubblico:** progettisti meccanici, uffici tecnici, ingegneri, buyer, responsabili qualità e responsabili di prodotto.
+
+**Bisogno:** verificare materiali, misure, caratteristiche, documenti e possibilità di fornitura prima di definire un componente.
+
+**Direzione visiva:** editoriale tecnico-premium. Molto spazio bianco, griglie rigorose, tipografia elegante, diagrammi e tabelle; niente decorazioni da ferramenta generalista.
+
+**Business:** competenze sui materiali, supporto alla selezione, capacità di reperimento e contatto tecnico.
+
+**Magazzino:** catalogo filtrabile per materiale, forma, dimensione, proprietà e documentazione; richiesta di offerta con allegato o specifica.
+
+**Benchmark principali:** MISUMI, Friulana Cuscinetti, Hoffmann, Capassi.
+
+---
+
+## 3. Ricerca competitor e cosa imparare
+
+I riferimenti sono divisi per funzione e pubblico. Alcuni sono concorrenti diretti o distributori affini, altri sono benchmark di esperienza utente per segmenti che Pavone potrebbe servire.
+
+### Distribuzione industriale e forniture B2B
+
+| Competitor / benchmark | Pubblico e punti forti | Cosa studiare |
 |---|---|---|
-| Verzolla | Struttura da distributore industriale | Molto alta |
-| Capassi | Ricerca guidata e famiglie tecniche | Molto alta |
-| MISUMI | Filtri e specifiche tecniche | Alta |
-| Würth | Schede prodotto e servizi B2B | Alta |
-| Hoffmann | Cataloghi, documenti e utensileria | Alta |
-| Manutan | Navigazione visuale per ambienti | Media |
-| Amazon Business | Usabilità e ricerca e-commerce | Alta |
-| Cuscinetti & Componenti | Codici, ricambi ed equivalenze | Molto alta |
-| Friulana Cuscinetti | Materiali e lavorazioni su misura | Alta |
-| ATTI Online Shop | Categorie tecniche multilivello | Alta |
+| [Verzolla](https://verzolla.com/) | Distributore industriale; famiglie tecniche e marchi | Architettura per famiglie, credibilità e servizi |
+| [Capassi Group](https://www.capassi.it/) | Forniture industriali e ricerca guidata | Percorsi di selezione e tassonomia |
+| [Würth Italia](https://eshop.wuerth.it/it/) | Artigiani, manutentori e aziende | Schede prodotto, servizi e riordino |
+| [Hoffmann Group](https://www.hoffmann-group.com/IT/it/hoi/) | Utensileria e metrologia professionale | Dati tecnici, cataloghi e documenti |
+| [Manutan](https://www.manutan.it/) | Aziende, magazzini e officine | Navigazione per ambiente e attività |
+| [ATTI Online Shop](https://shop.atti.it/) | Componenti per automazione e trasmissione | Categorie multilivello e famiglie |
+| [Cuscinetti & Componenti](https://cuscinettiecomponenti.it/) | Ricambi e componenti meccanici | Ricerca per codice, equivalenze e marchi |
+| [Friulana Cuscinetti](https://www.friulanacuscinetti.it/it/) | Componenti e materiali tecnici | Distinguere prodotto standard e lavorazione |
 
-## Direzione consigliata per il nuovo sito Pavone
+### Elettronica, maker e informatica
 
-Non sceglierei un unico modello. La soluzione migliore è una combinazione:
+| Competitor / benchmark | Pubblico e punti forti | Cosa studiare |
+|---|---|---|
+| [RS Italia](https://it.rs-online.com/web/) | Manutentori, progettisti, elettronica e automazione | Ricerca per codice costruttore, filtri e categorie trasversali |
+| [TME](https://www.tme.eu/it/) | Elettronica, embedded, IoT, automazione | Catalogo molto strutturato e ricerca per specifica |
+| [Robot Italy](https://robot-italy.com/collections/arduino) | Maker, robotica, Arduino e Raspberry Pi | Navigazione per schede, sensori, moduli e brand |
+| [Mouser](https://www.mouser.it/it/electronic-components/) | Progettisti elettronici e laboratori | Dati, documentazione, filtri e ricerca di componenti |
+| [EMOC](https://emoc.com/it/informatica-professionale) | IT professionale, workstation, networking e server | Segmentazione per infrastruttura e specifiche IT |
 
-1. **Struttura e credibilità:** Verzolla + Capassi.
-2. **Ricerca e navigazione:** Amazon Business + Cuscinetti & Componenti.
-3. **Schede e dati tecnici:** MISUMI + Hoffmann.
-4. **Presentazione visiva e cataloghi:** Manutan + Würth.
-5. **Materiali e richieste speciali:** Friulana Cuscinetti.
-6. **Gerarchia delle famiglie tecniche:** ATTI.
+**Indicazione:** il pubblico informatico può essere interessante, ma va distinto in due sottoinsiemi. Il tecnico IT compra rack, cablaggio, alimentazione, networking e accessori professionali; il gamer o assemblatore PC cerca CPU, GPU, RAM e periferiche. Sono mercati diversi. Non progettare un catalogo PC gaming senza aver prima verificato che Pavone voglia entrarci.
 
-### Funzioni e pagine da progettare nel front-end
+### Hobbisti, artigiani e fai-da-te
 
-- Selettore sempre visibile tra Vendita e Vista aziendale.
-- Menu dedicato e coerente per ciascuna modalità.
-- Homepage distinta per obiettivo: ricerca e catalogo nella modalità Vendita; identità, competenze e servizi nella Vista aziendale.
-- Ricerca e navigazione per categorie, sottocategorie, marchi e codici nella modalità Vendita.
-- Esempi di schede prodotto con caratteristiche, varianti, misure e documenti.
-- Richiesta preventivo e contatti commerciali come percorsi di conversione.
-- Pagine aziendali per storia, competenze, settori, servizi, marchi e contatti.
-- Collegamenti tra le due modalità per non creare due siti separati.
-- Layout responsive per desktop, tablet e smartphone.
+| Competitor / benchmark | Pubblico e punti forti | Cosa studiare |
+|---|---|---|
+| [Leroy Merlin](https://www.leroymerlin.it/) | Privati, hobbisti e artigiani | Ricerca per attività, guide e categorie visuali |
+| [ToolShop Italia](https://www.toolshopitalia.it/) | Privati e professionisti della ferramenta | Schede prodotto, promozioni e ampiezza assortimento |
+| [Conrad](https://www.conrad.it/) | Hobbisti, tecnici e professionisti | Passaggio tra hobby e uso professionale, guide e filtri |
+| [Amazon Business](https://business.amazon.it/) | Acquirenti aziendali | Ricerca rapida e confronto; non copiare il modello generalista |
 
-### Fasi suggerite
+### Cosa emerge dal confronto
 
-**Fase 1 — Progettazione e front-end:** definizione delle due modalità, menu, architettura delle pagine, identità visiva, homepage, catalogo dimostrativo e pagine aziendali con contenuti di esempio.
+1. **Il professionista cerca precisione:** codice, marca, dimensioni, scheda tecnica, disponibilità e richiesta d'offerta.
+2. **L'hobbista cerca orientamento:** immagini, casi d'uso, spiegazioni semplici, kit e guide.
+3. **Il maker cerca compatibilità:** specifiche, tensioni, interfacce, pinout, dimensioni e accessori.
+4. **L'artigiano cerca velocità:** categorie per lavoro, consumabili, utensili e contatto diretto.
+5. **Il progettista cerca documentazione:** materiali, tolleranze, proprietà, certificazioni e file tecnici.
 
-**Fase 2 — Backend, da definire successivamente:** solo dopo aver approvato struttura e interfaccia si valuteranno database, gestione prodotti e categorie, importazioni, documenti e richieste commerciali.
-
-**Fase 3 — Eventuale e-commerce:** prezzi, disponibilità, account aziendali, carrello, ordini e pagamenti, se richiesti dal modello commerciale.
-
-## Nota sulla ricerca
-
-I siti sono stati selezionati per affinità di settore o per specifiche funzionalità utili. Non tutti sono concorrenti diretti e non è stata effettuata un'analisi completa dei loro back-end, delle conversioni o dei risultati commerciali. I riferimenti servono come benchmark per progettare il nuovo sito.
+Un'unica homepage con cinque colori non risolve queste differenze. Devono cambiare layout, densità informativa, navigazione, contenuti, CTA e modalità di ricerca.
 
 ---
-Documento di lavoro — benchmark e impostazione iniziale del sito Pavone S.A.S.
+
+## 4. Matrice delle esperienze
+
+| Elemento | Industria | Hobbisti | Maker / IT | Artigiani | Progettisti |
+|---|---|---|---|---|---|
+| Forma | Griglia modulare | Card arrotondate | Terminale / dashboard | Officina fotografica | Editoriale tecnico |
+| Colore | Grafite e arancio | Caldo e luminoso | Antracite e verde digitale | Verde officina e terracotta | Avorio e oliva / rame |
+| Linguaggio | Tecnico e sintetico | Semplice e incoraggiante | Tecnico e preciso | Diretto e pratico | Professionale e documentale |
+| Ricerca | Codice, marca, famiglia | Uso e progetto | Codice e specifiche | Attività e attrezzo | Materiale e proprietà |
+| Scheda | Dati e ricambio | Foto e spiegazione | Compatibilità e pinout | Uso e accessori | Tabelle e documenti |
+| Conversione | Richiedi offerta | Chiedi consiglio | Verifica compatibilità | Contatta il banco | Invia specifica |
+
+---
+
+## 5. Funzioni da prevedere nel front-end
+
+### Comuni a tutti e cinque i siti
+- Selettore superiore Sito 1–5.
+- Due sole voci interne: Business e Magazzino.
+- Identità coerente tra le due viste del singolo concept.
+- Contatti e richieste via email nel prototipo.
+- Responsive, navigazione da tastiera e contrasto adeguato.
+- Dati dimostrativi chiaramente distinguibili da disponibilità e prezzi reali.
+
+### Funzioni differenziate
+- **Industria:** ricerca codice/marca, schede tecniche, richieste multiple e ricambi equivalenti.
+- **Hobbisti:** guide, progetti, kit e percorsi per livello di esperienza.
+- **Maker/IT:** filtri per specifiche, compatibilità, produttore e accessori correlati.
+- **Artigiani:** ricerca per attività, consumabili, attrezzi più richiesti e contatto rapido.
+- **Progettisti:** filtri materiali/dimensioni, download documenti, richiesta di preventivo con specifica.
+
+### Regole di contenuto
+- Non mostrare prezzi, disponibilità, marchi o certificazioni inventati.
+- Non dichiarare che una categoria è in stock se il dato non arriva dal magazzino.
+- Non pubblicare componenti elettronici o IT come assortimento reale prima di una conferma commerciale.
+- Usare fotografie autentiche dei prodotti e dell'azienda quando disponibili; evitare immagini stock generiche come sostituto del catalogo.
+- Ogni categoria deve avere una descrizione che aiuti il pubblico a capire cosa troverà.
+
+---
+
+## 6. Roadmap consigliata
+
+**Step 1 — Validazione dei pubblici:** confermare quali segmenti Pavone vuole davvero servire e quali prodotti può fornire.
+
+**Step 2 — Scelta della direzione:** confrontare i cinque prototipi, non solo il colore: layout, gerarchia, navigazione, schede e percorso di richiesta.
+
+**Step 3 — Contenuti reali:** selezionare categorie, marchi, foto, cataloghi PDF e schede tecniche effettivamente disponibili.
+
+**Step 4 — Front-end definitivo:** realizzare catalogo navigabile, ricerca e schede prodotto con dati di esempio approvati.
+
+**Step 5 — Backend successivo:** solo dopo approvazione del front-end, definire database, importazione prodotti, stock, prezzi, richieste e-commerce o preventivi.
+
+---
+
+## 7. Stato dei prototipi nella repo
+
+| File | Concept |
+|---|---|
+| [index.html](../index.html) | Industria e manutenzione |
+| [modello-02.html](../modello-02.html) | Hobbisti e fai-da-te |
+| [modello-03.html](../modello-03.html) | Maker, elettronica e IT |
+| [modello-04.html](../modello-04.html) | Artigiani e officine |
+| [modello-05.html](../modello-05.html) | Progettisti e uffici tecnici |
+
+I prototipi sono esperienze dimostrative front-end, non un e-commerce operativo. I cataloghi sono esempi concettuali; in particolare il segmento maker/IT deve essere validato.
+
+---
+
+## 8. Fonti consultate
+
+Le pagine sono state consultate il 30 novembre 2026 per verificare categorie, pubblico dichiarato e funzioni visibili. I siti possono cambiare nel tempo.
+
+- Pavone — https://www.pavonearticolitecnici.it/
+- Pavone, azienda — https://www.pavonearticolitecnici.it/l-azienda/azienda/chi-siamo/azienda
+- Pavone, fornitori — https://www.pavonearticolitecnici.it/links/azienda/fornitori/links-fornitori
+- RS Italia — https://it.rs-online.com/web/
+- TME — https://www.tme.eu/it/
+- Robot Italy — https://robot-italy.com/collections/arduino
+- Mouser — https://www.mouser.it/it/electronic-components/
+- EMOC — https://emoc.com/it/informatica-professionale
+- Leroy Merlin — https://www.leroymerlin.it/
+- ToolShop Italia — https://www.toolshopitalia.it/
+- Conrad — https://www.conrad.it/
+- Verzolla — https://verzolla.com/
+- Capassi Group — https://www.capassi.it/
+- Würth — https://eshop.wuerth.it/it/
+- Hoffmann — https://www.hoffmann-group.com/IT/it/hoi/
+- Manutan — https://www.manutan.it/
+- MISUMI — https://it.misumi-ec.com/
+- Cuscinetti & Componenti — https://cuscinettiecomponenti.it/
+- Friulana Cuscinetti — https://www.friulanacuscinetti.it/it/
+- ATTI — https://shop.atti.it/
+
+---
+
+Documento di lavoro — ricerca competitor e concept UX per Pavone S.A.S.

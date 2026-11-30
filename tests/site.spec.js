@@ -19,7 +19,6 @@ for (const site of sites) {
       expect(response && response.ok()).toBeTruthy();
       await expect(page.locator('[data-tab="business"]')).toBeVisible();
       await expect(page.locator('[data-tab="warehouse"]')).toBeVisible();
-
       await page.locator('[data-tab="warehouse"]').click();
       await expect(page.locator('body')).toHaveAttribute('data-view', 'warehouse');
       await expect(page.locator('.inventory-explorer')).toBeVisible();
@@ -27,27 +26,22 @@ for (const site of sites) {
       await expect(page.locator('body')).toHaveAttribute('data-view', 'business');
       expect(errors).toEqual([]);
     });
-
     test('magazzino: 18 articoli, sei famiglie, ricerca e filtro funzionanti', async ({ page }) => {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`/${site.file}?view=warehouse`);
-
       const items = page.locator('[data-item]');
       await expect(items).toHaveCount(18);
       await expect(page.locator('[data-category-section]')).toHaveCount(6);
       await expect(page.locator('[data-search]')).toBeVisible();
       await expect(page.locator('[data-category-filter]')).toBeVisible();
-
       const firstTitle = (await items.first().locator('h4').innerText()).trim();
       await page.locator('[data-search]').fill(firstTitle);
       await expect(items.filter({ hasText: firstTitle })).toHaveCount(1);
       await expect(page.locator('[data-item]:visible')).toHaveCount(1);
       await expect(page.locator('[data-result-count]')).toContainText('1');
-
       await page.locator('[data-search]').fill('termine-che-non-esiste-qa');
       await expect(page.locator('[data-item]:visible')).toHaveCount(0);
-
       await page.locator('[data-search]').fill('');
       const filter = page.locator('[data-category-filter]');
       await filter.selectOption({ index: 1 });
@@ -56,32 +50,28 @@ for (const site of sites) {
       await expect(items.filter({ visible: true })).toHaveCount(18);
       expect(errors).toEqual([]);
     });
-
     test('ogni articolo mostra immagine e apre la scheda prodotto corretta', async ({ page }) => {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`/${site.file}?view=warehouse`);
       await expect(page.locator('.product-thumb')).toHaveCount(18);
       await expect(page.locator('.product-detail-link')).toHaveCount(18);
-
       const firstItem = page.locator('[data-item]').first();
       const expectedName = (await firstItem.locator('h4').innerText()).trim();
       const detailLink = firstItem.locator('.product-detail-link');
-      await expect(detailLink).toHaveAttribute('href', /prodotto\.html\?site=/);
+      await expect(detailLink).toHaveAttribute('href', /prodotto\\.html\\?site=/);
       await detailLink.click();
-
       await expect(page.locator('#name')).toHaveText(expectedName);
       await expect(page.locator('#photo')).toHaveAttribute('src', /^https:\/\//);
       await expect(page.locator('#description')).not.toBeEmpty();
       await expect(page.locator('#facts .fact')).toHaveCount(4);
       await expect(page.locator('#request')).toHaveAttribute('href', /^mailto:/);
       await expect(page.locator('#source')).toHaveAttribute('href', /^https:\/\//);
-      await expect(page.locator('#back')).toHaveAttribute('href', new RegExp(site.file.replace('.', '\\.')));
+      await expect(page.locator('#back')).toHaveAttribute('href', new RegExp(site.file.replace('.', '\\\\.')));
       expect(errors).toEqual([]);
     });
   });
 }
-
 test.describe('Modello 07 — flusso richiesta acquisti', () => {
   test('aggiunta articolo aggiorna il carrello e la richiesta email', async ({ page }) => {
     const errors = [];
@@ -94,21 +84,15 @@ test.describe('Modello 07 — flusso richiesta acquisti', () => {
     expect(errors).toEqual([]);
   });
 });
-
 for (const site of sites) {
   test(`responsive mobile ${site.id}: nessuno scroll orizzontale indesiderato`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/${site.file}?view=warehouse`);
     await expect(page.locator('.inventory-explorer')).toBeVisible();
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
-    }));
-    expect(dimensions.document, `overflow orizzontale: ${dimensions.document}px su viewport ${dimensions.viewport}px`)
-      .toBeLessThanOrEqual(dimensions.viewport + 2);
+    const dimensions = await page.evaluate(() => ({viewport: document.documentElement.clientWidth,document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)}));
+    expect(dimensions.document, `overflow orizzontale: ${dimensions.document}px su viewport ${dimensions.viewport}px`).toBeLessThanOrEqual(dimensions.viewport + 2);
   });
 }
-
 test('scheda prodotto gestisce i parametri e i link senza dati mancanti', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -121,8 +105,6 @@ test('scheda prodotto gestisce i parametri e i link senza dati mancanti', async 
   await expect(page.locator('#request')).toHaveAttribute('href', /^mailto:/);
   expect(errors).toEqual([]);
 });
-
-
 test.describe('Magazzino immersivo — concept 08', () => {
   test('landing magazzino carica immagini, reparti e navigazione', async ({ page }) => {
     const response = await page.goto('/magazzino.html');
@@ -136,59 +118,46 @@ test.describe('Magazzino immersivo — concept 08', () => {
     const broken = await page.locator('img').evaluateAll(imgs => imgs.filter(i => !i.complete || i.naturalWidth === 0).length);
     expect(broken).toBe(0);
   });
-
   test('mobile: magazzino leggibile senza overflow orizzontale', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/magazzino.html');
     await expect(page.locator('.hero')).toBeVisible();
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
-    }));
-    expect(dimensions.document, `overflow orizzontale: ${dimensions.document}px su viewport ${dimensions.viewport}px`)
-      .toBeLessThanOrEqual(dimensions.viewport + 2);
+    const dimensions = await page.evaluate(() => ({viewport: document.documentElement.clientWidth,document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)}));
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 2);
   });
 });
-
-
 test.describe('Concept 09 — Pavone Future Warehouse', () => {
-  test('sei scene 2D, SVG originali, GSAP e navigazione completa', async ({ page }) => {
+  test('magazzino immersivo: portone, corridoio, scaffali e reparti', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const response = await page.goto('/futuro.html');
     expect(response && response.ok()).toBeTruthy();
-    await expect(page).toHaveTitle(/PAVONE FUTURO/i);
+    await expect(page).toHaveTitle(/PAVONE FUTURO.*magazzino/i);
     await expect(page.locator('.concept-bar a')).toHaveCount(9);
     await expect(page.locator('.concept-bar a[aria-current="page"]')).toContainText('09 FUTURO');
-    await expect(page.locator('.scene')).toHaveCount(6);
-    await expect(page.locator('.van-wrap')).toBeVisible();
-    await expect(page.locator('.van-wrap .van')).toBeVisible();
-    await expect(page.locator('.mountains')).toHaveCount(2);
-    await expect(page.locator('.landscape-prop, .prop')).toHaveCount(4);
-    await expect(page.locator('.scene-copy')).toHaveCount(6);
-    await expect(page.locator('.families .family')).toHaveCount(6);
-    await expect(page.locator('.hero-van')).toBeVisible();
-    await expect(page.locator('.catalogue')).toBeVisible();
-    await expect(page.locator('.final a[href^="mailto:"]')).toBeVisible();
+    await expect(page.locator('.hero h1')).toContainText('MAGAZZINO');
+    await expect(page.locator('#doorLeaf')).toBeVisible();
+    await expect(page.locator('.warehouse-stage')).toBeVisible();
+    await expect(page.locator('.rack')).toHaveCount(2);
+    await expect(page.locator('.chapter')).toHaveCount(6);
+    await expect(page.locator('#forklift')).toBeVisible();
+    await expect(page.locator('#productCloseup')).toBeVisible();
+    await expect(page.locator('.dept')).toHaveCount(6);
     await expect(page.locator('script[src*="gsap.min.js"]')).toHaveCount(1);
     await expect(page.locator('script[src*="ScrollTrigger.min.js"]')).toHaveCount(1);
     await expect(page.locator('canvas')).toHaveCount(0);
-    for (const fraction of [0.12, 0.28, 0.48, 0.68, 0.88]) {
+    for (const fraction of [0.12,0.28,0.48,0.68,0.88]) {
       await page.evaluate(value => window.scrollTo(0, document.body.scrollHeight * value), fraction);
       await page.waitForTimeout(120);
     }
     expect(errors).toEqual([]);
   });
-
-  test('mobile: selettore, scene e catalogo senza overflow orizzontale', async ({ page }) => {
+  test('mobile: selettore, corsia e reparti senza overflow orizzontale', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/futuro.html');
     await expect(page.locator('.concept-bar')).toBeVisible();
-    await expect(page.locator('.scene')).toHaveCount(6);
-    const widths = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
-    }));
+    await expect(page.locator('.rack')).toHaveCount(2);
+    const widths = await page.evaluate(() => ({viewport: document.documentElement.clientWidth,page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)}));
     expect(widths.page).toBeLessThanOrEqual(widths.viewport + 2);
   });
 });

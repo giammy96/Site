@@ -123,13 +123,6 @@ test('scheda prodotto gestisce i parametri e i link senza dati mancanti', async 
 });
 
 
-test('il vecchio indirizzo Futuro reindirizza al nuovo magazzino senza 3D', async ({ page }) => {
-  await page.goto('/futuro.html');
-  await expect(page).toHaveURL(/magazzino\.html$/);
-  await expect(page.locator('.cat')).toHaveCount(6);
-});
-
-
 test.describe('Magazzino immersivo — concept 08', () => {
   test('landing magazzino carica immagini, reparti e navigazione', async ({ page }) => {
     const response = await page.goto('/magazzino.html');

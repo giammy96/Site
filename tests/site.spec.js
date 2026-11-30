@@ -42,6 +42,7 @@ for (const site of sites) {
       const firstTitle = (await items.first().locator('h4').innerText()).trim();
       await page.locator('[data-search]').fill(firstTitle);
       await expect(items.filter({ hasText: firstTitle })).toHaveCount(1);
+      await expect(page.locator('[data-item]:visible')).toHaveCount(1);
       await expect(page.locator('[data-result-count]')).toContainText('1');
 
       await page.locator('[data-search]').fill('termine-che-non-esiste-qa');

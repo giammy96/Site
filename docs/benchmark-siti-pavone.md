@@ -8,7 +8,51 @@ Sito attuale: https://www.pavonearticolitecnici.it/
 
 Dal sito attuale emerge un distributore di forniture industriali e articoli tecnici: utensileria, antinfortunistica, materiali plastici e tecnici (Bachelite, Turcite, Adiprene), acciai, elementi normalizzati, alberi e bussole, O-ring e guarnizioni, antivibranti, pneumatica, sollevamento, saldatura, attrezzature e marchi professionali.
 
-Il nuovo sito dovrebbe essere soprattutto un **catalogo B2B facile da consultare**, con la possibilità di chiedere un'offerta o contattare rapidamente il commerciale. L'e-commerce completo può essere una fase successiva: non è necessario pubblicare prezzi e disponibilità per ogni articolo fin dal primo rilascio.
+## Impostazione fondamentale: un sito, due modalità
+
+Il sito deve avere un **menu di navigazione principale** e due modalità selezionabili in modo evidente, ad esempio con due voci sempre accessibili nell'intestazione:
+
+- **Vendita**
+- **Vista aziendale**
+
+Non sono due tipi di account e non sono un'area cliente e un pannello amministrativo. Sono due esperienze pubbliche, rivolte a esigenze diverse, all'interno dello stesso sito. Il passaggio da una modalità all'altra deve essere immediato e chiaro.
+
+### 1. Modalità Vendita
+
+È la modalità commerciale: l'utente entra perché deve trovare un prodotto, identificare un componente o chiedere un'offerta.
+
+Il menu di questa modalità può comprendere:
+- Catalogo prodotti e famiglie merceologiche.
+- Marchi.
+- Ricerca per nome, codice, marca e descrizione.
+- Materiali e componenti tecnici.
+- Schede prodotto con codici, caratteristiche, varianti, misure e documenti PDF, quando disponibili.
+- Richiedi preventivo e contatti commerciali.
+
+La homepage deve dare priorità alla ricerca, alle categorie più importanti, ai marchi e all'accesso rapido al commerciale. Il catalogo deve essere facile da esplorare anche per chi conosce solo il codice del prodotto.
+
+### 2. Modalità Vista aziendale
+
+È la modalità istituzionale: l'utente vuole conoscere Pavone, capire cosa fa, quali competenze offre e perché scegliere l'azienda.
+
+Il menu di questa modalità può comprendere:
+- Azienda e storia.
+- Chi siamo e competenze.
+- Settori serviti e applicazioni.
+- Servizi e supporto tecnico-commerciale.
+- Marchi e partner.
+- Contatti, sede e come raggiungerci.
+
+La homepage deve valorizzare identità, esperienza, affidabilità, persone, servizi e capacità di supportare il cliente. Non deve sembrare una seconda versione del catalogo.
+
+### Regole comuni alle due modalità
+
+- Il marchio Pavone e l'identità grafica restano coerenti.
+- Il selettore Vendita / Vista aziendale deve essere sempre riconoscibile.
+- Il menu e i contenuti principali cambiano in base alla modalità scelta.
+- I collegamenti tra le due modalità devono essere naturali: dalla scheda prodotto si può conoscere l'azienda; dalla pagina aziendale si può passare al catalogo.
+- Header, footer, contatti e stile devono mantenere continuità.
+- Prima si progetta e realizza l'esperienza front-end. Backend, database, gestione prodotti e integrazioni saranno valutati in una fase successiva.
 
 ---
 
@@ -43,7 +87,7 @@ Il nuovo sito dovrebbe essere soprattutto un **catalogo B2B facile da consultare
 
 - Catalogo molto ampio, categorie professionali, prodotti correlati e strumenti per clienti aziendali.
 - Integra informazioni tecniche, gestione dell'account e modalità di consegna/ritiro.
-- **Da prendere:** scheda prodotto, prodotti correlati, navigazione per utilizzo, area cliente e riordino.
+- **Da prendere:** scheda prodotto, prodotti correlati, navigazione per utilizzo e presentazione dei servizi B2B.
 - **Perché è utile a Pavone:** ottimo modello per utensileria, fissaggio, DPI e prodotti da officina.
 
 ### 5. Hoffmann Group — https://www.hoffmann-group.com/IT/it/hoi/
@@ -67,7 +111,7 @@ Il nuovo sito dovrebbe essere soprattutto un **catalogo B2B facile da consultare
 
 - Ricerca rapida, confronto tra alternative, recensioni, disponibilità e acquisti aziendali.
 - Funzioni B2B come gestione utenti, acquisti, fatture e richieste di preventivo.
-- **Da prendere:** barra di ricerca sempre evidente, filtri, ordinamento, confronto, carrello e semplicità del flusso.
+- **Da prendere:** barra di ricerca sempre evidente, filtri, ordinamento, confronto e semplicità del flusso.
 - **Da non copiare alla cieca:** la logica da marketplace generalista; Pavone deve mantenere consulenza tecnica e rapporto diretto con il cliente.
 
 ### 8. Cuscinetti & Componenti — https://cuscinettiecomponenti.it/
@@ -122,29 +166,29 @@ Non sceglierei un unico modello. La soluzione migliore è una combinazione:
 5. **Materiali e richieste speciali:** Friulana Cuscinetti.
 6. **Gerarchia delle famiglie tecniche:** ATTI.
 
-### Funzioni da prevedere
+### Funzioni e pagine da progettare nel front-end
 
-- Ricerca globale per nome, codice, marca e descrizione.
-- Categorie e sottocategorie navigabili, con immagini e descrizioni.
-- Schede prodotto con codice Pavone, marca, descrizione, varianti, misure e documenti PDF.
-- Pulsante **Richiedi preventivo** anche senza prezzo pubblicato.
-- Contatto rapido via telefono, e-mail e WhatsApp.
-- Sezione marchi rappresentati e relativi cataloghi.
-- Pagine dedicate ai servizi, ai materiali e alle lavorazioni su richiesta.
-- Area amministrativa per gestire prodotti, categorie, marchi, documenti e richieste.
-- Progettazione responsive per desktop, tablet e smartphone.
+- Selettore sempre visibile tra Vendita e Vista aziendale.
+- Menu dedicato e coerente per ciascuna modalità.
+- Homepage distinta per obiettivo: ricerca e catalogo nella modalità Vendita; identità, competenze e servizi nella Vista aziendale.
+- Ricerca e navigazione per categorie, sottocategorie, marchi e codici nella modalità Vendita.
+- Esempi di schede prodotto con caratteristiche, varianti, misure e documenti.
+- Richiesta preventivo e contatti commerciali come percorsi di conversione.
+- Pagine aziendali per storia, competenze, settori, servizi, marchi e contatti.
+- Collegamenti tra le due modalità per non creare due siti separati.
+- Layout responsive per desktop, tablet e smartphone.
 
 ### Fasi suggerite
 
-**Fase 1 — Sito e catalogo:** nuova identità visiva, struttura categorie, ricerca, schede prodotto e richieste di preventivo.
+**Fase 1 — Progettazione e front-end:** definizione delle due modalità, menu, architettura delle pagine, identità visiva, homepage, catalogo dimostrativo e pagine aziendali con contenuti di esempio.
 
-**Fase 2 — Gestione commerciale:** area amministrativa, importazione massiva da Excel/CSV, gestione documenti, richieste e clienti.
+**Fase 2 — Backend, da definire successivamente:** solo dopo aver approvato struttura e interfaccia si valuteranno database, gestione prodotti e categorie, importazioni, documenti e richieste commerciali.
 
-**Fase 3 — E-commerce:** prezzi personalizzati, disponibilità, account aziendali, carrello, ordini e pagamenti, se richiesti dal modello commerciale.
+**Fase 3 — Eventuale e-commerce:** prezzi, disponibilità, account aziendali, carrello, ordini e pagamenti, se richiesti dal modello commerciale.
 
 ## Nota sulla ricerca
 
 I siti sono stati selezionati per affinità di settore o per specifiche funzionalità utili. Non tutti sono concorrenti diretti e non è stata effettuata un'analisi completa dei loro back-end, delle conversioni o dei risultati commerciali. I riferimenti servono come benchmark per progettare il nuovo sito.
 
 ---
-Documento di lavoro — prima analisi competitor e benchmark per Pavone S.A.S.
+Documento di lavoro — benchmark e impostazione iniziale del sito Pavone S.A.S.

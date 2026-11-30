@@ -164,8 +164,8 @@ test.describe('Concept 09 — Futuro scroll storytelling', () => {
     page.on('pageerror', error => errors.push(error.message));
     const response = await page.goto('/futuro.html');
     expect(response && response.ok()).toBeTruthy();
-    await expect(page.locator('.site-switch a')).toHaveCount(9);
-    await expect(page.locator('.site-switch a[aria-current="page"]')).toContainText('09 FUTURO');
+    await expect(page.locator('.concept-bar a')).toHaveCount(9);
+    await expect(page.locator('.concept-bar a[aria-current="page"]')).toContainText('09 FUTURO');
     await expect(page.locator('.van svg')).toBeVisible();
     await expect(page.locator('.tree')).toHaveCount(6);
     await expect(page.locator('.chapter')).toHaveCount(4);
@@ -179,7 +179,7 @@ test.describe('Concept 09 — Futuro scroll storytelling', () => {
   test('mobile: selector e scena senza overflow orizzontale', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/futuro.html');
-    await expect(page.locator('.site-switch')).toBeVisible();
+    await expect(page.locator('.concept-bar')).toBeVisible();
     const widths = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)

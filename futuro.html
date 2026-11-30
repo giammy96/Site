@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pavone Articoli Tecnici — un'esperienza interattiva tra componenti industriali, tecnologia e fornitura.">
+<meta name="theme-color" content="#1787a3">
+<title>PAVONE — Il futuro della fornitura tecnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1787a3;--white:#fff;--yellow:#f1d418;--violet:#392f5a;--green:#329f5b;--ink:#071b25;--muted:#9bb9c2;--line:rgba(255,255,255,.16);--mono:"DM Mono",monospace;--sans:Manrope,Arial,sans-serif}
+*{box-sizing:border-box}html{background:var(--ink);scroll-behavior:auto}body{margin:0;background:var(--ink);color:var(--white);font-family:var(--sans);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--yellow);color:var(--ink)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:12px;z-index:99}.skip:focus{left:8px}
+.topbar{position:fixed;z-index:30;top:0;left:0;width:100%;height:78px;padding:0 clamp(18px,4vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(7,27,37,.78);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:53px;height:48px;overflow:visible}.brand-name{font-weight:800;letter-spacing:.13em;font-size:17px}.brand-name small{display:block;font:9px var(--mono);letter-spacing:.14em;color:var(--muted);margin-top:4px}
+.topnav{display:flex;gap:26px;align-items:center;font:10px var(--mono);letter-spacing:.1em;color:#d2e3e7}.topnav a{transition:color .25s}.topnav a:hover{color:var(--yellow)}.nav-cta{padding:12px 17px;border:1px solid var(--yellow);color:var(--yellow)}
+.progress{position:fixed;z-index:31;left:0;top:77px;height:2px;width:100%;background:rgba(255,255,255,.08)}.progress span{display:block;width:0;height:100%;background:var(--yellow);transform-origin:left}
+.kicker{font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}.micro{font:9px var(--mono);letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.hero{min-height:100svh;position:relative;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding:130px clamp(22px,7vw,110px) 70px;isolation:isolate;background:radial-gradient(ellipse at 75% 48%,rgba(23,135,163,.25),transparent 42%),linear-gradient(125deg,#071b25 0%,#0b2632 55%,#102d40 100%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-copy{max-width:680px;position:relative;z-index:2}.hero h1{font-size:clamp(48px,7vw,104px);line-height:.92;letter-spacing:-.075em;margin:24px 0 25px;font-weight:800}.hero h1 em{font-style:normal;color:var(--yellow)}.hero-copy p{font-size:clamp(15px,1.3vw,19px);line-height:1.75;color:#b9d0d6;max-width:490px}.hero-actions{display:flex;gap:14px;align-items:center;margin-top:35px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:14px;padding:15px 19px;background:var(--yellow);color:var(--ink);font:500 11px var(--mono);letter-spacing:.08em;border:1px solid var(--yellow);cursor:pointer;transition:transform .25s,background .25s}.btn:hover{transform:translateY(-4px);background:#fff}.btn.ghost{background:transparent;color:#fff;border-color:var(--line)}.hero-note{margin-top:54px;display:flex;gap:25px;align-items:center;color:var(--muted);font:9px var(--mono);letter-spacing:.1em}.hero-note b{color:var(--green);font-weight:500}
+.hero-stage{height:min(68vh,650px);min-height:400px;position:relative;display:grid;place-items:center;perspective:1200px}.stage-ring{position:absolute;width:min(42vw,520px);aspect-ratio:1;border:1px solid rgba(241,212,24,.25);border-radius:50%;box-shadow:0 0 90px rgba(23,135,163,.2),inset 0 0 60px rgba(23,135,163,.08);animation:orbit 28s linear infinite}.stage-ring:before,.stage-ring:after{content:"";position:absolute;inset:9%;border:1px dashed rgba(255,255,255,.18);border-radius:50%}.stage-ring:after{inset:22%;border-color:rgba(50,159,91,.4)}@keyframes orbit{to{transform:rotate(360deg)}}
+.package{position:relative;width:min(34vw,390px);height:min(29vw,320px);min-width:260px;min-height:220px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-27deg);filter:drop-shadow(0 35px 40px rgba(0,0,0,.4))}
+.pkg-body{position:absolute;inset:18% 8% 0;background:linear-gradient(135deg,#1787a3,#0d536a);border:1px solid rgba(255,255,255,.3);transform:translateZ(0);box-shadow:inset 0 0 0 10px rgba(255,255,255,.045)}
+.pkg-front{position:absolute;left:8%;right:8%;bottom:0;height:60%;background:linear-gradient(120deg,#126b83,#0b4358);transform:translateZ(90px);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center}
+.pkg-side{position:absolute;right:-12%;top:18%;width:12%;height:82%;background:#0b3f53;transform:rotateY(90deg) translateZ(-40px);transform-origin:left}
+.pkg-lid{position:absolute;left:8%;right:8%;top:0;height:22%;background:linear-gradient(90deg,#f1d418,#c5a900);transform-origin:top;transform:rotateX(0deg) translateZ(90px);border:1px solid rgba(255,255,255,.4)}
+.pkg-flap{position:absolute;top:18%;width:42%;height:62%;background:linear-gradient(135deg,#f1d418,#c5a900);transform-origin:top;opacity:.95;border:1px solid rgba(255,255,255,.35)}
+.pkg-flap.left{left:8%;transform:rotateX(0deg) rotateY(0deg) translateZ(90px)}.pkg-flap.right{right:8%;transform:rotateX(0deg) rotateY(0deg) translateZ(90px)}
+.pkg-label{position:absolute;left:18%;top:42%;width:64%;height:34%;background:#fff;color:var(--ink);padding:12px;transform:translateZ(93px);font:9px var(--mono);letter-spacing:.08em;display:flex;flex-direction:column;justify-content:space-between}
+.pkg-label strong{font:800 21px var(--sans);letter-spacing:.12em}.pkg-label span{font-size:7px;color:#52717a}
+.pkg-core{position:absolute;left:50%;top:34%;width:120px;height:120px;transform:translate(-50%,-50%) translateZ(145px);opacity:0}
+.pkg-core:before{content:"";position:absolute;inset:0;border-radius:50%;border:12px solid #d9e3e5;background:radial-gradient(circle,#1787a3 0 20%,#071b25 22% 30%,#f1d418 32% 38%,#1787a3 40%);box-shadow:0 0 35px rgba(241,212,24,.6)}
+.pkg-core:after{content:"";position:absolute;inset:25px;border:4px dashed #fff;border-radius:50%;animation:orbit 8s linear infinite}
+.stage-caption{position:absolute;bottom:2%;left:0;right:0;text-align:center;font:9px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;font:9px var(--mono);letter-spacing:.18em;color:#bdd2d7}.scroll-cue i{display:block;width:35px;height:1px;background:var(--yellow)}
+/* cinematic scroll scene */
+.unbox{position:relative;min-height:300vh;background:linear-gradient(180deg,#0b2632,#0b1c29 45%,#111d36)}.unbox-pin{height:100svh;position:sticky;top:0;overflow:hidden;display:grid;grid-template-columns:minmax(260px,.75fr) 1.25fr;align-items:center;padding:100px clamp(22px,7vw,110px) 55px}
+.unbox-copy{position:relative;z-index:4;max-width:420px}.unbox-copy h2{font-size:clamp(38px,5vw,70px);letter-spacing:-.07em;line-height:.95;margin:18px 0}.unbox-copy p{color:#a9c2ca;line-height:1.7;font-size:14px}.step-indicator{display:flex;gap:9px;margin-top:35px}.step-indicator span{width:38px;height:3px;background:#36505b}.step-indicator span.active{background:var(--yellow)}
+.unbox-visual{height:75%;position:relative;display:grid;place-items:center;perspective:1100px}.unbox-box{position:relative;width:min(43vw,500px);height:min(36vw,410px);min-width:280px;min-height:250px;transform-style:preserve-3d;transform:rotateX(-17deg) rotateY(-25deg)}
+.box-base{position:absolute;inset:20% 5% 0;background:linear-gradient(145deg,#1685a2,#0b526a);border:1px solid rgba(255,255,255,.45);transform:translateZ(0);box-shadow:inset 0 0 0 8px rgba(255,255,255,.06)}
+.box-front{position:absolute;inset:42% 5% 0;background:linear-gradient(120deg,#116b84,#073b50);transform:translateZ(110px);border:1px solid rgba(255,255,255,.35)}
+.box-side{position:absolute;right:-17%;top:20%;width:17%;height:80%;background:#0a3f54;transform:rotateY(90deg) translateZ(-60px);transform-origin:left}
+.box-flap{position:absolute;top:20%;height:22%;width:50%;background:linear-gradient(100deg,#f1d418,#c5a900);transform-origin:top;border:1px solid rgba(255,255,255,.5);z-index:3}
+.box-flap.a{left:5%;transform:translateZ(110px) rotateX(0deg)}.box-flap.b{right:5%;transform:translateZ(110px) rotateX(0deg)}
+.box-label{position:absolute;z-index:4;left:17%;top:47%;width:66%;height:26%;background:#f9fbfa;color:#0b2632;transform:translateZ(113px);padding:14px;display:flex;justify-content:space-between;align-items:flex-end;font:10px var(--mono);letter-spacing:.08em}
+.box-label strong{font:800 22px var(--sans);letter-spacing:.12em}
+.motor-canvas-wrap{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;opacity:0}.motor-canvas{width:100%;height:100%;display:block}
+.scan{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(transparent 49.8%,rgba(241,212,24,.18) 50%,transparent 50.2%);background-size:100% 8px;opacity:.2;mix-blend-mode:screen}
+.unbox-hud{position:absolute;right:0;top:4%;font:9px var(--mono);letter-spacing:.14em;color:#8fb4c0;text-align:right}.unbox-hud b{display:block;color:var(--green);font-weight:400;margin-top:7px}
+.scene-footer{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.12em;color:#7597a2;border-top:1px solid var(--line);padding-top:15px}
+.category-intro{padding:125px clamp(22px,7vw,110px) 45px;background:#fff;color:var(--ink);display:flex;align-items:end;justify-content:space-between;gap:35px}.category-intro h2{font-size:clamp(42px,6vw,82px);letter-spacing:-.075em;line-height:.9;margin:15px 0 0;max-width:760px}.category-intro p{max-width:320px;line-height:1.7;color:#55717a;font-size:14px}
+.categories{background:#fff;color:var(--ink);padding:25px clamp(22px,7vw,110px) 120px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cat-card{position:relative;min-height:420px;background:#eaf3f4;overflow:hidden;padding:32px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #d6e5e7;isolation:isolate}.cat-card:nth-child(2){background:#f4f0dc}.cat-card:nth-child(3){background:#e8e5f1}.cat-card:nth-child(4){background:#e5f1e9}
+.cat-card:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 75% 45%,rgba(23,135,163,.18),transparent 48%)}
+.cat-meta{display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.14em;color:#53717a}.cat-card h3{font-size:clamp(30px,3vw,45px);letter-spacing:-.06em;margin:0 0 8px}.cat-card p{max-width:300px;line-height:1.6;color:#4f6b72;font-size:13px;margin:0}.cat-link{display:inline-flex;align-items:center;gap:12px;margin-top:22px;font:10px var(--mono);letter-spacing:.12em;border-bottom:1px solid #1787a3;padding-bottom:8px;width:max-content}
+.cat-art{height:220px;position:relative;display:grid;place-items:center;perspective:700px}
+.bearing{width:170px;height:170px;border:22px solid #1787a3;border-radius:50%;box-shadow:inset 0 0 0 14px #c4d6d9,0 12px 25px #0c344522;position:relative;transform:rotateX(58deg) rotateZ(-20deg);animation:spin 14s linear infinite}.bearing:before{content:"";position:absolute;inset:20px;border:15px solid #f1d418;border-radius:50%}.bearing:after{content:"";position:absolute;inset:48px;border:8px solid #392f5a;border-radius:50%}@keyframes spin{to{transform:rotateX(58deg) rotateZ(340deg)}}
+.piston{width:190px;height:35px;background:linear-gradient(#c5d5d9,#6e8c94);border:4px solid #1787a3;border-radius:6px;position:relative;transform:rotate(-25deg);box-shadow:0 15px 24px #0c344522;animation:piston 3s ease-in-out infinite alternate}.piston:before{content:"";position:absolute;width:100px;height:12px;background:#392f5a;right:-100px;top:8px}.piston:after{content:"";position:absolute;inset:-22px 24px;border:4px solid #1787a3;border-radius:14px}@keyframes piston{to{transform:rotate(-25deg) translateX(24px)}}
+.gears{position:relative;width:210px;height:160px}.gear{position:absolute;width:110px;height:110px;border:15px dashed #1787a3;border-radius:50%;background:radial-gradient(circle,#392f5a 0 20%,#f1d418 22% 33%,transparent 35%);animation:spin 12s linear infinite}.gear.g2{left:86px;top:50px;width:80px;height:80px;border-width:12px;border-color:#329f5b;animation-direction:reverse}
+.material{width:220px;height:140px;position:relative;transform:rotate(-18deg)}.material span{position:absolute;width:180px;height:110px;border:2px solid #1787a3;background:linear-gradient(135deg,#1787a3,#8bc1cc);box-shadow:0 10px 0 #392f5a;transform:skewY(-12deg)}.material span:nth-child(2){left:22px;top:18px;background:linear-gradient(135deg,#f1d418,#e7bd35);transform:skewY(-12deg) translateZ(20px)}.material span:nth-child(3){left:44px;top:36px;background:linear-gradient(135deg,#329f5b,#a4d2ae);transform:skewY(-12deg) translateZ(40px)}
+.digital-band{background:var(--blue);padding:55px clamp(22px,7vw,110px);display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden}.digital-band strong{font-size:clamp(27px,4vw,50px);letter-spacing:-.06em;max-width:680px}.digital-band span{font:10px var(--mono);letter-spacing:.14em;color:#d9f2f6}
+.final{min-height:72vh;padding:120px clamp(22px,7vw,110px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;background:radial-gradient(ellipse at 80% 50%,rgba(57,47,90,.8),transparent 50%),#071b25}.final h2{font-size:clamp(48px,7vw,90px);letter-spacing:-.08em;line-height:.9;margin:20px 0}.final p{color:#adc4cb;line-height:1.8;max-width:470px}.final-card{border:1px solid var(--line);padding:34px;background:rgba(255,255,255,.04);backdrop-filter:blur(12px)}.final-card label{display:block;font:9px var(--mono);letter-spacing:.14em;color:var(--muted);margin:18px 0 7px}.final-card input,.final-card textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:14px;color:#fff;font:13px var(--sans);border-radius:0}.final-card textarea{min-height:90px;resize:vertical}.final-card button{margin-top:18px;width:100%;justify-content:center}
+footer{padding:28px clamp(22px,7vw,110px);display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);color:#77949e;font:9px var(--mono);letter-spacing:.1em}
+.reveal{opacity:0;transform:translateY(35px)}.no-js .reveal{opacity:1;transform:none}
+@media(max-width:850px){.topbar{height:68px}.topnav a:not(.nav-cta){display:none}.progress{top:67px}.hero{grid-template-columns:1fr;padding-top:120px;min-height:auto}.hero-stage{height:440px;margin-top:10px}.stage-ring{width:min(80vw,420px)}.package{width:300px;height:250px}.unbox{min-height:230vh}.unbox-pin{grid-template-columns:1fr;height:100svh;padding:95px 22px 55px;align-content:center}.unbox-copy{max-width:100%;align-self:start}.unbox-copy h2{font-size:44px;margin:12px 0}.unbox-copy p{font-size:12px;max-width:460px}.step-indicator{margin-top:14px}.unbox-visual{height:45vh;min-height:270px}.unbox-box{width:290px;height:250px}.unbox-hud{top:0}.category-intro{padding-top:80px;display:block}.category-intro p{margin-top:22px}.categories{grid-template-columns:1fr;padding-bottom:70px}.cat-card{min-height:380px}.final{grid-template-columns:1fr}.scene-footer{font-size:7px}}
+@media(max-width:480px){.brand svg{width:43px}.brand-name{font-size:14px}.hero h1{font-size:52px}.hero-stage{height:350px;min-height:350px}.package{min-width:230px;min-height:190px;width:250px;height:205px}.pkg-core{width:90px;height:90px}.hero-note{gap:12px;font-size:8px;flex-wrap:wrap}.unbox-copy h2{font-size:37px}.unbox-copy p{max-width:310px}.unbox-visual{height:37vh;min-height:220px}.unbox-box{width:245px;height:210px;min-width:245px;min-height:210px}.box-label{padding:8px}.box-label strong{font-size:16px}.cat-card{padding:23px;min-height:350px}.cat-art{height:190px}.final-card{padding:22px}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Salta al contenuto</a>
+<header class="topbar">
+<a class="brand" href="#top" aria-label="Pavone — inizio">
+<svg viewBox="0 0 90 76" role="img" aria-label="Simbolo Pavone"><g fill="#1787a3"><path d="M43 40 7 28Q21 60 43 40Z"/><path d="M44 38 22 9Q24 45 44 38Z"/><path d="M45 37 40 1Q54 34 45 37Z"/><path d="M47 37 62 3Q67 38 47 37Z"/><path d="M49 39 82 17Q76 51 49 39Z"/></g><path d="M44 28h13q11 0 11 12 0 13-13 13H49v17H35V41q0-13 9-13Z" fill="#fff" stroke="#071b25" stroke-width="2"/><g fill="#071b25"><circle cx="9" cy="21" r="3"/><circle cx="24" cy="7" r="3"/><circle cx="41" cy="2" r="3"/><circle cx="62" cy="3" r="3"/><circle cx="82" cy="15" r="3"/></g></svg>
+<span class="brand-name">PAVONE<small>ARTICOLI TECNICI · S.A.S.</small></span></a>
+<nav class="topnav" aria-label="Navigazione principale"><a href="#unboxing">UNBOXING</a><a href="#categorie">TECNOLOGIE</a><a href="#contatti" class="nav-cta">CONTATTI ↗</a></nav>
+</header>
+<div class="progress"><span id="progressBar"></span></div>
+<main id="main">
+<section class="hero" id="top">
+<div class="hero-copy">
+<div class="kicker">PAVONE / INDUSTRIAL FUTURE SYSTEM</div>
+<h1>Il futuro<br>della fornitura<br><em>si apre qui.</em></h1>
+<p>Non limitarti a cercare un componente. Entra dentro la tecnologia: esplora, ruota, apri, scopri cosa fa muovere il tuo lavoro.</p>
+<div class="hero-actions"><a class="btn" href="#unboxing">AVVIA L'ESPERIENZA <span>↓</span></a><a class="btn ghost" href="#categorie">ESPLORA LE FAMIGLIE ↗</a></div>
+<div class="hero-note"><span><b>●</b> SISTEMA ONLINE</span><span>SCROLL-DRIVEN EXPERIENCE</span><span>EDIZIONE 2026</span></div>
+</div>
+<div class="hero-stage" aria-label="Pacco tecnico tridimensionale Pavone">
+<div class="stage-ring"></div>
+<div class="package" id="heroPackage"><div class="pkg-body"></div><div class="pkg-front"></div><div class="pkg-side"></div><div class="pkg-lid" id="heroLid"></div><div class="pkg-flap left" id="heroFlapA"></div><div class="pkg-flap right" id="heroFlapB"></div><div class="pkg-label"><strong>PAVONE</strong><span>FRAGILE / COMPONENTI DI PRECISIONE</span><span>SHIPMENT 00-2026 / ITALIA</span></div><div class="pkg-core" id="heroCore"></div></div>
+<div class="stage-caption">UNITÀ DI SPEDIZIONE / MODELLO 001</div>
+</div>
+<div class="scroll-cue"><i></i> SCORRI PER APRIRE IL FUTURO <i></i></div>
+</section>
+<section class="unbox" id="unboxing">
+<div class="unbox-pin" id="unboxPin">
+<div class="unbox-copy">
+<div class="kicker">01 / ARRIVO DELLA SPEDIZIONE</div>
+<h2>Il pacco è arrivato.<br><span style="color:var(--yellow)">Apriamolo.</span></h2>
+<p>Scorri. La confezione si apre, il sistema esegue la scansione e il motore si scompone per mostrarti cosa c'è davvero dentro.</p>
+<div class="step-indicator"><span class="active" id="step1"></span><span id="step2"></span><span id="step3"></span><span id="step4"></span></div>
+</div>
+<div class="unbox-visual">
+<div class="unbox-hud">PAVONE / X-RAY VIEW<b id="hudStatus">IN ATTESA DI APERTURA</b><span id="hudPct">00%</span></div>
+<div class="unbox-box" id="unboxBox"><div class="box-base"></div><div class="box-front"></div><div class="box-side"></div><div class="box-flap a" id="flapA"></div><div class="box-flap b" id="flapB"></div><div class="box-label"><strong>PAVONE</strong><span>OPEN / INSPECT</span></div></div>
+<div class="motor-canvas-wrap" id="motorWrap"><canvas class="motor-canvas" id="motorCanvas" data-webgl aria-label="Motore elettrico tridimensionale esploso"></canvas></div>
+<div class="scan"></div>
+</div>
+<div class="scene-footer"><span>COMPONENTE / MOTORE ELETTRICO</span><span>ASSEMBLY SEQUENCE 01—04</span><span>SCROLL = CONTROLLO</span></div>
+</div>
+</section>
+<section id="categorie">
+<div class="category-intro"><div><div class="kicker" style="color:var(--blue)">02 / SISTEMI E COMPONENTI</div><h2>Ogni categoria.<br>Una nuova <span style="color:var(--blue)">dimensione.</span></h2></div><p>Non sono semplici immagini di catalogo. Sono piccoli modelli animati per raccontare le famiglie tecniche e il loro funzionamento.</p></div>
+<div class="categories">
+<article class="cat-card reveal"><div class="cat-meta"><span>01 / ROTAZIONE</span><span>BEARINGS SYSTEM</span></div><div class="cat-art"><div class="bearing"></div></div><div><h3>Cuscinetti & movimento</h3><p>La rotazione prende forma: anelli, piste e corpi volventi in una vista dinamica.</p><a class="cat-link" href="modello-03.html?view=warehouse">ESPLORA I COMPONENTI ↗</a></div></article>
+<article class="cat-card reveal"><div class="cat-meta"><span>02 / FLUID POWER</span><span>PNEUMATICS</span></div><div class="cat-art"><div class="piston"></div></div><div><h3>Pneumatica & fluidica</h3><p>Pressione, movimento lineare e connessioni: il sistema si estende davanti ai tuoi occhi.</p><a class="cat-link" href="modello-01.html?view=warehouse">ESPLORA I COMPONENTI ↗</a></div></article>
+<article class="cat-card reveal"><div class="cat-meta"><span>03 / TRASMISSIONE</span><span>POWER TRAIN</span></div><div class="cat-art"><div class="gears"><div class="gear"></div><div class="gear g2"></div></div></div><div><h3>Ingranaggi & trasmissione</h3><p>Due ruote dentate in presa: sincronizzazione, coppia e trasferimento del moto.</p><a class="cat-link" href="modello-01.html?view=warehouse">ESPLORA I COMPONENTI ↗</a></div></article>
+<article class="cat-card reveal"><div class="cat-meta"><span>04 / MATERIALI</span><span>RAW MATERIALS</span></div><div class="cat-art"><div class="material"><span></span><span></span><span></span></div></div><div><h3>Materiali & semilavorati</h3><p>Strati, superfici e materiali tecnici: scegli la materia giusta per l'applicazione.</p><a class="cat-link" href="modello-05.html?view=warehouse">ESPLORA I COMPONENTI ↗</a></div></article>
+</div>
+</section>
+<section class="digital-band"><strong>La tecnologia non si racconta soltanto. Si esplora.</strong><span>SCROLL / ROTATE / DISCOVER</span></section>
+<section class="final" id="contatti">
+<div><div class="kicker">03 / PROSSIMA SPEDIZIONE</div><h2>Il prossimo<br>pezzo lo<br><span style="color:var(--yellow)">troviamo insieme.</span></h2><p>Hai un codice, un disegno o un componente da individuare? Raccontaci cosa ti serve. Il nostro team può aiutarti nella ricerca e nella fornitura.</p><div class="micro">PAVONE ARTICOLI TECNICI — DAL 1980</div></div>
+<form class="final-card" id="contactForm"><div class="kicker">INVIA UNA RICHIESTA</div><label for="contactName">NOME / AZIENDA</label><input id="contactName" name="name" required placeholder="Come ti chiami?"><label for="contactEmail">EMAIL</label><input id="contactEmail" name="email" type="email" required placeholder="nome@azienda.it"><label for="contactMessage">COSA STAI CERCANDO?</label><textarea id="contactMessage" name="message" required placeholder="Codice, descrizione, applicazione..."></textarea><button class="btn" type="submit">PREPARA EMAIL ↗</button><p class="micro">DEMO FRONT-END · L'INVIO APRE IL PROGRAMMA EMAIL</p></form>
+</section>
+</main>
+<footer><span>© PAVONE ARTICOLI TECNICI S.A.S.</span><span>INDUSTRIAL SUPPLY / FUTURE INTERFACE</span><a href="./index.html">TORNA AI CONCEPT ↗</a></footer>
+<script>document.body.classList.remove('no-js');</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+// MOTION PLAN: hero parcel floats; pinned unboxing opens flaps, fades into a procedural motor;
+// scroll progress explodes rotor, stator, shaft and end caps. Reduced motion keeps a static view.
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const progressBar=document.querySelector('#progressBar');
+const hudStatus=document.querySelector('#hudStatus');
+const hudPct=document.querySelector('#hudPct');
+const steps=['#step1','#step2','#step3','#step4'].map(s=>document.querySelector(s));
+const setStep=p=>steps.forEach((el,i)=>el.classList.toggle('active',p>=i*.24&&p<(i+1)*.24||p===1&&i===3));
+let gsapReady=!!window.gsap&&!!window.ScrollTrigger;
+let lenis=null;
+if(!reduce&&gsapReady){
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+ gsap.to('#heroPackage',{y:-22,rotateY:15,rotateX:-12,duration:4,repeat:-1,yoyo:true,ease:'sine.inOut'});
+ gsap.to('#heroCore',{opacity:1,scale:1.18,duration:2,repeat:-1,yoyo:true,ease:'sine.inOut'});
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#unboxing',start:'top top',end:'bottom bottom',scrub:1.1}});
+ tl.to('#unboxBox',{y:15,rotateY:0,duration:.16},0)
+   .to('#flapA',{rotateX:-145,transformOrigin:'top left',duration:.2},.18)
+   .to('#flapB',{rotateX:145,transformOrigin:'top right',duration:.2},.2)
+   .to('#unboxBox',{scale:.82,opacity:.2,duration:.2},.42)
+   .to('#motorWrap',{opacity:1,duration:.12},.43)
+   .to('#unboxCopy',{y:-20,duration:.2},.7);
+ tl.eventCallback('onUpdate',()=>{const p=tl.progress();hudPct.textContent=Math.round(p*100).toString().padStart(2,'0')+'%';hudStatus.textContent=p<.18?'PACCO IN ARRIVO':p<.42?'APERTURA CONFEZIONE':p<.72?'SCANSIONE COMPONENTI':'VISTA ESPLOSA ATTIVA';setStep(p);if(motor)motor.setProgress(p);});
+ gsap.to(progressBar,{width:'100%',ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true}});
+ gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%'}}));
+}else{
+ document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none';});
+ document.querySelector('#motorWrap').style.opacity=1;
+ hudStatus.textContent='VISTA STATICA / ACCESSIBILE';
+}
+const canvas=document.querySelector('#motorCanvas');
+let motor=null;
+try{
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(canvas.clientWidth||600,canvas.clientHeight||500,false);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0b1c29,.045);
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(5,3.8,8);camera.lookAt(0,0,0);
+ scene.add(new THREE.HemisphereLight(0xbdeeff,0x10202b,2.1));
+ const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(5,8,7);scene.add(key);
+ const rim=new THREE.PointLight(0x1787a3,32,14);rim.position.set(-4,1,3);scene.add(rim);
+ const gold=new THREE.MeshStandardMaterial({color:0xf1d418,metalness:.72,roughness:.25});
+ const blue=new THREE.MeshStandardMaterial({color:0x1787a3,metalness:.68,roughness:.3});
+ const steel=new THREE.MeshStandardMaterial({color:0xb8cbd0,metalness:.86,roughness:.22});
+ const dark=new THREE.MeshStandardMaterial({color:0x253d49,metalness:.7,roughness:.38});
+ const group=new THREE.Group();scene.add(group);
+ const makeCylinder=(r1,r2,len,mat,rad=48)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,rad),mat);
+ const parts=[];
+ function part(mesh,y,explode){mesh.rotation.x=Math.PI/2;mesh.position.y=y;group.add(mesh);parts.push({mesh,y,explode});return mesh;}
+ // Motor housing / stator fins
+ const housing=makeCylinder(1.02,1.02,1.9,blue);part(housing,0,1.05);
+ for(let i=0;i<18;i++){const fin=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,1.65),steel);fin.rotation.z=i*Math.PI/9;fin.position.set(Math.cos(i*Math.PI/9)*1.01,0,Math.sin(i*Math.PI/9)*1.01);group.add(fin);parts.push({mesh:fin,y:0,explode:1.05});}
+ const rotor=makeCylinder(.55,.55,1.35,gold);part(rotor,0,2.15);
+ const shaft=makeCylinder(.14,.14,3.1,steel);part(shaft,0,2.85);
+ const front=makeCylinder(1.08,1.08,.22,steel);part(front,0,3.5);
+ const rear=makeCylinder(1.08,1.08,.22,steel);part(rear,0,-3.5);
+ const bearing1=makeCylinder(.38,.38,.28,gold);part(bearing1,0,4.1);
+ const bearing2=makeCylinder(.38,.38,.28,gold);part(bearing2,0,-4.1);
+ // End-cap rings and bolts
+ for(let end of [-1,1]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.78,.09,12,56),steel);ring.rotation.x=Math.PI/2;ring.position.y=end*1.35;group.add(ring);parts.push({mesh:ring,y:end*1.35,explode:end*3.5});for(let i=0;i<8;i++){const bolt=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),gold);const a=i*Math.PI/4;bolt.position.set(Math.cos(a)*.82,end*1.35,Math.sin(a)*.82);group.add(bolt);parts.push({mesh:bolt,y:end*1.35,explode:end*3.5});}}
+ const floor=new THREE.GridHelper(12,24,0x1787a3,0x244653);floor.position.y=-2.3;scene.add(floor);
+ group.rotation.z=.2;group.rotation.x=.18;
+ const resize=()=>{const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||500;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};window.addEventListener('resize',resize);resize();
+ let scrollProgress=reduce?.7:0;
+ motor={setProgress:p=>{scrollProgress=p;},};
+ function render(){requestAnimationFrame(render);group.rotation.y=reduce?.25:(scrollProgress*.55-.2);group.rotation.x=.18+Math.sin(scrollProgress*3)*.06;parts.forEach(({mesh,y,explode},i)=>{const target=scrollProgress<.45?0:Math.min(1,(scrollProgress-.45)/.45);mesh.position.y=y+explode*target;});renderer.render(scene,camera);}
+ render();
+}catch(err){console.warn('3D non disponibile, fallback statico:',err);document.querySelector('#motorWrap').innerHTML='<div style="padding:30px;text-align:center;color:#fff;font:12px var(--mono)">VISTA 3D NON DISPONIBILE — COMPONENTE MOTORE / ESPLOSO TECNICO</div>';document.querySelector('#motorWrap').style.opacity=1;}
+document.querySelector('#contactForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const subject=encodeURIComponent('Richiesta dal sito Pavone Futuro');const body=encodeURIComponent('Nome / Azienda: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\nRichiesta:\n'+d.get('message'));location.href='mailto:info@pavonearticolitecnici.it?subject='+subject+'&body='+body;});
+</script>
+</body></html>

@@ -123,44 +123,10 @@ test('scheda prodotto gestisce i parametri e i link senza dati mancanti', async 
 });
 
 
-test.describe('Pavone Warehouse — esperienza 3D', () => {
-  test('apre il magazzino interattivo con sei aree e controlli', async ({ page }) => {
-    const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
-    const response = await page.goto('/futuro.html');
-    expect(response && response.ok()).toBeTruthy();
-    await expect(page).toHaveTitle(/PAVONE.*Warehouse/i);
-    await expect(page.locator('#world')).toBeAttached();
-    await expect(page.locator('#intro')).toBeVisible();
-    await expect(page.locator('.zone')).toHaveCount(6);
-    await expect(page.locator('#tour')).toBeVisible();
-    await expect(page.locator('#overview')).toBeVisible();
-    await page.locator('#enter').click();
-    await expect(page.locator('#intro')).toHaveClass(/hidden/);
-    await page.locator('[data-zone="bearings"]').click();
-    await expect(page.locator('#zoneTitle')).toContainText('Rotazione');
-    expect(errors).toEqual([]);
-  });
-
-  test('cliccando su una corsia si apre la scheda scaffale', async ({ page }) => {
-    await page.goto('/futuro.html');
-    await page.locator('#enter').click();
-    await page.locator('[data-zone="materials"]').click();
-    await expect(page.locator('#zoneTitle')).toContainText('Materiali');
-    await expect(page.locator('#zoneAction')).toHaveAttribute('href', /modello-05\.html/);
-  });
-
-  test('mobile: pannelli accessibili e nessun overflow orizzontale', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/futuro.html');
-    await expect(page.locator('#intro')).toBeVisible();
-    await expect(page.locator('.zone').first()).toBeVisible();
-    const dimensions = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
-    }));
-    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 2);
-  });
+test('il vecchio indirizzo Futuro reindirizza al nuovo magazzino senza 3D', async ({ page }) => {
+  await page.goto('/futuro.html');
+  await expect(page).toHaveURL(/magazzino\.html$/);
+  await expect(page.locator('.cat')).toHaveCount(6);
 });
 
 

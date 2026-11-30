@@ -121,3 +121,29 @@ test('scheda prodotto gestisce i parametri e i link senza dati mancanti', async 
   await expect(page.locator('#request')).toHaveAttribute('href', /^mailto:/);
   expect(errors).toEqual([]);
 });
+
+
+test.describe('Esperienza Futuro — scrollytelling', () => {
+  test('apre la landing immersiva e presenta le quattro famiglie animate', async ({ page }) => {
+    const response = await page.goto('/futuro.html');
+    expect(response && response.ok()).toBeTruthy();
+    await expect(page).toHaveTitle(/PAVONE.*futuro/i);
+    await expect(page.locator('h1')).toContainText('Il futuro');
+    await expect(page.locator('#unboxing')).toBeAttached();
+    await expect(page.locator('.cat-card')).toHaveCount(4);
+    await expect(page.locator('#contactForm')).toBeVisible();
+    await expect(page.locator('a[href="./index.html"]')).toHaveCount(1);
+  });
+
+  test('mobile: esperienza futura senza overflow orizzontale', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/futuro.html');
+    await expect(page.locator('.hero')).toBeVisible();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+    }));
+    expect(dimensions.document, `overflow orizzontale: ${dimensions.document}px su viewport ${dimensions.viewport}px`)
+      .toBeLessThanOrEqual(dimensions.viewport + 2);
+  });
+});

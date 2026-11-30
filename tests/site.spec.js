@@ -151,28 +151,37 @@ test.describe('Magazzino immersivo — concept 08', () => {
 });
 
 
-test.describe('Concept 09 — Futuro scroll storytelling', () => {
-  test('pagina futuristica, SVG, GSAP e barra di navigazione', async ({ page }) => {
+test.describe('Concept 09 — Pavone Future Warehouse', () => {
+  test('sei scene 2D, SVG originali, GSAP e navigazione completa', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const response = await page.goto('/futuro.html');
     expect(response && response.ok()).toBeTruthy();
+    await expect(page).toHaveTitle(/PAVONE FUTURE WAREHOUSE/i);
     await expect(page.locator('.concept-bar a')).toHaveCount(9);
     await expect(page.locator('.concept-bar a[aria-current="page"]')).toContainText('09 FUTURO');
-    await expect(page.locator('.van svg')).toBeVisible();
-    await expect(page.locator('.tree')).toHaveCount(6);
-    await expect(page.locator('.chapter')).toHaveCount(4);
-    await expect(page.locator('#card1')).toBeAttached();
-    await expect(page.locator('.finish')).toBeVisible();
+    await expect(page.locator('.scene')).toHaveCount(6);
+    await expect(page.locator('.scene svg')).toHaveCount(6);
+    await expect(page.locator('.scene-copy')).toHaveCount(6);
+    await expect(page.locator('.families .family')).toHaveCount(6);
+    await expect(page.locator('.intro-art')).toBeVisible();
+    await expect(page.locator('.catalogue')).toBeVisible();
+    await expect(page.locator('.final a[href^="mailto:"]')).toBeVisible();
     await expect(page.locator('script[src*="gsap.min.js"]')).toHaveCount(1);
     await expect(page.locator('script[src*="ScrollTrigger.min.js"]')).toHaveCount(1);
+    await expect(page.locator('canvas')).toHaveCount(0);
+    for (const fraction of [0.12, 0.28, 0.48, 0.68, 0.88]) {
+      await page.evaluate(value => window.scrollTo(0, document.body.scrollHeight * value), fraction);
+      await page.waitForTimeout(120);
+    }
     expect(errors).toEqual([]);
   });
 
-  test('mobile: selector e scena senza overflow orizzontale', async ({ page }) => {
+  test('mobile: selettore, scene e catalogo senza overflow orizzontale', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/futuro.html');
     await expect(page.locator('.concept-bar')).toBeVisible();
+    await expect(page.locator('.scene')).toHaveCount(6);
     const widths = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)

@@ -45,7 +45,7 @@ for (const site of sites) {
       await expect(page.locator('[data-result-count]')).toContainText('1');
 
       await page.locator('[data-search]').fill('termine-che-non-esiste-qa');
-      await expect(items.filter({ visible: true })).toHaveCount(0);
+      await expect(page.locator('[data-item]:visible')).toHaveCount(0);
 
       await page.locator('[data-search]').fill('');
       const filter = page.locator('[data-category-filter]');

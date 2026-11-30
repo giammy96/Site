@@ -84,23 +84,21 @@ footer{padding:25px 7vw;background:#06151d;color:#9eb4b9;display:flex;justify-co
 <footer><span>© PAVONE ARTICOLI TECNICI S.A.S.</span><span>09 / FUTURE WAREHOUSE · 2D SCROLL EXPERIENCE</span><a href="./index.html">TORNA A INDUSTRIA ↗</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
-(()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const scenes=gsap.utils.toArray('.scene');if(!window.gsap||!window.ScrollTrigger||reduce){scenes.forEach((s,i)=>{s.style.opacity=i===0?'1':'0';s.style.visibility=i===0?'visible':'hidden'});document.querySelector('.scene-1').classList.add('active');return}
+(()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const scenes=[...document.querySelectorAll('.scene')];if(!window.gsap||!window.ScrollTrigger||reduce){scenes.forEach((s,i)=>{s.style.opacity=i===0?'1':'0';s.style.visibility=i===0?'visible':'hidden'});document.querySelector('.scene-1').classList.add('active');return}
 gsap.registerPlugin(ScrollTrigger);
 gsap.to('#progressBar',{width:'100%',ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.25}});
 const master=gsap.timeline({scrollTrigger:{trigger:'#storyWrap',start:'top top',end:'bottom bottom',scrub:1,pin:'#stage',pinSpacing:false}});
-scenes.forEach((scene,i)=>{const label='scene'+i;master.addLabel(label,i);if(i>0)master.to(scenes[i-1],{autoAlpha:0,scale:.97,duration:.35},label);master.fromTo(scene,{autoAlpha:0,scale:1.035},{autoAlpha:1,scale:1,duration:.45},label);master.fromTo(scene.querySelector('.scene-copy'),{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.25},label+'+=0.08');});
+scenes.forEach((scene,i)=>{const label='scene'+i;master.addLabel(label,i);if(i>0)master.to(scenes[i-1],{autoAlpha:0,scale:.97,duration:.25},label);master.fromTo(scene,{autoAlpha:0,scale:1.035},{autoAlpha:1,scale:1,duration:.35},label);master.fromTo(scene.querySelector('.scene-copy'),{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.25},label+'+=0.08');});
 master.to('#sceneMeter',{height:'100%',ease:'none'},0);
-gsap.fromTo('.door-left',{x:0},{x:-220,ease:'none',scrollTrigger:{trigger:'.scene-1',containerAnimation:master,start:'left center',end:'right center',scrub:true}});
-gsap.fromTo('.door-right',{x:0},{x:220,ease:'none',scrollTrigger:{trigger:'.scene-1',containerAnimation:master,start:'left center',end:'right center',scrub:true}});
-gsap.fromTo('.shelf-box',{y:18,autoAlpha:.4},{y:0,autoAlpha:1,stagger:.025,ease:'none',scrollTrigger:{trigger:'#storyWrap',start:'20% top',end:'35% top',scrub:true}});
-gsap.fromTo('.flap:first-of-type',{rotation:0},{rotation:-28,transformOrigin:'right center',scrollTrigger:{trigger:'#storyWrap',start:'35% top',end:'45% top',scrub:true}});
-gsap.fromTo('.flap:last-of-type',{rotation:0},{rotation:28,transformOrigin:'left center',scrollTrigger:{trigger:'#storyWrap',start:'35% top',end:'45% top',scrub:true}});
-gsap.fromTo('.parcel-item',{y:30,autoAlpha:.4},{y:-28,autoAlpha:1,stagger:.1,scrollTrigger:{trigger:'#storyWrap',start:'38% top',end:'48% top',scrub:true}});
-gsap.fromTo('.motor-part',{x:(i)=>[-80,-40,35,75,120][i]||0,autoAlpha:.35},{x:(i)=>[-28,-12,12,28,45][i]||0,autoAlpha:1,stagger:.04,scrollTrigger:{trigger:'#storyWrap',start:'53% top',end:'66% top',scrub:true}});
-gsap.to('.motor-line',{strokeDashoffset:0,scrollTrigger:{trigger:'#storyWrap',start:'53% top',end:'66% top',scrub:true}});
-gsap.fromTo('.family-tile',{y:35,scale:.92,autoAlpha:.3},{y:0,scale:1,autoAlpha:1,stagger:.06,scrollTrigger:{trigger:'#storyWrap',start:'70% top',end:'83% top',scrub:true}});
-gsap.fromTo('.dispatch-box',{x:-180,rotation:-5},{x:180,rotation:0,ease:'none',scrollTrigger:{trigger:'#storyWrap',start:'86% top',end:'bottom bottom',scrub:true}});
-gsap.to('.package-belt',{strokeDashoffset:-180,ease:'none',scrollTrigger:{trigger:'#storyWrap',start:'86% top',end:'bottom bottom',scrub:true}});
+master.to('.door-left',{x:-190,duration:.75,ease:'power1.inOut'},'scene0+=0.1').to('.door-right',{x:190,duration:.75,ease:'power1.inOut'},'scene0+=0.1');
+master.fromTo('.shelf-box',{y:22,autoAlpha:.4},{y:0,autoAlpha:1,stagger:.025,duration:.7},'scene1+=0.1');
+master.to('.scene-3 .flap:nth-of-type(2)',{rotation:-28,transformOrigin:'right center',duration:.65},'scene2+=0.1').to('.scene-3 .flap:nth-of-type(3)',{rotation:28,transformOrigin:'left center',duration:.65},'scene2+=0.1');
+master.fromTo('.parcel-item',{y:30,autoAlpha:.4},{y:-28,autoAlpha:1,stagger:.12,duration:.65},'scene2+=0.15');
+master.fromTo('.motor-part',{x:(i)=>[-80,-40,35,75,120][i]||0,autoAlpha:.35},{x:(i)=>[-28,-12,12,28,45][i]||0,autoAlpha:1,stagger:.05,duration:.7},'scene3+=0.1');
+master.to('.motor-line',{strokeDashoffset:0,duration:.7},'scene3+=0.1');
+master.fromTo('.family-tile',{y:35,scale:.92,autoAlpha:.3},{y:0,scale:1,autoAlpha:1,stagger:.06,duration:.7},'scene4+=0.1');
+master.fromTo('.dispatch-box',{x:-180,rotation:-5},{x:180,rotation:0,duration:.8,ease:'none'},'scene5+=0.05');
+master.to('.package-belt',{strokeDashoffset:-180,duration:.8,ease:'none'},'scene5+=0.05');
 gsap.from('.family',{y:35,autoAlpha:0,stagger:.08,duration:.65,ease:'power2.out',scrollTrigger:{trigger:'.catalogue',start:'top 70%'}});
 gsap.from('.final h2',{y:35,autoAlpha:0,duration:.7,scrollTrigger:{trigger:'.final',start:'top 70%'}});
 })();

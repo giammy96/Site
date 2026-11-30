@@ -1,7 +1,9 @@
-name: Deploy Pavone site to GitHub Pages
+name: Pavone — QA, build and deploy
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -15,8 +17,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  qa:
+    name: Browser QA (Playwright)
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run full browser test suite
+        run: npm test
+      - name: Upload QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pavone-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  build:
+    name: Build Pages artifact
+    runs-on: ubuntu-latest
+    needs: qa
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,12 +70,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
   deploy:
+    name: Publish GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    if: github.event_name != 'pull_request'
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

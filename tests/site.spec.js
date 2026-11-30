@@ -162,3 +162,31 @@ test.describe('Pavone Warehouse — esperienza 3D', () => {
     expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport + 2);
   });
 });
+
+
+test.describe('Magazzino immersivo — concept 08', () => {
+  test('landing magazzino carica immagini, reparti e navigazione', async ({ page }) => {
+    const response = await page.goto('/magazzino.html');
+    expect(response && response.ok()).toBeTruthy();
+    await expect(page).toHaveTitle(/PAVONE.*magazzino/i);
+    await expect(page.locator('h1')).toContainText('Il magazzino');
+    await expect(page.locator('.cat')).toHaveCount(6);
+    await expect(page.locator('.cat img')).toHaveCount(6);
+    await expect(page.locator('.rack-story')).toBeVisible();
+    await expect(page.locator('#contatti')).toBeAttached();
+    const broken = await page.locator('img').evaluateAll(imgs => imgs.filter(i => !i.complete || i.naturalWidth === 0).length);
+    expect(broken).toBe(0);
+  });
+
+  test('mobile: magazzino leggibile senza overflow orizzontale', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/magazzino.html');
+    await expect(page.locator('.hero')).toBeVisible();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+    }));
+    expect(dimensions.document, `overflow orizzontale: ${dimensions.document}px su viewport ${dimensions.viewport}px`)
+      .toBeLessThanOrEqual(dimensions.viewport + 2);
+  });
+});

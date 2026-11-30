@@ -156,3 +156,34 @@ test.describe('Magazzino immersivo — concept 08', () => {
       .toBeLessThanOrEqual(dimensions.viewport + 2);
   });
 });
+
+
+test.describe('Concept 09 — Futuro scroll storytelling', () => {
+  test('pagina futuristica, SVG, GSAP e barra di navigazione', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const response = await page.goto('/futuro.html');
+    expect(response && response.ok()).toBeTruthy();
+    await expect(page.locator('.site-switch a')).toHaveCount(9);
+    await expect(page.locator('.site-switch a[aria-current="page"]')).toContainText('09 FUTURO');
+    await expect(page.locator('.van svg')).toBeVisible();
+    await expect(page.locator('.tree')).toHaveCount(6);
+    await expect(page.locator('.chapter')).toHaveCount(4);
+    await expect(page.locator('#card1')).toBeAttached();
+    await expect(page.locator('.finish')).toBeVisible();
+    await expect(page.locator('script[src*="gsap.min.js"]')).toHaveCount(1);
+    await expect(page.locator('script[src*="ScrollTrigger.min.js"]')).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+
+  test('mobile: selector e scena senza overflow orizzontale', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/futuro.html');
+    await expect(page.locator('.site-switch')).toBeVisible();
+    const widths = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+    }));
+    expect(widths.page).toBeLessThanOrEqual(widths.viewport + 2);
+  });
+});

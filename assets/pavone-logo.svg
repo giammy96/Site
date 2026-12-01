@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 132" role="img" aria-labelledby="title desc">
+<title id="title">Pavone Articoli Tecnici</title><desc id="desc">Marchio Pavone con ventaglio giallo, iniziale blu e dicitura Articoli Tecnici - Forniture Industriali.</desc>
+<g transform="translate(8 8)">
+<g fill="#f1d418" stroke="#f1d418" stroke-width="2">
+<path d="M56 59Q14 15 9 2Q49 8 68 51Z"/><path d="M64 49Q41 4 43 0Q77 17 78 47Z"/><path d="M75 45Q72 4 80 0Q104 28 88 49Z"/><path d="M87 49Q104 10 119 7Q121 42 98 57Z"/><path d="M96 60Q132 32 145 34Q132 67 103 72Z"/>
+</g>
+<g fill="#1787a3"><circle cx="18" cy="21" r="4"/><circle cx="48" cy="13" r="4"/><circle cx="82" cy="12" r="4"/><circle cx="116" cy="24" r="4"/><circle cx="135" cy="49" r="4"/></g>
+<path d="M38 104V35h42c25 0 39 13 39 34s-15 35-40 35H65v-18h13c13 0 20-6 20-17S91 52 78 52H60v52Z" fill="#08769a"/>
+</g>
+<text x="164" y="72" font-family="Arial,Helvetica,sans-serif" font-size="61" font-weight="900" letter-spacing="1.5" fill="#123d58">PAVONE</text>
+<path d="M164 86H496" stroke="#f1d418" stroke-width="5"/>
+<text x="165" y="108" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" letter-spacing="2.2" fill="#123d58">ARTICOLI TECNICI · FORNITURE INDUSTRIALI</text>
+</svg>

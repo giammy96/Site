@@ -136,7 +136,8 @@ test.describe('Concept 09 — Pavone Future Warehouse', () => {
     await expect(page.locator('.concept-bar a')).toHaveCount(9);
     await expect(page.locator('.concept-bar a[aria-current="page"]')).toContainText('09 FUTURO');
     await expect(page.locator('.hero h1')).toContainText('MAGAZZINO');
-    await expect(page.locator('#doorLeaf')).toBeVisible();
+    await expect(page.locator('#doorLeaf')).toHaveCount(0);
+    await expect(page.locator('.hero-warehouse')).toBeVisible();
     await expect(page.locator('.warehouse-stage')).toBeVisible();
     await expect(page.locator('.rack')).toHaveCount(2);
     await expect(page.locator('.chapter')).toHaveCount(6);

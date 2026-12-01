@@ -146,13 +146,16 @@ test.describe('Concept 09 — Pavone Future Warehouse', () => {
     await expect(page.locator('.shelf-load .box-item')).toHaveCount(24);
     await expect(page.locator('#productCloseup')).toBeAttached();
     await expect(page.locator('.dept')).toHaveCount(6);
-    await expect(page.locator('script[src*="gsap.min.js"]')).toHaveCount(1);
-    await expect(page.locator('script[src*="ScrollTrigger.min.js"]')).toHaveCount(1);
+    await expect(page.locator('html')).toHaveAttribute('data-motion-engine', 'native-scroll');
     await expect(page.locator('canvas')).toHaveCount(0);
-    for (const fraction of [0.12,0.28,0.48,0.68,0.88]) {
-      await page.evaluate(value => window.scrollTo(0, document.body.scrollHeight * value), fraction);
-      await page.waitForTimeout(120);
-    }
+    const before = await page.locator('#rackLeft').evaluate(el => getComputedStyle(el).transform);
+    await page.evaluate(() => document.querySelector('#percorso').scrollIntoView());
+    await page.waitForTimeout(100);
+    await page.evaluate(() => window.scrollBy(0, document.querySelector('#percorso').offsetHeight * 0.22));
+    await page.waitForTimeout(100);
+    const after = await page.locator('#rackLeft').evaluate(el => getComputedStyle(el).transform);
+    expect(after).not.toBe(before);
+    await expect(page.locator('.chapter.is-active')).toHaveCount(1);
     expect(errors).toEqual([]);
   });
   test('mobile: selettore, corsia e reparti senza overflow orizzontale', async ({ page }) => {

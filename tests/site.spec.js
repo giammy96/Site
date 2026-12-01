@@ -67,7 +67,7 @@ for (const site of sites) {
       await expect(page.locator('#facts .fact')).toHaveCount(4);
       await expect(page.locator('#request')).toHaveAttribute('href', /^mailto:/);
       await expect(page.locator('#source')).toHaveAttribute('href', /^https:\/\//);
-      await expect(page.locator('#back')).toHaveAttribute('href', new RegExp(site.file.replace('.', '\\\\.')));
+      await expect(page.locator('#back')).toHaveAttribute('href', new RegExp(site.file.replace('.', '\\.')));
       expect(errors).toEqual([]);
     });
   });

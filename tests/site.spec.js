@@ -133,7 +133,7 @@ test.describe('Concept 09 — Pavone Future Warehouse', () => {
     const response = await page.goto('/futuro.html');
     expect(response && response.ok()).toBeTruthy();
     await expect(page).toHaveTitle(/PAVONE FUTURO.*magazzino/i);
-    await expect(page.locator('.concept-bar a')).toHaveCount(9);
+    await expect(page.locator('.concept-bar a')).toHaveCount(11);
     await expect(page.locator('.concept-bar a[aria-current="page"]')).toContainText('09 FUTURO');
     await expect(page.locator('.hero h1')).toContainText('MAGAZZINO');
     await expect(page.locator('#doorLeaf')).toHaveCount(0);
@@ -167,3 +167,6 @@ test.describe('Concept 09 — Pavone Future Warehouse', () => {
     expect(widths.page).toBeLessThanOrEqual(widths.viewport + 2);
   });
 });
+
+test.describe('Concept 10 — Pavone Studio',()=>{test('editoriale con immagini e navigazione',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));const r=await page.goto('/studio.html');expect(r&&r.ok()).toBeTruthy();await expect(page).toHaveTitle(/PAVONE STUDIO/i);await expect(page.locator('.concept-bar a')).toHaveCount(11);await expect(page.locator('.concept-bar a[aria-current="page"]')).toContainText('10 STUDIO');await expect(page.locator('.tile')).toHaveCount(3);await expect(page.locator('.principle')).toHaveCount(3);expect(errors).toEqual([])});test('mobile senza overflow',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/studio.html');const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)}));expect(d.s).toBeLessThanOrEqual(d.w+2)})});
+test.describe('Concept 11 — Pavone Signal',()=>{test('filtri e richiesta email',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));const r=await page.goto('/signal.html');expect(r&&r.ok()).toBeTruthy();await expect(page).toHaveTitle(/PAVONE SIGNAL/i);await expect(page.locator('.concept-bar a')).toHaveCount(11);await expect(page.locator('.concept-bar a[aria-current="page"]')).toContainText('11 SIGNAL');await expect(page.locator('.request-card')).toHaveCount(5);await page.locator('[data-filter="air"]').click();await expect(page.locator('.request-card:visible')).toHaveCount(1);await page.locator('[data-filter="all"]').click();await page.locator('[data-topic="Pneumatica e fluidica"]').click();await expect(page.locator('#selected-topic')).toHaveText('Pneumatica e fluidica');await expect(page.locator('#mail-link')).toHaveAttribute('href',/subject=.*Pneumatica/);expect(errors).toEqual([])});test('mobile senza overflow',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/signal.html');const d=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)}));expect(d.s).toBeLessThanOrEqual(d.w+2)})});

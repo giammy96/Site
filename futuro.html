@@ -80,12 +80,37 @@ body{background-color:var(--pavone-base)}
 :where(.eyebrow,.kicker,.crumb){color:var(--pavone-structure)}
 :where(.card,.product-card,.inventory-card,.dept,.visual){background-color:var(--pavone-surface)}
 
-</style>
-</head>
+<style id="future-warehouse-hero">
+.hero{background:radial-gradient(ellipse at 78% 45%,#285563 0,#123541 43%,#071b25 100%)}
+.door-frame,.door-leaf{display:none!important}
+.hero-warehouse{position:absolute;z-index:1;right:2.5%;top:7%;width:57%;height:88%;perspective:1100px;pointer-events:none;overflow:hidden}
+.hero-warehouse:before{content:"";position:absolute;left:15%;right:15%;top:5%;height:48%;background:repeating-linear-gradient(90deg,transparent 0 24%,#77959a55 24.4% 25%,transparent 25.4% 49.5%),linear-gradient(180deg,#071b25,#1d414b);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.hero-rack{position:absolute;top:15%;bottom:7%;width:34%;border:8px solid #1787a3;border-bottom:0;background:repeating-linear-gradient(to bottom,transparent 0 23%,#f1d418 23.5% 25%,transparent 25.5% 49%);box-shadow:0 18px 35px #0008;transform-style:preserve-3d}
+.hero-rack.left{left:1%;transform:rotateY(22deg) skewY(2deg)}
+.hero-rack.right{right:1%;transform:rotateY(-22deg) skewY(-2deg)}
+.hero-rack:before,.hero-rack:after{content:"";position:absolute;top:0;bottom:0;width:8px;background:#83a2a4}
+.hero-rack:before{left:18%}.hero-rack:after{right:18%}
+.hero-boxes{position:absolute;left:9%;right:9%;height:17%;display:flex;align-items:end;gap:6px;padding:0 5%}
+.hero-boxes:nth-child(1){top:4%}.hero-boxes:nth-child(2){top:29%}.hero-boxes:nth-child(3){top:54%}.hero-boxes:nth-child(4){top:79%}
+.hero-boxes i{display:block;flex:1;height:80%;background:linear-gradient(135deg,#e6e5d7,#9aaba4);border:2px solid #e8eee6;box-shadow:4px 5px 0 #071b25}
+.hero-boxes i:nth-child(2){height:63%;background:linear-gradient(135deg,#f1d878,#a77f32)}
+.hero-boxes i:nth-child(3){height:94%;background:linear-gradient(135deg,#329f9b,#15586b)}
+.hero-aisle{position:absolute;left:27%;right:27%;bottom:-12%;height:75%;background:linear-gradient(90deg,#1d3840,#b2a06a 48%,#1d3840);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.85}
+.hero-rack-label{position:absolute;top:18%;z-index:2;padding:8px 11px;background:#f1d418;color:#102a34;font:9px var(--mono);letter-spacing:.1em}
+.hero-rack-label.a{left:23%}.hero-rack-label.b{right:21%}
+.hero-copy{z-index:4}
+@media(max-width:760px){.hero-warehouse{right:-22%;top:35%;width:95%;height:62%;opacity:.72}.hero-copy{padding-top:8px}.hero-rack{width:39%;top:15%;bottom:5%;border-width:5px}.hero-rack-label{top:13%;font-size:7px;padding:6px}}
+@media(max-width:430px){.hero-warehouse{right:-35%;width:112%;opacity:.58}.hero-rack-label{display:none}}
+</style></style>
+<style id="pavone-brand-system">
+.pavone-brand-lockup{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:max-content!important;max-width:100%!important;padding:6px 10px!important;background:#fff!important;border:1px solid #dce5e5!important;border-radius:5px!important;box-shadow:0 3px 14px #001c2b18!important;line-height:0!important;flex:0 0 auto!important}
+.pavone-brand-lockup img{display:block!important;width:clamp(150px,17vw,205px)!important;height:auto!important;max-height:54px!important;object-fit:contain!important}
+@media(max-width:600px){.pavone-brand-lockup{padding:5px 7px!important}.pavone-brand-lockup img{width:142px!important;max-height:43px!important}}
+</style></head>
 <body>
 <nav class="concept-bar" aria-label="Selezione concept"><b>ESPLORA PAVONE</b><a href="./index.html">01 INDUSTRIA</a><a href="./modello-02.html">02 HOBBY</a><a href="./modello-03.html">03 CATALOGO</a><a href="./modello-04.html">04 FIELDWORK</a><a href="./modello-05.html">05 ARCHIVIO</a><a href="./modello-06.html">06 FACILITY</a><a href="./modello-07.html">07 ACQUISTI</a><a href="./magazzino.html">08 MAGAZZINO</a><a href="./futuro.html" aria-current="page">09 FUTURO</a></nav>
 <div class="progress"><i id="progressBar"></i></div>
-<header class="hero" id="ingresso"><div class="hero-grid"></div><div class="door-frame"></div><div class="door-leaf" id="doorLeaf"></div><div class="hero-copy"><div class="kicker">PAVONE / ARTICOLI TECNICI · DAL 1980</div><h1>ENTRA NEL<br><span>MAGAZZINO.</span></h1><p>Le porte si aprono su un’azienda di forniture tecniche: scaffalature industriali, cassette, bancali, materiali e reparti organizzati. Scorri per attraversare il magazzino e scoprirlo dall’interno.</p><a class="hero-cta" href="#dentro">APRI IL PORTONE E ENTRA ↓</a><div class="hero-meta"><span><b>●</b> ACCESSO APERTO</span><span>06 REPARTI</span><span>FORNITURE TECNICHE</span></div></div><div class="scroll-cue">SCORRI PER ENTRARE ↓</div></header>
+<header class="hero" id="ingresso"><div class="hero-grid"></div><div class="hero-warehouse" aria-hidden="true"><div class="hero-aisle"></div><div class="hero-rack-label a">REPARTO A · TRASMISSIONE</div><div class="hero-rack-label b">REPARTO B · PNEUMATICA</div><div class="hero-rack left"><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div></div><div class="hero-rack right"><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div></div></div><div class="hero-copy"><a class="pavone-brand-lockup future-brand" href="./index.html"><img src="./assets/pavone-logo.svg" alt="Pavone — Articoli tecnici e forniture industriali" width="205" height="52"></a><div class="kicker">PAVONE / ARTICOLI TECNICI · DAL 1980</div><h1>ENTRA NEL<br><span>MAGAZZINO.</span></h1><p>Sei dentro un’azienda di forniture tecniche: scaffalature industriali a tutta altezza, cassette, componenti, corsie e reparti organizzati. Scorri per attraversare il magazzino e scoprirlo dall’interno.</p><a class="hero-cta" href="#dentro">ENTRA NEL MAGAZZINO ↓</a><div class="hero-meta"><span><b>●</b> ACCESSO APERTO</span><span>06 REPARTI</span><span>FORNITURE TECNICHE</span></div></div><div class="scroll-cue">SCORRI PER ENTRARE ↓</div></header>
 <section class="intro" id="dentro"><div><div class="kicker">01 / LA SOGLIA</div><h2>Un passo dentro.<br>Tutto al suo posto.</h2></div><p>Non stai guardando una strada: sei nel corridoio centrale del magazzino. Gli scaffali scorrono ai lati, le etichette indicano i reparti e ogni tappa ti porta vicino a una famiglia di prodotti.</p></section>
 <section class="walkthrough" id="percorso"><div class="warehouse-stage" id="warehouseStage">
 <div class="ceiling"></div><div class="ceiling-beams"></div><div class="light l1"></div><div class="light l2"></div><div class="light l3"></div><div class="backwall"></div><div class="floor"></div><div class="aisle-line"></div><div class="aisle-sign sign-left">REPARTO A · TRASMISSIONE</div><div class="aisle-sign sign-right">REPARTO B · PNEUMATICA</div><div class="rack-labels"><span>STOCK 01</span><span>STOCK 02</span><span>STOCK 03</span></div>

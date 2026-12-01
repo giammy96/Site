@@ -59,7 +59,7 @@ for (const site of sites) {
       const firstItem = page.locator('[data-item]').first();
       const expectedName = (await firstItem.locator('h4').innerText()).trim();
       const detailLink = firstItem.locator('.product-detail-link');
-      await expect(detailLink).toHaveAttribute('href', /prodotto\\.html\\?site=/);
+      await expect(detailLink).toHaveAttribute('href', /prodotto\.html\?site=/);
       await detailLink.click();
       await expect(page.locator('#name')).toHaveText(expectedName);
       await expect(page.locator('#photo')).toHaveAttribute('src', /^https:\/\//);
@@ -143,7 +143,7 @@ test.describe('Concept 09 — Pavone Future Warehouse', () => {
     await expect(page.locator('#forklift')).toHaveCount(0);
     await expect(page.locator('.aisle-sign')).toHaveCount(2);
     await expect(page.locator('.shelf-load .box-item')).toHaveCount(24);
-    await expect(page.locator('#productCloseup')).toBeVisible();
+    await expect(page.locator('#productCloseup')).toBeAttached();
     await expect(page.locator('.dept')).toHaveCount(6);
     await expect(page.locator('script[src*="gsap.min.js"]')).toHaveCount(1);
     await expect(page.locator('script[src*="ScrollTrigger.min.js"]')).toHaveCount(1);

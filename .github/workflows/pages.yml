@@ -67,6 +67,7 @@ jobs:
           cp magazzino.html _site/
           cp studio.html _site/
           cp signal.html _site/
+          cp others.html _site/
           cp -r assets _site/
           cp prodotto.html _site/
           cp -R docs _site/docs

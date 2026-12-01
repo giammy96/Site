@@ -8,6 +8,39 @@ body[data-site="06"]{background:#e9f0eb;color:#173c35;--a:#78a944;--ink:#153b34;
 body[data-site="07"]{background:#f5f0e8;color:#211f1b;--a:#ff6b4a;--ink:#211f1b;--paper:#fffdf8}body[data-site="07"] .visual{box-shadow:8px 8px 0 var(--ink)}
 @media(max-width:760px){.layout{grid-template-columns:1fr;gap:23px}.visual{min-height:290px;padding:18px}.visual img{height:265px}main{padding:23px 5vw 50px}.facts{grid-template-columns:1fr 1fr}.bar{gap:10px;flex-wrap:wrap}}
 .pv-product-logo{display:flex;align-items:center;gap:9px;color:#fff}.pv-product-mark{width:29px;height:29px;display:grid;place-items:center;background:var(--a);color:white;font:800 16px "Space Grotesk";border-radius:50%}.pv-product-logo>span:last-child{display:flex;flex-direction:column;line-height:1;letter-spacing:1px}.pv-product-logo small{font:8px "DM Mono";letter-spacing:1.4px;color:#b4c7c9;margin-top:4px}
+
+
+/* PAVONE COLOR SYSTEM — 60 / 30 / 10
+   60% base: quiet neutral surfaces for legibility.
+   30% structure: Pavone blue / violet for navigation and major panels.
+   10% accent: signal yellow for actions, active states and key details.
+   Concept-specific typography, layout and imagery remain untouched. */
+:root{
+ --pavone-base:#f4f6f3;
+ --pavone-surface:#ffffff;
+ --pavone-structure:#1787a3;
+ --pavone-depth:#392f5a;
+ --pavone-accent:#f1d418;
+ --pavone-green:#329f5b;
+ --pavone-ink:#102a34;
+}
+body{background-color:var(--pavone-base)}
+:where(.site-switch,.switch,.concept-bar,.bar){background-color:var(--pavone-ink);color:#fff}
+:where(.site-switch span,.switch b,.concept-bar b,.bar b){color:var(--pavone-accent)}
+:where(.site-switch a[aria-current],.switch a[aria-current],.concept-bar a[aria-current],.tabs button.on){
+ color:var(--pavone-ink);
+ background-color:var(--pavone-accent);
+ border-color:var(--pavone-accent);
+}
+:where(.site-switch a:hover,.switch a:hover,.concept-bar a:hover){color:var(--pavone-accent)}
+:where(.hero-cta,.cta,.btn-primary,.button-primary,.primary-button,[data-primary-action]){
+ background-color:var(--pavone-accent);
+ color:var(--pavone-ink);
+}
+:where(.hero-cta,.cta,.btn-primary,.button-primary,.primary-button,[data-primary-action]):hover{filter:brightness(.96)}
+:where(.eyebrow,.kicker,.crumb){color:var(--pavone-structure)}
+:where(.card,.product-card,.inventory-card,.dept,.visual){background-color:var(--pavone-surface)}
+
 </style><style>.concept-bar{position:relative;z-index:1000;min-height:42px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;padding:5px 12px;background:#071b25;color:#dce8e8;font:9px "DM Mono",monospace;letter-spacing:.04em}.concept-bar span{color:#f1d418;margin:0 10px}.concept-bar a{padding:7px 9px;color:inherit;text-decoration:none;border:1px solid transparent;white-space:nowrap}.concept-bar a:hover,.concept-bar a[aria-current=page]{border-color:#f1d418;color:#f1d418}@media(max-width:700px){.concept-bar{justify-content:flex-start;gap:2px}.concept-bar span{width:100%;margin:2px 6px}.concept-bar a{font-size:8px;padding:6px}}</style><style>.site-switch{position:relative;z-index:1000;display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;min-height:42px;padding:5px 10px;background:#071b25;color:#dce8e8;font:9px 'DM Mono',monospace}.site-switch b{color:#f1d418;margin:0 10px}.site-switch a{padding:7px 8px;border:1px solid transparent;white-space:nowrap;color:inherit;text-decoration:none}.site-switch a:hover,.site-switch a[aria-current=page]{border-color:#f1d418;color:#f1d418}@media(max-width:760px){.site-switch{justify-content:flex-start}.site-switch b{width:100%;margin:2px 6px}.site-switch a{font-size:8px;padding:6px}}</style><style>.concept-bar{position:relative;z-index:1000;min-height:42px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;padding:5px 12px;background:#071b25;color:#dce8e8;font:9px 'DM Mono',monospace;letter-spacing:.04em}.concept-bar span{color:#f1d418;margin:0 10px}.concept-bar a{padding:7px 9px;color:inherit;text-decoration:none;border:1px solid transparent;white-space:nowrap}.concept-bar a:hover,.concept-bar a[aria-current=page]{border-color:#f1d418;color:#f1d418}@media(max-width:700px){.concept-bar{justify-content:flex-start}.concept-bar span{width:100%;margin:2px 6px}.concept-bar a{font-size:8px;padding:6px}}</style></head><body data-site="01"><nav class="bar"><b class="pv-product-logo"><span class="pv-product-mark">P.</span><span>PAVONE<small>SCHEDA PRODOTTO</small></span></b><a id="backTop" href="index.html?view=warehouse">← TORNA AL MAGAZZINO</a> <a href="./magazzino.html">08 MAGAZZINO ↗</a></nav><main><div class="crumb">PAVONE / CATALOGO / <span id="crumb">ARTICOLO</span></div><div class="layout"><div class="visual"><span id="ref">RIF. DEMO</span><img id="photo" alt="Immagine di riferimento"></div><section><div class="eyebrow" id="brand">SCHEDA TECNICA</div><h1 id="name">Prodotto</h1><p class="sub" id="intro"></p><div class="meta"><span id="code"></span><span id="category"></span><span>IMMAGINE DI RIFERIMENTO</span></div><div class="actions"><a id="request" href="#">RICHIEDI INFORMAZIONI ↗</a><a class="secondary" id="manufacturer" target="_blank" rel="noopener">SITO FONTE ↗</a></div><div class="panel"><h2>Descrizione e impiego</h2><p id="description"></p></div><div class="panel"><h2>Caratteristiche di riferimento</h2><div class="facts" id="facts"></div><p class="note">Testi tecnici sintetizzati da fonti pubbliche del produttore o del fornitore indicato. L’immagine è illustrativa e può non corrispondere al codice dimostrativo. Prezzo, disponibilità, variante e compatibilità vanno verificati prima di una richiesta reale.</p><a class="source" id="source" target="_blank" rel="noopener">Consulta la scheda originale ↗</a></div><a class="back" id="back" href="index.html?view=warehouse">← TORNA AGLI ARTICOLI</a></section></div></main>
 <script>
 const p=new URLSearchParams(location.search),site=p.get('site')||'01',name=p.get('name')||'Articolo dimostrativo',code=p.get('code')||'DEMO',cat=p.get('category')||'Catalogo',desc=p.get('description')||'Articolo dimostrativo del catalogo.';

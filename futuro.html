@@ -102,6 +102,36 @@ body{background-color:var(--pavone-base)}
 .hero-copy{z-index:4}
 @media(max-width:760px){.hero-warehouse{right:-22%;top:35%;width:95%;height:62%;opacity:.72}.hero-copy{padding-top:8px}.hero-rack{width:39%;top:15%;bottom:5%;border-width:5px}.hero-rack-label{top:13%;font-size:7px;padding:6px}}
 @media(max-width:430px){.hero-warehouse{right:-35%;width:112%;opacity:.58}.hero-rack-label{display:none}}
+
+/* MOTION + ART DIRECTION — native scroll engine, no external animation dependency */
+.hero{isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 74% 48%,#83c6ce20,transparent 42%),linear-gradient(90deg,#06151d88,transparent 72%)}
+.hero-grid{animation:gridBreath 9s ease-in-out infinite alternate}
+.hero-warehouse{filter:drop-shadow(0 28px 55px #0009);transform:translate3d(0,0,0);animation:warehouseReveal 1.25s cubic-bezier(.16,1,.3,1) both}
+.hero-rack{animation:rackSettle 1.4s cubic-bezier(.16,1,.3,1) both}
+.hero-rack.right{animation-delay:.12s}.hero-rack.left{animation-delay:.04s}
+.hero-boxes i{position:relative;overflow:hidden}
+.hero-boxes i:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#fff9 48%,transparent 70%);transform:translateX(-130%);animation:boxGlint 5s ease-in-out infinite}
+.hero-boxes:nth-child(2) i:after{animation-delay:1.2s}
+.hero-copy>*{animation:copyRise .8s cubic-bezier(.16,1,.3,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}.hero-copy>*:nth-child(6){animation-delay:.4s}
+.light{animation:lightPulse 4s ease-in-out infinite alternate}.light.l2{animation-delay:1s}.light.l3{animation-delay:2s}
+.warehouse-stage{--walk-progress:0;perspective:1100px}
+.rack,.backwall,.floor,.ceiling,.ceiling-beams,.aisle-sign,.aisle-line,.light{will-change:transform,opacity}
+.chapter{transition:opacity .42s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .42s}
+.chapter.is-active{opacity:1;visibility:visible;transform:translateY(0)}
+.chapter-index{font-variant-numeric:tabular-nums;transition:opacity .2s}
+.product-closeup{will-change:transform,opacity}
+.dept{transition:transform .35s ease,box-shadow .35s ease}
+.dept:hover{transform:translateY(-8px);box-shadow:0 22px 45px #102a3420}
+@keyframes warehouseReveal{from{opacity:0;transform:translate3d(5%,2%,0) scale(.92)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes rackSettle{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes copyRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes boxGlint{0%,68%,100%{transform:translateX(-130%)}82%{transform:translateX(130%)}}
+@keyframes lightPulse{from{opacity:.55;filter:brightness(.85)}to{opacity:1;filter:brightness(1.3)}}
+@keyframes gridBreath{from{opacity:.12;transform:scale(1)}to{opacity:.28;transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.hero-grid,.hero-warehouse,.hero-rack,.hero-boxes i:after,.hero-copy>*,.light{animation:none!important}.chapter,.dept{transition:none!important}}
+
 </style>
 <style id="pavone-brand-system">
 .pavone-brand-lockup{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:max-content!important;max-width:100%!important;padding:6px 10px!important;background:#fff!important;border:1px solid #dce5e5!important;border-radius:5px!important;box-shadow:0 3px 14px #001c2b18!important;line-height:0!important;flex:0 0 auto!important}
@@ -139,20 +169,53 @@ body{background-color:var(--pavone-base)}
 </div></section>
 <section class="contact"><div><div class="kicker">04 / PROSSIMO PASSO</div><h2>TI SERVE<br>UN COMPONENTE?</h2><p>Indicaci il codice, il modello o l'applicazione. Ti aiutiamo a individuare la famiglia e il prodotto corretto.</p><a href="mailto:info@pavone.it?subject=Richiesta%20informazioni%20Pavone">RICHIEDI INFORMAZIONI ↗</a></div><div class="contact-aside"><div>01 — IDENTIFICHIAMO L'ESIGENZA</div><div>02 — CERCHIAMO IL COMPONENTE</div><div>03 — TI SUPPORTIAMO NELLA FORNITURA</div></div></section>
 <footer><span>PAVONE / FUTURO — MAGAZZINO IMMERSIVO</span><span>ENTRA · ESPLORA · TROVA</span><a href="./index.html">TORNA AI CONCEPT ↑</a></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-(()=>{const chapters=gsap.utils.toArray('.chapter');if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches){chapters.forEach((c,i)=>{if(i===0){c.style.opacity=1;c.style.visibility='visible';c.style.transform='none'}});return}
-gsap.registerPlugin(ScrollTrigger);
-gsap.to('#progressBar',{width:'100%',ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true}});
 
-const tl=gsap.timeline({scrollTrigger:{trigger:'#percorso',start:'top top',end:'bottom bottom',scrub:1,pin:'.warehouse-stage',pinSpacing:false}});
-chapters.forEach((chapter,i)=>{const at=i;tl.addLabel('chapter'+i,at);if(i)tl.to(chapters[i-1],{autoAlpha:0,y:-18,duration:.18},at);tl.fromTo(chapter,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.22},at);tl.to('#chapterIndex',{textContent:String(i+1).padStart(2,'0'),duration:.01},at)});
-tl.to('#rackLeft',{xPercent:-20,scale:1.22,ease:'none'},0).to('#rackRight',{xPercent:20,scale:1.22,ease:'none'},0);
-tl.to('.backwall',{scale:1.8,yPercent:22,ease:'none'},0).to('.floor',{scale:1.4,yPercent:8,ease:'none'},0);
-tl.to('.light',{y:90,opacity:.35,stagger:.08,ease:'none'},0);
-tl.to('#productCloseup',{autoAlpha:1,scale:1,rotation:0,duration:.2},1.05).to('#productCloseup',{autoAlpha:0,scale:.8,rotation:12,duration:.2},2.1);
-tl.to('#stageMeter',{height:'100%',ease:'none'},0);
-gsap.utils.toArray('.dept').forEach((el,i)=>gsap.from(el,{y:35,autoAlpha:0,duration:.55,delay:i*.05,scrollTrigger:{trigger:'.departments',start:'top 72%'}}));
+<script>
+(()=> {
+  const root=document.documentElement;
+  const section=document.querySelector('#percorso');
+  const stage=document.querySelector('#warehouseStage');
+  if(!section||!stage) return;
+  const chapters=[...document.querySelectorAll('.chapter')];
+  const left=document.querySelector('#rackLeft'),right=document.querySelector('#rackRight');
+  const wall=document.querySelector('.backwall'),floor=document.querySelector('.floor');
+  const ceiling=document.querySelector('.ceiling'),beams=document.querySelector('.ceiling-beams');
+  const signs=[...document.querySelectorAll('.aisle-sign')],lights=[...document.querySelectorAll('.light')];
+  const product=document.querySelector('#productCloseup'),index=document.querySelector('#chapterIndex');
+  const meter=document.querySelector('#stageMeter'),progress=document.querySelector('#progressBar');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking=false,lastChapter=-1;
+  root.dataset.motionEngine='native-scroll';
+  const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
+  const paint=()=>{
+    ticking=false;
+    const rect=section.getBoundingClientRect();
+    const distance=Math.max(1,section.offsetHeight-stage.clientHeight);
+    const p=reduce?0:clamp(-rect.top/distance);
+    stage.style.setProperty('--walk-progress',p.toFixed(4));
+    if(progress){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);progress.style.width=(clamp(scrollY/max)*100)+'%'}
+    const zoom=1+p*.58;
+    if(left)left.style.transform='perspective(500px) rotateY(17deg) translate3d('+(-p*145)+'px,0,0) scale('+zoom+')';
+    if(right)right.style.transform='perspective(500px) rotateY(-17deg) translate3d('+(p*145)+'px,0,0) scale('+zoom+')';
+    if(wall)wall.style.transform='scale('+(1+p*1.35)+') translateY('+(p*22)+'%)';
+    if(floor)floor.style.transform='perspective(450px) rotateX(42deg) scale('+(1+p*.48)+') translateY('+(p*8)+'%)';
+    if(ceiling)ceiling.style.transform='scale('+(1+p*.35)+') translateY('+(p*9)+'%)';
+    if(beams)beams.style.transform='scale('+(1+p*.3)+') translateY('+(p*8)+'%)';
+    signs.forEach((el,i)=>{el.style.transform='perspective(400px) rotateY('+(i?-12:12)+'deg) translateY('+(p*150)+'px)';el.style.opacity=String(1-p*.5)});
+    lights.forEach((el,i)=>{el.style.transform='translate3d(0,'+(p*(80+i*24))+'px,0) scale('+(1+p*.3)+')';el.style.opacity=String(1-p*.5)});
+    if(meter)meter.style.height=(p*100)+'%';
+    const active=Math.min(chapters.length-1,Math.floor(p*chapters.length));
+    chapters.forEach((el,i)=>{const on=i===active;el.classList.toggle('is-active',on);el.style.opacity=on?'1':'0';el.style.visibility=on?'visible':'hidden';el.style.transform=on?'translateY(0)':'translateY('+(i<active?-18:22)+'px)'});
+    if(active!==lastChapter&&index){index.textContent=String(active+1).padStart(2,'0');lastChapter=active}
+    if(product){const v=clamp((p-.16)/.08)*clamp((.39-p)/.08);product.style.opacity=String(reduce?0:v);product.style.transform='scale('+(0.72+v*.28)+') rotate('+(12-v*12)+'deg)'}
+  };
+  const requestPaint=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
+  window.addEventListener('scroll',requestPaint,{passive:true});
+  window.addEventListener('resize',requestPaint);
+  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-revealed');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.dept').forEach(el=>observer.observe(el))}
+  else document.querySelectorAll('.dept').forEach(el=>el.classList.add('is-revealed'));
+  requestPaint();
 })();
 </script>
+
 </body></html>

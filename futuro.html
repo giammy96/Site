@@ -80,6 +80,7 @@ body{background-color:var(--pavone-base)}
 :where(.eyebrow,.kicker,.crumb){color:var(--pavone-structure)}
 :where(.card,.product-card,.inventory-card,.dept,.visual){background-color:var(--pavone-surface)}
 
+</style>
 <style id="future-warehouse-hero">
 .hero{background:radial-gradient(ellipse at 78% 45%,#285563 0,#123541 43%,#071b25 100%)}
 
@@ -143,7 +144,7 @@ body{background-color:var(--pavone-base)}
 (()=>{const chapters=gsap.utils.toArray('.chapter');if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches){chapters.forEach((c,i)=>{if(i===0){c.style.opacity=1;c.style.visibility='visible';c.style.transform='none'}});return}
 gsap.registerPlugin(ScrollTrigger);
 gsap.to('#progressBar',{width:'100%',ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true}});
-gsap.to('#doorLeaf',{rotationY:-78,transformPerspective:900,ease:'power2.inOut',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+
 const tl=gsap.timeline({scrollTrigger:{trigger:'#percorso',start:'top top',end:'bottom bottom',scrub:1,pin:'.warehouse-stage',pinSpacing:false}});
 chapters.forEach((chapter,i)=>{const at=i;tl.addLabel('chapter'+i,at);if(i)tl.to(chapters[i-1],{autoAlpha:0,y:-18,duration:.18},at);tl.fromTo(chapter,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.22},at);tl.to('#chapterIndex',{textContent:String(i+1).padStart(2,'0'),duration:.01},at)});
 tl.to('#rackLeft',{xPercent:-20,scale:1.22,ease:'none'},0).to('#rackRight',{xPercent:20,scale:1.22,ease:'none'},0);

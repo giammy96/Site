@@ -140,7 +140,9 @@ test.describe('Concept 09 — Pavone Future Warehouse', () => {
     await expect(page.locator('.warehouse-stage')).toBeVisible();
     await expect(page.locator('.rack')).toHaveCount(2);
     await expect(page.locator('.chapter')).toHaveCount(6);
-    await expect(page.locator('#forklift')).toHaveCount(0);\n    await expect(page.locator('.aisle-sign')).toHaveCount(2);\n    await expect(page.locator('.shelf-load .box-item')).toHaveCount(24);
+    await expect(page.locator('#forklift')).toHaveCount(0);
+    await expect(page.locator('.aisle-sign')).toHaveCount(2);
+    await expect(page.locator('.shelf-load .box-item')).toHaveCount(24);
     await expect(page.locator('#productCloseup')).toBeVisible();
     await expect(page.locator('.dept')).toHaveCount(6);
     await expect(page.locator('script[src*="gsap.min.js"]')).toHaveCount(1);

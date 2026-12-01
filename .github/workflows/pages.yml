@@ -65,6 +65,8 @@ jobs:
           cp modello-07.html _site/
           cp futuro.html _site/
           cp magazzino.html _site/
+          cp studio.html _site/
+          cp signal.html _site/
           cp -r assets _site/
           cp prodotto.html _site/
           cp -R docs _site/docs

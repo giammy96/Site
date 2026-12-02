@@ -142,17 +142,63 @@ body{background-color:var(--pavone-base)}
 
 /* PAVONE EDITORIAL IMAGE LAYER — photographic accents */
 .intro{background-image:linear-gradient(90deg,rgba(7,27,37,.86),rgba(7,27,37,.56)),url("https://afes.pro/images/009/672/780/9672780/392x392/sistema-pozharotusheniya-na-sklade-10.jpg");background-size:cover;background-position:center 48%;background-blend-mode:normal}.intro:after{opacity:.22}
-</style></head>
+</style>
+<style id="pavone-scroll-film">
+/* Cinematic warehouse film, scrubbed directly by page scroll */
+#warehouseStage{background:#071b25}
+#warehouseStage .aisle-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:0;opacity:0;transition:opacity .45s ease;filter:saturate(.82) contrast(1.06)}
+#warehouseStage.has-film .aisle-film{opacity:1}
+#warehouseStage.has-film:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#06151d9c 0%,#06151d35 43%,#06151d12 72%,#06151d4a 100%),linear-gradient(0deg,#06151d9c 0%,transparent 34%,#06151d35 100%)}
+#warehouseStage.has-film .ceiling,#warehouseStage.has-film .ceiling-beams,#warehouseStage.has-film .backwall,#warehouseStage.has-film .floor,#warehouseStage.has-film .aisle-line,#warehouseStage.has-film .aisle-sign,#warehouseStage.has-film .rack-labels,#warehouseStage.has-film>.rack{display:none!important}
+#warehouseStage.has-film .story-overlay{z-index:9}
+#warehouseStage.has-film .stage-foot,#warehouseStage.has-film .stage-meter{z-index:10}
+#warehouseStage .product-closeup{display:none}
+.emerging-products{position:absolute;inset:0;z-index:7;pointer-events:none}
+.emerge-item{--side:1;position:absolute;width:clamp(112px,12vw,166px);min-height:130px;padding:13px 13px 12px;border:1px solid #ffffff8a;border-radius:3px;background:linear-gradient(145deg,#f7f8f2f2,#dbe6e1ed);color:#102a34;box-shadow:0 20px 55px #0008,0 0 0 5px #ffffff12;opacity:0;transform:translate3d(0,35px,0) scale(.5) rotate(-8deg);transform-origin:center center;will-change:transform,opacity;backdrop-filter:blur(8px)}
+.emerge-item:nth-child(odd){left:16%;top:24%}.emerge-item:nth-child(even){right:15%;top:29%}
+.emerge-item:nth-child(3){left:22%;top:59%}.emerge-item:nth-child(4){right:22%;top:58%}
+.emerge-item:nth-child(5){left:36%;top:17%}.emerge-item:nth-child(6){right:35%;top:19%}
+.emerge-visual{height:82px;display:grid;place-items:center;margin-bottom:8px;background:linear-gradient(145deg,#e6eeea,#c7d8d2);border:1px solid #b8cbc4}
+.emerge-visual svg{width:72px;height:72px;overflow:visible}
+.emerge-code{font:8px var(--mono);letter-spacing:.13em;color:#1787a3}
+.emerge-name{font:700 11px/1.2 var(--sans);margin-top:4px;text-transform:uppercase;letter-spacing:.015em}
+.emerge-item:after{content:"";position:absolute;left:13px;right:13px;bottom:7px;height:2px;background:#f1d418}
+@media(max-width:760px){
+ #warehouseStage .aisle-film{object-position:center}
+ .emerge-item{width:clamp(90px,25vw,122px);min-height:105px;padding:8px}
+ .emerge-visual{height:58px}.emerge-visual svg{width:54px;height:54px}
+ .emerge-item:nth-child(odd){left:3%;top:21%}.emerge-item:nth-child(even){right:3%;top:28%}
+ .emerge-item:nth-child(3){left:4%;top:61%}.emerge-item:nth-child(4){right:4%;top:63%}
+ .emerge-item:nth-child(5){left:30%;top:10%}.emerge-item:nth-child(6){right:30%;top:12%}
+ .emerge-name{font-size:9px}.emerge-code{font-size:7px}
+ #warehouseStage.has-film:after{background:linear-gradient(90deg,#06151d65,transparent 65%),linear-gradient(0deg,#06151d9c 0%,transparent 40%)}
+}
+@media(prefers-reduced-motion:reduce){#warehouseStage .aisle-film{transition:none}.emerge-item{transition:none!important}}
+</style>
+</head>
 <body>
 <nav class="concept-bar" aria-label="Selezione concept"><b>ESPLORA PAVONE</b><a href="./index.html">01 INDUSTRIA</a><a href="./modello-02.html">02 HOBBY</a><a href="./modello-03.html">03 CATALOGO</a><a href="./modello-04.html">04 FIELDWORK</a><a href="./modello-05.html">05 ARCHIVIO</a><a href="./modello-06.html">06 FACILITY</a><a href="./modello-07.html">07 ACQUISTI</a><a href="./magazzino.html">08 MAGAZZINO</a><a href="./futuro.html" aria-current="page">09 FUTURO</a><a href="./studio.html">10 STUDIO</a><a href="./signal.html">11 SIGNAL</a><a href="./others.html">12 OTHERS</a></nav>
 <div class="progress"><i id="progressBar"></i></div>
 <header class="hero" id="ingresso"><div class="hero-grid"></div><div class="hero-warehouse" aria-hidden="true"><div class="hero-aisle"></div><div class="hero-rack-label a">REPARTO A · TRASMISSIONE</div><div class="hero-rack-label b">REPARTO B · PNEUMATICA</div><div class="hero-rack left"><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div></div><div class="hero-rack right"><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div><div class="hero-boxes"><i></i><i></i><i></i></div></div></div><div class="hero-copy"><a class="pavone-brand-lockup future-brand" href="./index.html"><img src="https://www.pavonearticolitecnici.it/immagini/logo8little.gif" alt="Pavone — Articoli tecnici e forniture industriali" width="205" height="52"></a><div class="kicker">PAVONE / ARTICOLI TECNICI · DAL 1980</div><h1>ENTRA NEL<br><span>MAGAZZINO.</span></h1><p>Sei dentro un’azienda di forniture tecniche: scaffalature industriali a tutta altezza, cassette, componenti, corsie e reparti organizzati. Scorri per attraversare il magazzino e scoprirlo dall’interno.</p><a class="hero-cta" href="#dentro">ENTRA NEL MAGAZZINO ↓</a><div class="hero-meta"><span><b>●</b> ACCESSO APERTO</span><span>06 REPARTI</span><span>FORNITURE TECNICHE</span></div></div><div class="scroll-cue">SCORRI PER ENTRARE ↓</div></header>
 <section class="intro" id="dentro"><div><div class="kicker">01 / LA SOGLIA</div><h2>Un passo dentro.<br>Tutto al suo posto.</h2></div><p>Non stai guardando una strada: sei nel corridoio centrale del magazzino. Gli scaffali scorrono ai lati, le etichette indicano i reparti e ogni tappa ti porta vicino a una famiglia di prodotti.</p></section>
 <section class="walkthrough" id="percorso"><div class="warehouse-stage" id="warehouseStage">
+<video class="aisle-film" id="aisleFilm" muted playsinline preload="auto" aria-hidden="true">
+ <source src="./assets/pavone-magazzino-scroll.mp4" type="video/mp4">
+</video>
+
 <div class="ceiling"></div><div class="ceiling-beams"></div><div class="light l1"></div><div class="light l2"></div><div class="light l3"></div><div class="backwall"></div><div class="floor"></div><div class="aisle-line"></div><div class="aisle-sign sign-left">REPARTO A · TRASMISSIONE</div><div class="aisle-sign sign-right">REPARTO B · PNEUMATICA</div><div class="rack-labels"><span>STOCK 01</span><span>STOCK 02</span><span>STOCK 03</span></div>
 <div class="rack left" id="rackLeft"><div class="shelf-load"><i class="box-item"></i><i class="box-item"></i><i class="box-item"></i></div><div class="shelf-load"><i class="box-item"></i><i class="box-item"></i><i class="box-item"></i></div><div class="shelf-load"><i class="box-item"></i><i class="box-item"></i><i class="box-item"></i></div><div class="shelf-load"><i class="box-item"></i><i class="box-item"></i><i class="box-item"></i></div></div>
 <div class="rack right" id="rackRight"><div class="shelf-load"><i class="box-item"></i><i class="box-item"></i><i class="box-item"></i></div><div class="shelf-load"><i class="box-item"></i><i class="box-item"></i><i class="box-item"></i></div><div class="shelf-load"><i class="box-item"></i><i class="box-item"></i><i class="box-item"></i></div><div class="shelf-load"><i class="box-item"></i><i class="box-item"></i><i class="box-item"></i></div></div>
 <svg class="product-closeup" id="productCloseup" viewBox="0 0 240 240" role="img" aria-label="Cuscinetto tecnico illustrato"><circle cx="120" cy="120" r="105" fill="#1787a3" stroke="#dce8e5" stroke-width="9"/><circle cx="120" cy="120" r="74" fill="#d7e0da" stroke="#71878a" stroke-width="8"/><circle cx="120" cy="120" r="42" fill="#071b25" stroke="#f1d418" stroke-width="9"/><g fill="#f1d418" stroke="#7c6d27" stroke-width="3"><circle cx="120" cy="38" r="10"/><circle cx="178" cy="62" r="10"/><circle cx="202" cy="120" r="10"/><circle cx="178" cy="178" r="10"/><circle cx="120" cy="202" r="10"/><circle cx="62" cy="178" r="10"/><circle cx="38" cy="120" r="10"/><circle cx="62" cy="62" r="10"/></g></svg>
+
+<div class="emerging-products" aria-hidden="true">
+ <div class="emerge-item" data-emerge="0"><div class="emerge-visual"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="37" fill="#1787a3" stroke="#607d83" stroke-width="5"/><circle cx="50" cy="50" r="24" fill="#dbe5df" stroke="#788f91" stroke-width="5"/><circle cx="50" cy="50" r="11" fill="#102a34" stroke="#f1d418" stroke-width="5"/><g fill="#f1d418"><circle cx="50" cy="15" r="4"/><circle cx="85" cy="50" r="4"/><circle cx="50" cy="85" r="4"/><circle cx="15" cy="50" r="4"/></g></svg></div><div class="emerge-code">PAVONE / 01</div><div class="emerge-name">Cuscinetti e supporti</div></div>
+ <div class="emerge-item" data-emerge="1"><div class="emerge-visual"><svg viewBox="0 0 100 100"><path d="M17 37h66v26H17z" fill="#1787a3" stroke="#102a34" stroke-width="4"/><path d="M31 37V22h38v15M31 63v15h38V63" fill="none" stroke="#d4a72d" stroke-width="7"/><path d="M43 42h14v16H43z" fill="#dce8e2" stroke="#102a34" stroke-width="3"/><path d="M8 50h9m66 0h9" stroke="#f1d418" stroke-width="6"/></svg></div><div class="emerge-code">PAVONE / 02</div><div class="emerge-name">Valvole pneumatiche</div></div>
+ <div class="emerge-item" data-emerge="2"><div class="emerge-visual"><svg viewBox="0 0 100 100"><path d="M23 27h54v18H23z" fill="#d9e3dd" stroke="#102a34" stroke-width="4"/><path d="M31 45v29h38V45" fill="#1787a3" stroke="#102a34" stroke-width="4"/><path d="M42 27V15h16v12M42 74v12h16V74" fill="none" stroke="#d6aa35" stroke-width="6"/><circle cx="50" cy="58" r="8" fill="#f1d418"/></svg></div><div class="emerge-code">PAVONE / 03</div><div class="emerge-name">Raccordi e connessioni</div></div>
+ <div class="emerge-item" data-emerge="3"><div class="emerge-visual"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#273c43" stroke="#f1d418" stroke-width="8"/><circle cx="50" cy="50" r="19" fill="#dce7e1" stroke="#1787a3" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="#273c43"/></svg></div><div class="emerge-code">PAVONE / 04</div><div class="emerge-name">Guarnizioni e tenute</div></div>
+ <div class="emerge-item" data-emerge="4"><div class="emerge-visual"><svg viewBox="0 0 100 100"><path d="m23 72 43-43 13 13-43 43z" fill="#1787a3" stroke="#102a34" stroke-width="4"/><path d="m59 28 13-13 16 16-13 13" fill="#d9e3dd" stroke="#102a34" stroke-width="4"/><path d="m19 76 9 9" stroke="#f1d418" stroke-width="7"/></svg></div><div class="emerge-code">PAVONE / 05</div><div class="emerge-name">Utensileria tecnica</div></div>
+ <div class="emerge-item" data-emerge="5"><div class="emerge-visual"><svg viewBox="0 0 100 100"><path d="M25 20h50v60H25z" fill="#1787a3" stroke="#102a34" stroke-width="4"/><path d="M35 32h30v36H35z" fill="#dce8e2" stroke="#f1d418" stroke-width="5"/><path d="M43 42h14M43 51h14M43 60h14" stroke="#1787a3" stroke-width="4"/></svg></div><div class="emerge-code">PAVONE / 06</div><div class="emerge-name">Materiali tecnici</div></div>
+</div>
 <div class="story-overlay">
 <div class="chapter" data-chapter="0"><small>INGRESSO / PORTA 01</small><h3>Benvenuto in Pavone.</h3><p>Il portone è alle tue spalle. Sei nel corridoio principale, circondato da scaffalature, cassette, imballi e segnaletica dei reparti. Da qui si diramano le aree di stoccaggio e preparazione degli ordini.</p></div>
 <div class="chapter right" data-chapter="1"><small>CORSIA A / TRASMISSIONE</small><h3>Il movimento comincia qui.</h3><p>Cuscinetti, supporti, cinghie e componenti di trasmissione: avvicinati allo scaffale per vedere da vicino i dettagli che fanno girare un impianto.</p></div>
@@ -187,6 +233,9 @@ body{background-color:var(--pavone-base)}
   const ceiling=document.querySelector('.ceiling'),beams=document.querySelector('.ceiling-beams');
   const signs=[...document.querySelectorAll('.aisle-sign')],lights=[...document.querySelectorAll('.light')];
   const product=document.querySelector('#productCloseup'),index=document.querySelector('#chapterIndex');
+  const film=document.querySelector('#aisleFilm');
+  const emerging=[...document.querySelectorAll('.emerge-item')];
+  if(film){film.addEventListener('loadedmetadata',()=>{stage.classList.add('has-film');requestPaint()},{once:true});film.addEventListener('error',()=>stage.classList.remove('has-film'),{once:true})}
   const meter=document.querySelector('#stageMeter'),progress=document.querySelector('#progressBar');
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let ticking=false,lastChapter=-1;
@@ -213,6 +262,18 @@ body{background-color:var(--pavone-base)}
     chapters.forEach((el,i)=>{const on=i===active;el.classList.toggle('is-active',on);el.style.opacity=on?'1':'0';el.style.visibility=on?'visible':'hidden';el.style.transform=on?'translateY(0)':'translateY('+(i<active?-18:22)+'px)'});
     if(active!==lastChapter&&index){index.textContent=String(active+1).padStart(2,'0');lastChapter=active}
     if(product){const v=clamp((p-.16)/.08)*clamp((.39-p)/.08);product.style.opacity=String(reduce?0:v);product.style.transform='scale('+(0.72+v*.28)+') rotate('+(12-v*12)+'deg)'}
+    if(film&&film.readyState>=1&&Number.isFinite(film.duration)){
+      const target=reduce?0:Math.min(Math.max(0,film.duration-.04),p*film.duration);
+      if(Math.abs(film.currentTime-target)>.035){try{film.currentTime=target}catch(e){}}
+    }
+    emerging.forEach((el,i)=>{
+      const start=.045+i*.145;
+      const reveal=clamp((p-start)/.105);
+      const side=i%2===0?-1:1;
+      const lift=1-reveal;
+      el.style.opacity=String(reduce?0:reveal);
+      el.style.transform='translate3d('+(side*lift*48)+'px,'+(lift*58)+'px,'+(reveal*34)+'px) scale('+(0.48+reveal*.52)+') rotate('+(side*lift*9)+'deg)';
+    });
   };
   const requestPaint=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
   window.addEventListener('scroll',requestPaint,{passive:true});

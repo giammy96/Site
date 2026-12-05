@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b25">
+<title>PAVONE — The Feather Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+:root{--blue:#1787a3;--yellow:#f1d418;--ink:#071b25;--violet:#392f5a;--paper:#f5f7f5;--mono:"DM Mono",monospace;--sans:Manrope,Arial,sans-serif}
+*{box-sizing:border-box}html{background:var(--ink);scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#fff;font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+.header{height:72px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;background:#071b25;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:150px;height:auto;max-height:48px;object-fit:contain;object-position:left center}.header-note{font:9px var(--mono);letter-spacing:.14em;color:#9eb8bf}
+.hero{min-height:calc(100svh - 72px);padding:44px 20px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 44%,#1787a328 0%,transparent 55%),linear-gradient(180deg,#071b25,#0a222d)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.17;background-image:linear-gradient(#8db6c0 1px,transparent 1px),linear-gradient(90deg,#8db6c0 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+.intro{text-align:center;margin:0 0 15px}.eyebrow{font:10px var(--mono);letter-spacing:.2em;color:var(--yellow)}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.06em;margin:10px 0 7px}.intro p{font-size:13px;color:#b4cbd0;margin:0}
+.peacock-stage{width:min(94vw,980px);position:relative;margin:8px auto 0;filter:drop-shadow(0 26px 48px #0007)}
+.logo-frame{position:relative;width:100%;aspect-ratio:787/569;background:#fff;overflow:hidden}
+.logo-frame>img{display:block;width:100%;height:100%;object-fit:contain}
+.feather-map{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.feather-hit{fill:#fff;fill-opacity:.001;stroke:transparent;stroke-width:2;cursor:pointer;pointer-events:all;transition:fill-opacity .25s,stroke .25s}
+.feather-hit:hover,.feather-hit:focus-visible{fill:#f1d418;fill-opacity:.20;stroke:#f1d418;stroke-width:3;outline:none}
+.feather-label{font:700 9px var(--mono);letter-spacing:.04em;fill:#fff;paint-order:stroke;stroke:#075c9b;stroke-width:2px;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
+.feather-glyph{fill:#f1d418;stroke:#071b25;stroke-width:1.6;pointer-events:none}
+.stage-hint{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px;color:#b7cbd0;font:9px var(--mono);letter-spacing:.12em;text-align:center}.stage-hint:before,.stage-hint:after{content:"";height:1px;width:36px;background:#1787a3}
+.legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:16px}.legend span{display:flex;align-items:center;gap:7px;color:#9eb8bf;font:8px var(--mono);letter-spacing:.1em}.legend i{width:7px;height:7px;background:var(--yellow);border-radius:50%;box-shadow:0 0 12px #f1d41880}
+.panel{position:fixed;inset:0;z-index:20;background:#061720f2;backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:24px;opacity:0}
+.panel.open{display:flex}.panel-inner{width:min(1080px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--paper);color:var(--ink);position:relative;display:grid;grid-template-columns:.78fr 1.22fr;box-shadow:0 30px 100px #0008}
+.panel-art{background:linear-gradient(145deg,#0b2b38,#1787a3);min-height:470px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.panel-art:before,.panel-art:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:320px;height:320px}.panel-art:after{width:220px;height:220px}
+.category-symbol{width:210px;height:210px;position:relative;z-index:1;filter:drop-shadow(0 16px 24px #001c2c66)}
+.panel-copy{padding:clamp(25px,4vw,54px)}.panel-kicker{font:10px var(--mono);letter-spacing:.16em;color:var(--blue)}.panel h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;line-height:.98;margin:13px 0}.panel-desc{font-size:13px;line-height:1.7;color:#52666b;max-width:480px}
+.close{position:absolute;right:14px;top:14px;z-index:3;width:42px;height:42px;border:1px solid #ffffff60;background:#071b25;color:#fff;font:20px var(--sans);cursor:pointer}.close:hover{background:var(--yellow);color:var(--ink)}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}.product{background:#fff;border:1px solid #dce5e2;padding:14px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}.product small{font:9px var(--mono);color:var(--blue)}.product h3{font-size:14px;line-height:1.25;margin:15px 0 5px}.product p{font-size:11px;color:#6b7b7d;line-height:1.5;margin:0}.more{display:inline-flex;margin-top:22px;padding:13px 17px;background:var(--yellow);color:var(--ink);font:700 9px var(--mono);letter-spacing:.12em}
+.note{font-size:10px;color:#809194;line-height:1.5;margin-top:14px}
+@media(max-width:720px){.header{height:62px}.brand img{width:125px}.header-note{font-size:8px}.hero{min-height:calc(100svh - 62px);padding:32px 10px 24px}.intro p{max-width:300px;line-height:1.5;margin:auto}.peacock-stage{width:100vw;margin-top:22px}.feather-label{font-size:8px}.stage-hint{font-size:8px}.panel{padding:10px}.panel-inner{grid-template-columns:1fr;max-height:94vh}.panel-art{min-height:180px}.category-symbol{width:115px;height:115px}.panel-copy{padding:22px}.panel h2{font-size:32px}.product-grid{grid-template-columns:1fr 1fr}.product{min-height:130px}.close{right:10px;top:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="header"><a class="brand" href="./index.html" aria-label="Pavone, homepage"><img src="https://www.pavonearticolitecnici.it/immagini/logo8little.gif" alt="PAVONE Articoli Tecnici"></a><span class="header-note">THE FEATHER CATALOG / 01—06</span></header>
+<main class="hero">
+  <div class="intro"><span class="eyebrow">PAVONE / ARTICOLI TECNICI</span><h1>Ogni penna, una specializzazione.</h1><p>Seleziona una delle penne illuminate per entrare nel catalogo tecnico.</p></div>
+  <div class="peacock-stage" id="peacockStage">
+    <div class="logo-frame">
+      <img src="https://www.pavonearticolitecnici.it/immagini/logo8little.gif" alt="Logo originale PAVONE con ventaglio di penne blu">
+      <svg class="feather-map" viewBox="0 0 787 569" preserveAspectRatio="none" role="group" aria-label="Categorie del catalogo">
+        <!-- Le aree attive seguono le penne alternate del ventaglio originale. Le penne intermedie restano decorative e non cliccabili. -->
+        <g class="category-hotspots">
+          <path class="feather-hit" tabindex="0" role="button" aria-label="Apri Trasmissione e movimento" data-category="trasmissione" d="M112 451 L337 375 L112 376 Z"/>
+          <path class="feather-hit" tabindex="0" role="button" aria-label="Apri Pneumatica e fluidica" data-category="pneumatica" d="M116 292 L344 359 L157 216 Z"/>
+          <path class="feather-hit" tabindex="0" role="button" aria-label="Apri Tenuta industriale" data-category="tenuta" d="M216 144 L355 351 L275 104 Z"/>
+          <path class="feather-hit" tabindex="0" role="button" aria-label="Apri Utensileria e sicurezza" data-category="utensileria" d="M369 84 L386 347 L437 84 Z"/>
+          <path class="feather-hit" tabindex="0" role="button" aria-label="Apri Materie plastiche tecniche" data-category="plastiche" d="M516 108 L411 348 L596 148 Z"/>
+          <path class="feather-hit" tabindex="0" role="button" aria-label="Apri Metalli e semilavorati" data-category="metalli" d="M678 297 L425 356 L682 370 Z"/>
+        </g>
+        <g aria-hidden="true">
+          <text class="feather-label" transform="translate(190 388) rotate(-18)">TRASMISSIONE</text>
+          <text class="feather-label" transform="translate(226 280) rotate(-39)">PNEUMATICA</text>
+          <text class="feather-label" transform="translate(309 225) rotate(-65)">TENUTA</text>
+          <text class="feather-label" transform="translate(401 214) rotate(-90)">UTENSILERIA</text>
+          <text class="feather-label" transform="translate(493 228) rotate(65)">PLASTICHE</text>
+          <text class="feather-label" transform="translate(559 324) rotate(17)">METALLI</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="stage-hint">SELEZIONA UNA PENNA PER ESPLORARE</div>
+  <div class="legend"><span><i></i> CATEGORIA INTERATTIVA</span><span>—</span><span>PENNE ALTERNATE ORIGINALI</span></div>
+</main>
+<section class="panel" id="categoryPanel" aria-modal="true" role="dialog" aria-labelledby="panelTitle">
+  <div class="panel-inner">
+    <button class="close" id="closePanel" aria-label="Chiudi categoria">×</button>
+    <div class="panel-art"><svg class="category-symbol" id="categorySymbol" viewBox="0 0 220 220" aria-hidden="true"></svg></div>
+    <div class="panel-copy"><span class="panel-kicker" id="panelKicker">CATEGORIA / 01</span><h2 id="panelTitle">Categoria</h2><p class="panel-desc" id="panelDescription"></p><div class="product-grid" id="productGrid"></div><a class="more" id="moreLink" href="./magazzino.html?view=warehouse">VEDI ALTRO ↗</a><p class="note">Anteprima catalogo: gli articoli mostrati sono esempi dimostrativi già presenti nel prototipo. Dati commerciali e disponibilità vanno collegati al catalogo ufficiale.</p></div>
+  </div>
+</section>
+<script>
+const catalog={
+ trasmissione:{n:"01",title:"Trasmissione e movimento",desc:"Componenti per rotazione, supporto e trasmissione meccanica.",items:[["PB-1011","Cuscinetto radiale 6204","Cuscinetto per applicazioni rotanti"],["PB-1012","Supporto UCP 204","Supporto ritto con inserto"],["PB-1013","Bussola conica H 204","Accessorio per montaggio su albero"]],symbol:"<g fill='none' stroke='#f1d418' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'><circle cx='110' cy='110' r='68'/><circle cx='110' cy='110' r='42'/><circle cx='110' cy='110' r='17'/><path d='M110 24v24M110 172v24M24 110h24M172 110h24M49 49l18 18M153 153l18 18M171 49l-18 18M67 153l-18 18'/></g>"},
+ pneumatica:{n:"02",title:"Pneumatica e fluidica",desc:"Connessioni, tubazioni e trattamento dell’aria per impianti e automazione.",items:[["PB-1021","Raccordo rapido G 1/4","Connessione pneumatica"],["PB-1022","Tubo poliuretano Ø 8","Tubo flessibile per aria compressa"],["PB-1023","Filtro-regolatore 1/4","Trattamento aria compressa"]],symbol:"<g fill='none' stroke='#f1d418' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'><path d='M30 65h65q20 0 20 20v50q0 20 20 20h55'/><path d='M30 110h34v-25M30 110v25h34'/><circle cx='178' cy='155' r='18'/><path d='M110 85v-35h42'/></g>"},
+ tenuta:{n:"03",title:"Tenuta industriale",desc:"Soluzioni di tenuta per proteggere organi meccanici, flange e alberi.",items:[["PB-1031","O-ring NBR 30×2","Anello di tenuta elastomerico"],["PB-1032","V-ring VA-25","Tenuta assiale per alberi"],["PB-1033","Guarnizione piana DN 25","Guarnizione per flange"]],symbol:"<g fill='none' stroke='#f1d418' stroke-width='10'><ellipse cx='110' cy='110' rx='75' ry='52'/><ellipse cx='110' cy='110' rx='43' ry='27'/><path d='M34 110h152' stroke-width='5'/></g>"},
+ utensileria:{n:"04",title:"Utensileria e sicurezza",desc:"Utensili e dispositivi per le attività quotidiane di manutenzione e officina.",items:[["PB-1041","Set chiavi combinate","Serie di chiavi per manutenzione"],["PB-1042","Pinza universale 180 mm","Utensile manuale da officina"],["PB-1043","Occhiali protettivi","Dispositivo di protezione individuale"]],symbol:"<g fill='none' stroke='#f1d418' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'><path d='M45 45a42 42 0 0 0 54 54l66 66a19 19 0 0 0 27-27l-66-66a42 42 0 0 0-54-54l27 27-28 28Z'/></g>"},
+ plastiche:{n:"05",title:"Materie plastiche tecniche",desc:"Semilavorati polimerici per componenti, lavorazioni e applicazioni industriali.",items:[["PB-1051","Lastra PA6","Semilavorato in poliammide"],["PB-1052","Barra POM-C Ø 30","Barra tecnica per lavorazioni"],["PB-1053","Lastra PTFE","Materiale tecnico a basso attrito"]],symbol:"<g fill='none' stroke='#f1d418' stroke-width='8' stroke-linejoin='round'><path d='M45 50h130v120H45z'/><path d='M70 75h130v120H70z'/><path d='M45 50l25 25M175 50l25 25M175 170l25 25'/></g>"},
+ metalli:{n:"06",title:"Metalli e semilavorati",desc:"Barre, lastre e materiali metallici per lavorazioni meccaniche e industriali.",items:[["PB-1061","Barra tonda C45 Ø 20","Acciaio per lavorazioni meccaniche"],["PB-1062","Lastra alluminio 6082","Semilavorato in lega di alluminio"],["PB-1063","Barra acciaio inox AISI 304","Semilavorato in acciaio inox"]],symbol:"<g fill='none' stroke='#f1d418' stroke-width='8' stroke-linejoin='round'><path d='M36 58h148v28H36zM36 96h148v28H36zM36 134h148v28H36z'/><path d='M56 58v104M164 58v104' stroke-width='4'/></g>"}
+};
+const panel=document.getElementById('categoryPanel'),stage=document.getElementById('peacockStage');
+const fields={kicker:document.getElementById('panelKicker'),title:document.getElementById('panelTitle'),desc:document.getElementById('panelDescription'),grid:document.getElementById('productGrid'),symbol:document.getElementById('categorySymbol'),more:document.getElementById('moreLink')};
+let activeKey=null;
+function openCategory(key){
+ const item=catalog[key];if(!item)return;activeKey=key;
+ fields.kicker.textContent='CATEGORIA / '+item.n;fields.title.textContent=item.title;fields.desc.textContent=item.desc;fields.symbol.innerHTML=item.symbol;
+ fields.grid.innerHTML=item.items.map(p=>'<article class="product"><small>'+p[0]+'</small><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></article>').join('');
+ fields.more.href='./magazzino.html?view=warehouse#'+key;
+ panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.set(panel,{display:'flex',opacity:0});gsap.to(panel,{opacity:1,duration:.35});gsap.fromTo('.panel-inner',{y:45,scale:.97},{y:0,scale:1,duration:.55,ease:'power3.out'});gsap.fromTo('.panel-art svg',{scale:.65,rotation:-12},{scale:1,rotation:0,duration:.65,ease:'back.out(1.7)',delay:.12});}
+ else panel.style.opacity=1;
+ document.getElementById('closePanel').focus();
+}
+function closeCategory(){
+ if(!panel.classList.contains('open'))return;
+ const finish=()=>{panel.classList.remove('open');panel.setAttribute('aria-hidden','true');panel.style.display='none';panel.style.opacity=0;document.body.style.overflow='';activeKey=null;};
+ if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.to(panel,{opacity:0,duration:.25,onComplete:finish});}else finish();
+}
+document.querySelectorAll('.feather-hit').forEach(hit=>{
+ hit.addEventListener('click',()=>openCategory(hit.dataset.category));
+ hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCategory(hit.dataset.category);}});
+});
+document.getElementById('closePanel').addEventListener('click',closeCategory);
+panel.addEventListener('click',e=>{if(e.target===panel)closeCategory();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCategory();});
+if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.from('.intro>*',{y:18,opacity:0,duration:.7,stagger:.12,ease:'power2.out'});gsap.from('.peacock-stage',{y:24,opacity:0,duration:1,ease:'power3.out',delay:.15});}
+</script>
+</body></html>

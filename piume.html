@@ -4,122 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061522">
-<meta name="description" content="PAVONE — esplora le famiglie di articoli tecnici attraverso il catalogo interattivo.">
+<meta name="description" content="PAVONE — catalogo interattivo per famiglie di articoli tecnici.">
 <title>PAVONE / Feather Interface</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#061522;--panel:#0b2030;--panel2:#102b3d;--line:rgba(114,193,222,.18);--cyan:#51d5f3;--blue:#0094de;--gold:#e9d45a;--white:#f3f8fa;--muted:#89a6b5;--mono:"DM Mono",monospace;--sans:Manrope,Arial,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;color:var(--white);font-family:var(--sans);background:radial-gradient(ellipse at 50% 34%,#123c53 0,#091d2c 36%,#061522 74%);min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.16;background-image:linear-gradient(rgba(99,197,225,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(99,197,225,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 50% 36%,transparent 0 260px,rgba(48,180,221,.08) 261px,transparent 263px),radial-gradient(circle at 50% 36%,transparent 0 340px,rgba(48,180,221,.05) 341px,transparent 343px)}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.site{position:relative;z-index:1;max-width:1480px;margin:auto;padding:0 clamp(18px,4vw,64px)}
-.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:14px}
-.brand-mark{width:34px;height:34px;border:1px solid var(--cyan);display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:19px;box-shadow:0 0 20px #51d5f344,inset 0 0 12px #51d5f322;transform:rotate(45deg)}
-.brand-mark span{transform:rotate(-45deg)}
-.brand-name{font-size:13px;font-weight:800;letter-spacing:.24em}
-.brand-sub{font:8px var(--mono);letter-spacing:.17em;color:var(--muted);margin-top:4px}
-.top-right{display:flex;align-items:center;gap:24px;font:9px var(--mono);letter-spacing:.14em;color:var(--muted)}
-.status{display:flex;align-items:center;gap:8px;color:#a6e9d7}
-.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#57e4b0;box-shadow:0 0 10px #57e4b0}
-.hero{text-align:center;padding:56px 0 20px}
-.kicker{font:10px var(--mono);letter-spacing:.26em;color:var(--cyan);text-transform:uppercase}
-h1{font-size:clamp(34px,5vw,62px);line-height:.98;letter-spacing:-.075em;margin:17px 0 13px;font-weight:700}
-h1 span{color:var(--cyan);text-shadow:0 0 32px #51d5f344}
-.intro{max-width:590px;margin:0 auto;color:#a4bdc8;font-size:13px;line-height:1.75}
-.hero-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:22px;font:8px var(--mono);letter-spacing:.14em;color:#7292a3}
-.hero-meta span{display:flex;align-items:center;gap:8px}
-.hero-meta span:before{content:"";width:4px;height:4px;background:var(--gold);border-radius:50%;box-shadow:0 0 8px #e9d45a88}
-.logo-zone{position:relative;width:min(100%,1000px);margin:24px auto 0;padding:24px 24px 12px}
-.logo-zone:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#1d5874aa 0%,#0b2637aa 48%,transparent 74%);filter:blur(16px)}
-.logo-frame{position:relative;border:1px solid rgba(81,213,243,.3);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(7,24,38,.68));box-shadow:0 0 0 6px rgba(81,213,243,.025),0 0 48px rgba(0,148,222,.16),inset 0 0 45px rgba(81,213,243,.07);padding:clamp(10px,2vw,24px);overflow:hidden}
-.logo-frame:before,.logo-frame:after{content:"";position:absolute;width:34px;height:34px;border-color:var(--cyan);opacity:.8}
-.logo-frame:before{left:0;top:0;border-left:1px solid;border-top:1px solid}
-.logo-frame:after{right:0;bottom:0;border-right:1px solid;border-bottom:1px solid}
-.logo-art{position:relative;display:block;width:100%;height:auto;max-height:570px;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.2))}
-.scanline{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.65;box-shadow:0 0 12px var(--cyan);animation:scan 8s linear infinite;pointer-events:none}
-@keyframes scan{0%{top:0;opacity:0}10%{opacity:.7}90%{opacity:.7}100%{top:100%;opacity:0}}
-.logo-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;color:#7c9bab;font:8px var(--mono);letter-spacing:.16em}
-.logo-foot b{color:var(--gold);font-weight:400}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:52px 0 18px}
-.section-head h2{font-size:22px;letter-spacing:-.05em;margin:8px 0 0}
-.section-head p{max-width:370px;color:#829eac;font-size:11px;line-height:1.65;margin:0}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:72px}
-.card{position:relative;display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;text-align:left;min-height:142px;padding:14px;background:linear-gradient(135deg,rgba(16,43,61,.96),rgba(8,27,42,.96));border:1px solid var(--line);color:var(--white);cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
-.card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(81,213,243,.08),transparent 72%);transform:translateX(-100%);transition:transform .5s}
-.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(81,213,243,.7);box-shadow:0 14px 35px #0005,0 0 24px #0094de22;outline:none}
-.card:hover:before{transform:translateX(100%)}
-.card img{width:104px;height:104px;object-fit:cover;background:#dce8e7;border:1px solid rgba(81,213,243,.35)}
-.card-copy{position:relative;z-index:1}
-.card-index{font:8px var(--mono);letter-spacing:.18em;color:var(--cyan)}
-.card h3{font-size:14px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.025em}
-.card p{font-size:10px;line-height:1.55;color:#8da8b5;margin:0}
-.card-arrow{position:absolute;right:13px;top:12px;color:var(--gold);font-size:15px}
-.footer{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7190a0;font:8px var(--mono);letter-spacing:.12em}
-.footer a{color:var(--cyan)}
-.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,12,20,.82);backdrop-filter:blur(14px)}
-.modal.open{display:flex}
-.modal-panel{position:relative;width:min(900px,100%);max-height:90vh;overflow:auto;display:grid;grid-template-columns:.85fr 1.15fr;background:#0b2232;border:1px solid rgba(81,213,243,.38);box-shadow:0 0 0 7px #51d5f30b,0 30px 100px #0009;animation:enter .3s ease both}
-@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.modal-visual{position:relative;min-height:440px;background:#dce8e7;overflow:hidden}
-.modal-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
-.modal-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061522c9,transparent 65%)}
-.modal-visual-label{position:absolute;z-index:1;left:22px;bottom:20px;color:#fff;font:9px var(--mono);letter-spacing:.18em}
-.modal-copy{padding:clamp(26px,4vw,48px);align-self:center}
-.modal-kicker{font:9px var(--mono);letter-spacing:.2em;color:var(--cyan)}
-.modal-copy h2{font-size:clamp(28px,4vw,44px);line-height:1;letter-spacing:-.07em;margin:14px 0}
-.modal-copy>p{font-size:12px;line-height:1.75;color:#9bb2bd}
-.family-label{font:8px var(--mono);letter-spacing:.18em;color:var(--gold);margin:24px 0 10px}
-.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.family{padding:12px;background:#102d40;border:1px solid rgba(81,213,243,.15);font-size:10px;color:#d9e8ee}
-.modal-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:25px}
-.primary{padding:13px 16px;background:var(--cyan);color:#061522;font:700 8px var(--mono);letter-spacing:.12em}
-.mail{font:8px var(--mono);letter-spacing:.12em;color:#9bc5d4}
-.close{position:absolute;z-index:3;right:12px;top:12px;width:38px;height:38px;border:1px solid rgba(81,213,243,.35);background:#061522;color:var(--cyan);font-size:22px;cursor:pointer}
-.close:hover{background:var(--cyan);color:#061522}
-.note{font-size:9px!important;color:#6e8b99!important;margin-top:16px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.topbar{height:66px}.top-right{gap:10px;font-size:7px}.hero{padding-top:42px}.intro{font-size:12px}.logo-zone{padding:18px 0 10px}.logo-frame{padding:7px}.logo-foot{font-size:7px;letter-spacing:.08em}.section-head{display:block;margin-top:38px}.section-head p{margin-top:8px}.cards{grid-template-columns:1fr;gap:8px;padding-bottom:46px}.card{min-height:116px;grid-template-columns:84px 1fr;padding:11px}.card img{width:84px;height:84px}.modal{padding:8px}.modal-panel{display:flex;flex-direction:column;max-height:96vh}.modal-visual{height:190px;min-height:190px}.modal-copy{padding:22px}.modal-copy h2{font-size:32px}.footer{font-size:7px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--bg:#061522;--panel:#0b2030;--line:rgba(114,193,222,.2);--cyan:#51d5f3;--blue:#0094de;--gold:#e9d45a;--white:#f3f8fa;--muted:#89a6b5;--mono:"DM Mono",monospace;--sans:Manrope,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;color:var(--white);font-family:var(--sans);background:radial-gradient(ellipse at 50% 34%,#123c53 0,#091d2c 40%,#061522 78%);min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.14;background-image:linear-gradient(rgba(99,197,225,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(99,197,225,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 80%)}a{color:inherit;text-decoration:none}button{font:inherit}.site{position:relative;z-index:1;width:min(100% - 40px,1320px);margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:34px;height:34px;border:1px solid var(--cyan);display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:19px;box-shadow:0 0 20px #51d5f344,inset 0 0 12px #51d5f322;transform:rotate(45deg)}.brand-mark span{transform:rotate(-45deg)}.brand-name{font-size:13px;font-weight:800;letter-spacing:.24em}.brand-sub{font:8px var(--mono);letter-spacing:.17em;color:var(--muted);margin-top:4px}.top-right{font:9px var(--mono);letter-spacing:.14em;color:var(--muted)}.status{display:flex;align-items:center;gap:8px;color:#a6e9d7}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#57e4b0;box-shadow:0 0 10px #57e4b0}.hero{text-align:center;padding:46px 0 0}.kicker{font:10px var(--mono);letter-spacing:.26em;color:var(--cyan);text-transform:uppercase}h1{font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.075em;margin:15px 0 12px;font-weight:700}h1 span{color:var(--cyan);text-shadow:0 0 32px #51d5f344}.intro{max-width:640px;margin:0 auto;color:#a4bdc8;font-size:13px;line-height:1.75}.hero-meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:18px;font:8px var(--mono);letter-spacing:.14em;color:#7292a3}.hero-meta span:before{content:"";display:inline-block;width:4px;height:4px;margin:0 8px 2px 0;background:var(--gold);border-radius:50%}
+.logo-zone{position:relative;width:min(100%,1000px);margin:24px auto 0;padding:16px 18px 0}.logo-zone:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#1d5874aa 0%,#0b2637aa 48%,transparent 74%);filter:blur(16px)}.logo-frame{position:relative;border:1px solid rgba(81,213,243,.3);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(7,24,38,.68));box-shadow:0 0 0 6px rgba(81,213,243,.025),0 0 48px rgba(0,148,222,.16),inset 0 0 45px rgba(81,213,243,.07);padding:clamp(10px,2vw,24px);overflow:hidden}.logo-frame:before,.logo-frame:after{content:"";position:absolute;width:34px;height:34px;border-color:var(--cyan);z-index:4;pointer-events:none}.logo-frame:before{left:0;top:0;border-left:1px solid;border-top:1px solid}.logo-frame:after{right:0;bottom:0;border-right:1px solid;border-bottom:1px solid}.logo-art{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:570px;object-fit:contain;transition:transform .65s cubic-bezier(.2,.8,.2,1);transform-origin:center center}.logo-art.zooming{transform:scale(2.65);transform-origin:var(--zoom-x) var(--zoom-y)}.feather-map{position:absolute;z-index:2;inset:clamp(10px,2vw,24px);width:calc(100% - 2 * clamp(10px,2vw,24px));height:calc(100% - 2 * clamp(10px,2vw,24px));pointer-events:none}.feather-hit{pointer-events:all;fill:rgba(81,213,243,0);stroke:rgba(81,213,243,0);stroke-width:2;cursor:pointer;transition:fill .2s,stroke .2s}.feather-hit:hover,.feather-hit:focus{fill:rgba(81,213,243,.18);stroke:rgba(81,213,243,.9);outline:none;filter:drop-shadow(0 0 8px #51d5f3)}.scanline{position:absolute;z-index:3;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.55;box-shadow:0 0 12px var(--cyan);animation:scan 8s linear infinite;pointer-events:none}@keyframes scan{0%{top:0;opacity:0}10%,90%{opacity:.6}100%{top:100%;opacity:0}}.logo-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;color:#7c9bab;font:8px var(--mono);letter-spacing:.16em}.logo-foot b{color:var(--gold);font-weight:400}.hint{margin:12px 0 0;color:#8daab8;font:9px var(--mono);letter-spacing:.12em}.hint span{color:var(--cyan)}
+.section{width:min(100%,1120px);margin:58px auto 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 18px}.section-head h2{font-size:24px;letter-spacing:-.05em;margin:8px 0 0}.section-head p{max-width:390px;color:#829eac;font-size:11px;line-height:1.65;margin:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:66px}.card{position:relative;display:grid;grid-template-columns:100px 1fr;gap:15px;align-items:center;text-align:left;min-height:136px;padding:13px;background:linear-gradient(135deg,rgba(16,43,61,.96),rgba(8,27,42,.96));border:1px solid var(--line);color:var(--white);cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:rgba(81,213,243,.7);box-shadow:0 14px 35px #0005,0 0 24px #0094de22;outline:none}.card img{width:100px;height:100px;object-fit:cover;background:#dce8e7;border:1px solid rgba(81,213,243,.35)}.card-index{font:8px var(--mono);letter-spacing:.18em;color:var(--cyan)}.card h3{font-size:13px;line-height:1.25;margin:8px 0 6px}.card p{font-size:10px;line-height:1.55;color:#8da8b5;margin:0}.card-arrow{position:absolute;right:12px;top:10px;color:var(--gold)}.footer{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7190a0;font:8px var(--mono);letter-spacing:.12em}.footer a{color:var(--cyan)}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,12,20,.84);backdrop-filter:blur(14px)}.modal.open{display:flex}.modal-panel{position:relative;width:min(900px,100%);max-height:90vh;overflow:auto;display:grid;grid-template-columns:.85fr 1.15fr;background:#0b2232;border:1px solid rgba(81,213,243,.38);box-shadow:0 0 0 7px #51d5f30b,0 30px 100px #0009;animation:enter .3s ease both}@keyframes enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}.modal-visual{position:relative;min-height:420px;background:#dce8e7;overflow:hidden}.modal-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.modal-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061522c9,transparent 65%)}.modal-visual-label{position:absolute;z-index:1;left:22px;bottom:20px;color:#fff;font:9px var(--mono);letter-spacing:.18em}.modal-copy{padding:clamp(26px,4vw,48px);align-self:center}.modal-kicker{font:9px var(--mono);letter-spacing:.2em;color:var(--cyan)}.modal-copy h2{font-size:clamp(28px,4vw,44px);line-height:1;letter-spacing:-.07em;margin:14px 0}.modal-copy>p{font-size:12px;line-height:1.75;color:#9bb2bd}.family-label{font:8px var(--mono);letter-spacing:.18em;color:var(--gold);margin:24px 0 10px}.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.family{padding:12px;background:#102d40;border:1px solid rgba(81,213,243,.15);font-size:10px;color:#d9e8ee}.modal-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:25px}.primary{padding:13px 16px;background:var(--cyan);color:#061522;font:700 8px var(--mono);letter-spacing:.12em}.mail{font:8px var(--mono);letter-spacing:.12em;color:#9bc5d4}.close{position:absolute;z-index:3;right:12px;top:12px;width:38px;height:38px;border:1px solid rgba(81,213,243,.35);background:#061522;color:var(--cyan);font-size:22px;cursor:pointer}.note{font-size:9px!important;color:#6e8b99!important;margin-top:16px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.site{width:min(100% - 28px,1320px)}.topbar{height:66px}.top-right{font-size:7px}.hero{padding-top:36px}.intro{font-size:12px}.logo-zone{padding:14px 0 0}.logo-frame{padding:7px}.feather-map{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px)}.logo-foot{font-size:6px;letter-spacing:.06em}.section{margin-top:42px}.section-head{display:block}.section-head p{margin-top:8px}.cards{grid-template-columns:1fr;gap:8px;padding-bottom:42px}.card{min-height:112px;grid-template-columns:82px 1fr;padding:10px}.card img{width:82px;height:82px}.modal{padding:8px}.modal-panel{display:flex;flex-direction:column;max-height:96vh}.modal-visual{height:180px;min-height:180px}.modal-copy{padding:22px}.modal-copy h2{font-size:32px}.footer{font-size:7px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="site">
-<header class="topbar">
-<a class="brand" href="./index.html" aria-label="Pavone homepage"><span class="brand-mark"><span>P</span></span><span><div class="brand-name">PAVONE</div><div class="brand-sub">ARTICOLI TECNICI / DIGITAL CATALOG</div></span></a>
-<div class="top-right"><span class="status">CATALOGO ONLINE</span><span>IT / 06 CATEGORIE</span></div>
-</header>
+<header class="topbar"><a class="brand" href="./index.html" aria-label="Pavone homepage"><span class="brand-mark"><span>P</span></span><span><div class="brand-name">PAVONE</div><div class="brand-sub">ARTICOLI TECNICI / DIGITAL CATALOG</div></span></a><div class="top-right"><span class="status">CATALOGO ONLINE</span></div></header>
 <main>
 <section class="hero">
 <div class="kicker">PAVONE / INTERACTIVE CATALOGUE</div>
 <h1>Engineering, <span>in every feather.</span></h1>
-<p class="intro">Un nuovo modo di esplorare il mondo Pavone. Il ventaglio diventa la mappa: ogni piuma apre una famiglia di prodotti e soluzioni per l’industria.</p>
-<div class="hero-meta"><span>SELEZIONE VISIVA</span><span>06 REPARTI</span><span>DAL 1980</span></div>
-<div class="logo-zone">
-<div class="logo-frame">
+<p class="intro">Il ventaglio originale Pavone diventa una mappa interattiva. Seleziona una piuma per entrarci: lo zoom ti porta direttamente alla categoria.</p>
+<div class="hero-meta"><span>IDENTITÀ ORIGINALE</span><span>06 REPARTI</span><span>ESPLORAZIONE INTERATTIVA</span></div>
+<div class="logo-zone"><div class="logo-frame">
 <div class="scanline"></div>
-<img class="logo-art" src="./image.svg" alt="Logo vettoriale originale PAVONE con la P bianca, il ventaglio blu e le piume">
-</div>
-<div class="logo-foot"><span><b>01—06</b> / FEATHER SYSTEM</span><span>VECTOR IDENTITY / ORIGINAL SVG</span><span>EST. 1980</span></div>
+<img class="logo-art" id="logoArt" src="./image.svg" alt="Logo vettoriale originale PAVONE">
+<svg class="feather-map" viewBox="0 0 787 569" preserveAspectRatio="none" aria-label="Seleziona una piuma del ventaglio">
+<path class="feather-hit" tabindex="0" role="button" aria-label="Trasmissione e movimento" data-category="trasmissione" d="M101 360 L145 245 L205 170 L278 220 L250 290 L215 365 Z"/>
+<path class="feather-hit" tabindex="0" role="button" aria-label="Pneumatica e fluidica" data-category="pneumatica" d="M145 245 L220 145 L285 92 L350 120 L326 205 L278 285 L205 170 Z"/>
+<path class="feather-hit" tabindex="0" role="button" aria-label="Materiali tecnici" data-category="materiali" d="M220 145 L285 92 L356 72 L395 96 L390 185 L350 270 L326 205 Z"/>
+<path class="feather-hit" tabindex="0" role="button" aria-label="Utensileria" data-category="utensileria" d="M395 96 L440 78 L510 108 L548 165 L500 245 L450 285 L390 185 Z"/>
+<path class="feather-hit" tabindex="0" role="button" aria-label="Sicurezza" data-category="sicurezza" d="M510 108 L585 158 L642 235 L620 310 L548 300 L500 245 L548 165 Z"/>
+<path class="feather-hit" tabindex="0" role="button" aria-label="Tenuta e guarnizioni" data-category="tenuta" d="M585 158 L700 330 L675 372 L590 380 L548 300 L620 310 L642 235 Z"/>
+</svg>
+</div><div class="logo-foot"><span><b>01—06</b> / FEATHER SYSTEM</span><span>LOGO ORIGINALE / SVG</span><span>PAVONE</span></div>
+<p class="hint"><span>↗</span> CLICCA DIRETTAMENTE SU UNA PIUMA DEL LOGO PER ZOOMARE</p>
 </div>
 </section>
-<section aria-labelledby="categoriesTitle">
-<div class="section-head"><div><div class="kicker">02 / EXPLORE THE FEATHERS</div><h2 id="categoriesTitle">Scegli il tuo reparto.</h2></div><p>Apri una categoria per entrare nel dettaglio delle famiglie tecniche. Le immagini sono concept illustrativi, non fotografie di prodotti a catalogo.</p></div>
+<section class="section" aria-labelledby="categoriesTitle">
+<div class="section-head"><div><div class="kicker">02 / ALL DEPARTMENTS</div><h2 id="categoriesTitle">Oppure scegli il reparto.</h2></div><p>Le stesse sei categorie sono riportate qui sotto per una selezione rapida. Le immagini sono concept illustrativi, non fotografie di prodotti a catalogo.</p></div>
 <div class="cards">
-<button class="card" data-category="trasmissione"><span class="card-arrow">↗</span><img src="./assets/category-bearing.svg" alt=""><span class="card-copy"><span class="card-index">FEATHER / 01</span><h3>Trasmissione & movimento</h3><p>Cuscinetti, supporti, catene e componenti per il movimento.</p></span></button>
-<button class="card" data-category="pneumatica"><span class="card-arrow">↗</span><img src="./assets/category-pneumatic.svg" alt=""><span class="card-copy"><span class="card-index">FEATHER / 02</span><h3>Pneumatica & fluidica</h3><p>Raccordi, tubi, valvole e componenti per aria e fluidi.</p></span></button>
-<button class="card" data-category="materiali"><span class="card-arrow">↗</span><img src="./assets/category-materials.svg" alt=""><span class="card-copy"><span class="card-index">FEATHER / 03</span><h3>Materiali tecnici</h3><p>Plastiche, metalli e semilavorati per lavorazioni e impianti.</p></span></button>
-<button class="card" data-category="utensileria"><span class="card-arrow">↗</span><img src="./assets/category-tools.svg" alt=""><span class="card-copy"><span class="card-index">FEATHER / 04</span><h3>Utensileria</h3><p>Attrezzature, utensili e accessori per l’officina.</p></span></button>
-<button class="card" data-category="sicurezza"><span class="card-arrow">↗</span><img src="./assets/category-safety.svg" alt=""><span class="card-copy"><span class="card-index">FEATHER / 05</span><h3>Sicurezza</h3><p>Dispositivi e dotazioni per lavorare in sicurezza.</p></span></button>
-<button class="card" data-category="tenuta"><span class="card-arrow">↗</span><img src="./assets/category-sealing.svg" alt=""><span class="card-copy"><span class="card-index">FEATHER / 06</span><h3>Tenuta & guarnizioni</h3><p>Soluzioni per tenuta, protezione e continuità operativa.</p></span></button>
-</div>
-</section>
+<button class="card" data-category="trasmissione"><span class="card-arrow">↗</span><img src="./assets/category-bearing.svg" alt=""><span><span class="card-index">FEATHER / 01</span><h3>Trasmissione & movimento</h3><p>Cuscinetti, supporti, catene e componenti per il movimento.</p></span></button>
+<button class="card" data-category="pneumatica"><span class="card-arrow">↗</span><img src="./assets/category-pneumatic.svg" alt=""><span><span class="card-index">FEATHER / 02</span><h3>Pneumatica & fluidica</h3><p>Raccordi, tubi, valvole e componenti per aria e fluidi.</p></span></button>
+<button class="card" data-category="materiali"><span class="card-arrow">↗</span><img src="./assets/category-materials.svg" alt=""><span><span class="card-index">FEATHER / 03</span><h3>Materiali tecnici</h3><p>Plastiche, metalli e semilavorati per lavorazioni e impianti.</p></span></button>
+<button class="card" data-category="utensileria"><span class="card-arrow">↗</span><img src="./assets/category-tools.svg" alt=""><span><span class="card-index">FEATHER / 04</span><h3>Utensileria</h3><p>Attrezzature, utensili e accessori per l’officina.</p></span></button>
+<button class="card" data-category="sicurezza"><span class="card-arrow">↗</span><img src="./assets/category-safety.svg" alt=""><span><span class="card-index">FEATHER / 05</span><h3>Sicurezza</h3><p>Dispositivi e dotazioni per lavorare in sicurezza.</p></span></button>
+<button class="card" data-category="tenuta"><span class="card-arrow">↗</span><img src="./assets/category-sealing.svg" alt=""><span><span class="card-index">FEATHER / 06</span><h3>Tenuta & guarnizioni</h3><p>Soluzioni per tenuta, protezione e continuità operativa.</p></span></button>
+</div></section>
 </main>
 <footer class="footer"><span>PAVONE ARTICOLI TECNICI / INDUSTRIAL SUPPLIES</span><a href="./index.html">BACK TO MAIN SITE ↗</a></footer>
 </div>
@@ -128,20 +60,19 @@ h1 span{color:var(--cyan);text-shadow:0 0 32px #51d5f344}
 </section>
 <script>
 const data={
-trasmissione:{n:"01",title:"Trasmissione & movimento",description:"Componenti per rotazione, supporto e trasmissione meccanica, selezionati in base all’applicazione e alle condizioni di esercizio.",image:"./assets/category-bearing.svg",families:["Cuscinetti e supporti","Catene e pignoni","Cinghie e pulegge","Giunti e accessori"]},
-pneumatica:{n:"02",title:"Pneumatica & fluidica",description:"Componenti per la distribuzione, il controllo e il trattamento dell’aria compressa e dei fluidi.",image:"./assets/category-pneumatic.svg",families:["Raccordi e connessioni","Tubi e tubazioni","Valvole e regolazione","Filtrazione e trattamento"]},
-materiali:{n:"03",title:"Materiali tecnici",description:"Semilavorati e materiali per lavorazioni meccaniche, manutenzione e applicazioni industriali.",image:"./assets/category-materials.svg",families:["Plastiche tecniche","Metalli e leghe","Barre e lastre","Semilavorati su misura"]},
-utensileria:{n:"04",title:"Utensileria",description:"Utensili e attrezzature per manutenzione, montaggio e attività quotidiane in officina.",image:"./assets/category-tools.svg",families:["Utensili manuali","Utensili da taglio","Attrezzatura da officina","Accessori e consumabili"]},
-sicurezza:{n:"05",title:"Sicurezza",description:"Dispositivi e dotazioni per proteggere le persone durante le attività di lavoro e manutenzione.",image:"./assets/category-safety.svg",families:["Protezione occhi e viso","Guanti da lavoro","Protezione udito","Abbigliamento e DPI"]},
-tenuta:{n:"06",title:"Tenuta & guarnizioni",description:"Soluzioni per la tenuta di fluidi e gas, la protezione degli organi meccanici e la continuità degli impianti.",image:"./assets/category-sealing.svg",families:["O-ring e anelli","Guarnizioni piane","Tenute per alberi","Lastre e materiali di tenuta"]}
+trasmissione:{n:"01",title:"Trasmissione & movimento",description:"Componenti per rotazione, supporto e trasmissione meccanica, selezionati in base all’applicazione e alle condizioni di esercizio.",image:"./assets/category-bearing.svg",families:["Cuscinetti e supporti","Catene e pignoni","Cinghie e pulegge","Giunti e accessori"],zoom:[22,47]},
+pneumatica:{n:"02",title:"Pneumatica & fluidica",description:"Componenti per la distribuzione, il controllo e il trattamento dell’aria compressa e dei fluidi.",image:"./assets/category-pneumatic.svg",families:["Raccordi e connessioni","Tubi e tubazioni","Valvole e regolazione","Filtrazione e trattamento"],zoom:[36,30]},
+materiali:{n:"03",title:"Materiali tecnici",description:"Semilavorati e materiali per lavorazioni meccaniche, manutenzione e applicazioni industriali.",image:"./assets/category-materials.svg",families:["Plastiche tecniche","Metalli e leghe","Barre e lastre","Semilavorati su misura"],zoom:[45,22]},
+utensileria:{n:"04",title:"Utensileria",description:"Utensili e attrezzature per manutenzione, montaggio e attività quotidiane in officina.",image:"./assets/category-tools.svg",families:["Utensili manuali","Utensili da taglio","Attrezzatura da officina","Accessori e consumabili"],zoom:[57,24]},
+sicurezza:{n:"05",title:"Sicurezza",description:"Dispositivi e dotazioni per proteggere le persone durante le attività di lavoro e manutenzione.",image:"./assets/category-safety.svg",families:["Protezione occhi e viso","Guanti da lavoro","Protezione udito","Abbigliamento e DPI"],zoom:[73,39]},
+tenuta:{n:"06",title:"Tenuta & guarnizioni",description:"Soluzioni per la tenuta di fluidi e gas, la protezione degli organi meccanici e la continuità degli impianti.",image:"./assets/category-sealing.svg",families:["O-ring e anelli","Guarnizioni piane","Tenute per alberi","Lastre e materiali di tenuta"],zoom:[84,52]}
 };
-const modal=document.getElementById("detail");let lastFocus=null;
-function openDetail(key){const item=data[key];if(!item)return;lastFocus=document.activeElement;document.getElementById("detailKicker").textContent="PAVONE / DEPARTMENT "+item.n;document.getElementById("detailIndex").textContent="FEATHER / "+item.n;document.getElementById("detailTitle").textContent=item.title;document.getElementById("detailDescription").textContent=item.description;const im=document.getElementById("detailImage");im.src=item.image;im.alt="Illustrazione "+item.title;const grid=document.getElementById("familyGrid");grid.replaceChildren(...item.families.map(x=>{const el=document.createElement("div");el.className="family";el.textContent=x;return el;}));modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("close").focus();}
-function closeDetail(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
-document.querySelectorAll("[data-category]").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.category)));
-document.getElementById("close").addEventListener("click",closeDetail);
-modal.addEventListener("click",e=>{if(e.target===modal)closeDetail();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeDetail();});
+const modal=document.getElementById("detail"),logo=document.getElementById("logoArt");let lastFocus=null,zoomTimer=null;
+function openDetail(key,fromFeather=false){const item=data[key];if(!item)return;lastFocus=document.activeElement;if(fromFeather){logo.style.setProperty("--zoom-x",item.zoom[0]+"%");logo.style.setProperty("--zoom-y",item.zoom[1]+"%");logo.classList.add("zooming");}document.getElementById("detailKicker").textContent="PAVONE / DEPARTMENT "+item.n;document.getElementById("detailIndex").textContent="FEATHER / "+item.n;document.getElementById("detailTitle").textContent=item.title;document.getElementById("detailDescription").textContent=item.description;const im=document.getElementById("detailImage");im.src=item.image;im.alt="Illustrazione "+item.title;const grid=document.getElementById("familyGrid");grid.replaceChildren(...item.families.map(x=>{const el=document.createElement("div");el.className="family";el.textContent=x;return el;}));clearTimeout(zoomTimer);if(fromFeather){zoomTimer=setTimeout(()=>showModal(),520);}else showModal();}
+function showModal(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("close").focus();}
+function closeDetail(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";logo.classList.remove("zooming");if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+document.querySelectorAll(".feather-hit").forEach(el=>{const run=()=>openDetail(el.dataset.category,true);el.addEventListener("click",run);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();run();}});});
+document.querySelectorAll(".card[data-category]").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.category,false)));
+document.getElementById("close").addEventListener("click",closeDetail);modal.addEventListener("click",e=>{if(e.target===modal)closeDetail();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeDetail();});
 </script>
-</body>
-</html>
+</body></html>

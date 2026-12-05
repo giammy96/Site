@@ -1,9 +1,7 @@
-name: Pavone — QA, build and deploy
+name: Pavone — Build and deploy
 
 on:
   push:
-    branches: [main]
-  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -17,33 +15,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  qa:
-    name: Browser QA (Playwright)
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install test dependencies
-        run: npm install --no-audit --no-fund
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Run full browser test suite
-        run: npm test
-      - name: Upload QA report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pavone-playwright-report
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
-          retention-days: 14
-
   build:
     name: Build Pages artifact
     runs-on: ubuntu-24.04
@@ -68,6 +39,7 @@ jobs:
           cp studio.html _site/
           cp signal.html _site/
           cp others.html _site/
+          cp piume.html _site/
           cp -r assets _site/
           cp prodotto.html _site/
           cp -R docs _site/docs

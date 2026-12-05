@@ -5,8 +5,12 @@
 <meta name="theme-color" content="#061522"><title>PAVONE — Feather Catalogue</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061522;color:#f4f8fa;font-family:Arial,sans-serif}
+.site-switch{position:relative;z-index:1000;display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;min-height:42px;padding:5px 10px;background:#071b25;color:#dce8e8;font:9px "Courier New",monospace;letter-spacing:.04em}
+.site-switch b{color:#f1d418;margin:0 10px}.site-switch a{padding:7px 8px;border:1px solid transparent;white-space:nowrap;color:inherit;text-decoration:none}
+.site-switch a:hover,.site-switch a[aria-current=page]{border-color:#f1d418;color:#f1d418}
+@media(max-width:760px){.site-switch{justify-content:flex-start;max-height:76px;overflow:auto}.site-switch b{width:100%;margin:2px 6px}.site-switch a{font-size:8px;padding:6px}}
 body{background:radial-gradient(ellipse at 50% 45%,#123c53 0,#081b2a 58%,#030b12 100%)}
-.stage{position:relative;width:100vw;height:100dvh;display:grid;place-items:center;overflow:hidden}
+.stage{position:relative;width:100vw;height:calc(100dvh - 42px);display:grid;place-items:center;overflow:hidden}
 .stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#56c9e51a 1px,transparent 1px),linear-gradient(90deg,#56c9e51a 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse,black,transparent 78%)}
 .logo-wrap{position:relative;width:min(98vw,calc(98dvh * 787 / 569));height:min(98dvh,calc(98vw * 569 / 787));display:grid;place-items:center;transition:filter .35s}
 .logo{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 30px #0094de28);transform:scale(1);transition:transform .75s cubic-bezier(.18,.8,.2,1);transform-origin:50% 50%;user-select:none;-webkit-user-drag:none}
@@ -30,10 +34,12 @@ h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:9px 0}
 .close{position:absolute;right:8px;top:7px;border:0;background:none;color:#8fb3c4;font-size:23px;cursor:pointer}
 .reset{position:absolute;right:18px;top:16px;border:1px solid #51d5f355;background:#06152288;color:#a8c6d3;padding:9px 12px;font:9px "Courier New",monospace;letter-spacing:.12em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
 .reset.show{opacity:1;pointer-events:auto}
+@media(max-width:760px){.stage{height:calc(100dvh - 76px)}}
 @media(max-width:600px){.logo-wrap{width:100vw;height:auto;aspect-ratio:787/569}.hint{bottom:12px;font-size:8px;letter-spacing:.08em}.detail{bottom:45px;padding:17px 18px}.reset{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
+<nav class="site-switch" aria-label="Selezione sito"><b>ESPLORA PAVONE</b><a href="./index.html">01 INDUSTRIA</a><a href="./modello-02.html">02 HOBBY</a><a href="./modello-03.html">03 CATALOGO</a><a href="./modello-04.html">04 FIELDWORK</a><a href="./modello-05.html">05 ARCHIVIO</a><a href="./modello-06.html">06 FACILITY</a><a href="./modello-07.html">07 ACQUISTI</a><a href="./magazzino.html">08 MAGAZZINO</a><a href="./futuro.html">09 FUTURO</a><a href="./studio.html">10 STUDIO</a><a href="./signal.html">11 SIGNAL</a><a href="./others.html">12 OTHERS</a><a href="./piume.html" aria-current="page">13 PIUME</a></nav>
 <main class="stage" aria-label="Catalogo PAVONE interattivo">
  <div class="logo-wrap" id="wrap">
   <img class="logo" id="logo" src="./image.svg" alt="Logo originale PAVONE">

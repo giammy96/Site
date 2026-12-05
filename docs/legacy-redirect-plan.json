@@ -1,0 +1,549 @@
+{
+  "status": "planning-only-no-live-redirects",
+  "sourceOrigin": "https://www.pavonearticolitecnici.it",
+  "observedOn": "2026-12-05",
+  "sources": [
+    "migrazione-sito-originale.md",
+    "legacy-url-inventory.json",
+    "content-draft.json"
+  ],
+  "notes": [
+    "Destinazioni proposte relative alla radice del dominio finale, non al prefisso GitHub Pages /Site/.",
+    "I percorsi sono case-sensitive e conservano la codifica percentuale osservata; query string e alias Joomla da censire separatamente.",
+    "La homepage attuale esiste come prototipo; non è approvata come destinazione finale.",
+    "Le pagine prodotto con percorso /prodotti/<id>.html sono una proposta di URL statici indicizzabili, non file già implementati.",
+    "Per le pagine legacy non ancora recuperate non configurare redirect. Conservare il sito originario fino a migrazione verificata.",
+    "GitHub Pages non offre una configurazione generica di redirect HTTP 301 per percorso: applicare la mappa sull'hosting finale o su un livello proxy che li supporti.",
+    "Prima del cutover: backup del sito e database, acquisizione export, controllo contenuti/asset, crawl dei vecchi URL, verifica HTTP 301 a un solo salto e destinazione 200, canonical e sitemap. Rollback: ripristinare routing e sito precedente."
+  ],
+  "entries": [
+    {
+      "source": "/",
+      "kind": "page",
+      "target": "/",
+      "action": "retain",
+      "status": "blocked-destination-or-content",
+      "label": "Homepage"
+    },
+    {
+      "source": "/homepage",
+      "kind": "page",
+      "target": "/",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Homepage alternativa"
+    },
+    {
+      "source": "/home.htm",
+      "kind": "page",
+      "target": "/",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Pagina HTML storica"
+    },
+    {
+      "source": "/l-azienda/azienda/chi-siamo/azienda",
+      "kind": "page",
+      "target": "/azienda.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Azienda"
+    },
+    {
+      "source": "/orari-info/azienda/organizzazione/orari-info",
+      "kind": "page",
+      "target": "/contatti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Orari e recapiti"
+    },
+    {
+      "source": "/contatti",
+      "kind": "page",
+      "target": "/contatti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Contatti"
+    },
+    {
+      "source": "/contatti/rappresentanti-legali-responsabili/remo-pavone",
+      "kind": "page",
+      "target": "/contatti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Referente"
+    },
+    {
+      "source": "/Locations.htm",
+      "kind": "page",
+      "target": "/contatti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Come arrivare"
+    },
+    {
+      "source": "/links/azienda/fornitori/links-fornitori",
+      "kind": "page",
+      "target": "/marchi.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Fornitori"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici",
+      "kind": "page",
+      "target": "/prodotti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Catalogo"
+    },
+    {
+      "source": "/vetrina-prodotti/articoli/prodotti-articoli-tecnici",
+      "kind": "page",
+      "target": "/prodotti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Vetrina"
+    },
+    {
+      "source": "/articles-front-page",
+      "kind": "page",
+      "target": "/prodotti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Catalogo alternativo"
+    },
+    {
+      "source": "/homepage/articoli/selezione-articoli",
+      "kind": "page",
+      "target": "/prodotti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Selezione articoli"
+    },
+    {
+      "source": "/acciaioarmonico/articoli/selezione-articoli/acciaio-armonico",
+      "kind": "page",
+      "target": "/prodotti/acciaio-armonico.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Acciaio armonico"
+    },
+    {
+      "source": "/adiprene/articoli/selezione-articoli/adiprene",
+      "kind": "page",
+      "target": "/prodotti/adiprene.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Adiprene"
+    },
+    {
+      "source": "/homepage/articoli/recensioni/perche-pavone",
+      "kind": "page",
+      "target": "/azienda.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Perché Pavone"
+    },
+    {
+      "source": "/turcite-video-istruzioni/articoli/recensioni/turcite-istruzioni-a-video",
+      "kind": "page",
+      "target": "/documentazione/turcite-video.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Turcite, video"
+    },
+    {
+      "source": "/trasparenza-obblighi-informativi/azienda/obblighi-informativi-per-le-erogazioni-pubbliche",
+      "kind": "page",
+      "target": "/trasparenza.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "label": "Trasparenza"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/results%2C25-48",
+      "kind": "pagination",
+      "target": null,
+      "action": "review",
+      "status": "blocked-source-coverage",
+      "note": "Ricostruire risultati equivalenti dopo export; nessun redirect generico attivo."
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/results%2C49-96",
+      "kind": "pagination",
+      "target": null,
+      "action": "review",
+      "status": "blocked-source-coverage",
+      "note": "Ricostruire risultati equivalenti dopo export; nessun redirect generico attivo."
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/results%2C73-144",
+      "kind": "pagination",
+      "target": null,
+      "action": "review",
+      "status": "blocked-source-coverage",
+      "note": "Ricostruire risultati equivalenti dopo export; nessun redirect generico attivo."
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/acciaio-armonico/acciaio-armonico-filo-detail",
+      "kind": "product",
+      "target": "/prodotti/acciaio-armonico-filo.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "acciaio-armonico-filo"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/acciaio-armonico/acciaio-armonico-nastro-detail",
+      "kind": "product",
+      "target": "/prodotti/acciaio-armonico-nastro.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "acciaio-armonico-nastro"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/adiprene/adiprene-detail",
+      "kind": "product",
+      "target": "/prodotti/adiprene.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "adiprene"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/alberi-bussole-scanalate/alberi%2C-bussole-scanalate-detail",
+      "kind": "product",
+      "target": "/prodotti/alberi-bussole.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "alberi-bussole"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/metalli-non-ferrosi/alluminio-detail",
+      "kind": "product",
+      "target": "/prodotti/alluminio.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "alluminio"
+    },
+    {
+      "source": "/articles-front-page/sollevamento-alta-resistenza/ancoraggi-auto-avvolgibili-detail",
+      "kind": "product",
+      "target": "/prodotti/ancoraggi-auto-avvolgibili.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "ancoraggi-auto-avvolgibili"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/anelli/anelli-darresto-detail",
+      "kind": "product",
+      "target": "/prodotti/anelli-arresto.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "anelli-arresto"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/antivibranti/antivibranti-detail",
+      "kind": "product",
+      "target": "/prodotti/antivibranti.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "antivibranti"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/arredo-industriale/arredi-e-scaffalature-industriali-tecnotelai-detail",
+      "kind": "product",
+      "target": "/prodotti/arredi-tecnotelai.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "arredi-tecnotelai"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/assorbitori/assorbitori-detail",
+      "kind": "product",
+      "target": "/prodotti/assorbitori.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "assorbitori"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/cuscinetti/montaggio-smontaggio/attrezzi-per-montaggio-e-smontaggio-detail",
+      "kind": "product",
+      "target": "/prodotti/attrezzi-montaggio.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "attrezzi-montaggio"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/avviatori/avviatori-e-caricabatterie-detail",
+      "kind": "product",
+      "target": "/prodotti/avviatori-caricabatterie.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "avviatori-caricabatterie"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/bachelite/bachelite-detail",
+      "kind": "product",
+      "target": "/prodotti/bachelite.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "bachelite"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/bilanciatori/bilanciatori-detail",
+      "kind": "product",
+      "target": "/prodotti/bilanciatori.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "bilanciatori"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/bilanciatori/bilanciatori-zeca-detail",
+      "kind": "product",
+      "target": "/prodotti/bilanciatori-zeca.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "bilanciatori-zeca"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/accessori-portattrezzi/borse-a-rete-18-detail",
+      "kind": "product",
+      "target": "/prodotti/borsette-portaocchiali.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "borsette-portaocchiali"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/metalli-non-ferrosi/bronzo-detail",
+      "kind": "product",
+      "target": "/prodotti/bronzo.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "bronzo"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/caricabatterie/caricabatterie-detail",
+      "kind": "product",
+      "target": "/prodotti/caricabatterie.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "caricabatterie"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/turcite/turcite-detail",
+      "kind": "product",
+      "target": "/prodotti/turcite.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "turcite"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/carrelli/carrelli-e-accessori-per-officine-detail",
+      "kind": "product",
+      "target": "/prodotti/carrelli-officine.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "carrelli-officine"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/cassetti-e-bauli/cassette%2C-bauli-detail",
+      "kind": "product",
+      "target": "/prodotti/cassette-bauli.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "cassette-bauli"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/cassetti-e-bauli/cassettiere-e-contenitori-detail",
+      "kind": "product",
+      "target": "/prodotti/cassettiere-contenitori.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "cassettiere-contenitori"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/utensilerie/chiavi/chiavi-a-mano-fermec-detail",
+      "kind": "product",
+      "target": "/prodotti/chiavi-fermec.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "chiavi-fermec"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/utensilerie/chiavi/chiavi-usag-detail",
+      "kind": "product",
+      "target": "/prodotti/chiavi-usag.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "chiavi-usag"
+    },
+    {
+      "source": "/cataloghi-articoli-tecnici/cataloghi-2018/viteria%2C-rondelle/viteria%2C-rondelle-detail",
+      "kind": "product",
+      "target": "/prodotti/viteria-rondelle.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "viteria-rondelle"
+    },
+    {
+      "source": "/articles-front-page/molle/molle-a-trazione-e-compressione-detail",
+      "kind": "product",
+      "target": "/prodotti/molle-trazione-compressione.html",
+      "action": "301",
+      "status": "blocked-destination-or-content",
+      "itemId": "molle-trazione-compressione"
+    },
+    {
+      "source": "/catalogo/ANELLI%20DI%20TENUTA%20SERIE%20G.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/ANELLI%20DI%20TENUTA%20SERIE%20G.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/GUARNIZIONI%20%28COMPLETO%29.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/GUARNIZIONI%20%28COMPLETO%29.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/RONDELLE.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/RONDELLE.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/SCARPE_COFRA.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/SCARPE_COFRA.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/TASSELLI%20ED%20ANCORANTI%20CHIMICI.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/TASSELLI%20ED%20ANCORANTI%20CHIMICI.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/LOXEAL.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/LOXEAL.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/SIGILLANTI%20SILICONICI.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/SIGILLANTI%20SILICONICI.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/TUBO%20A%20SEGMENTI%20FLEX.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/TUBO%20A%20SEGMENTI%20FLEX.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/Turcite-B.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/Turcite-B.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/ACCESSORI%20PORTATTREZZI.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/ACCESSORI%20PORTATTREZZI.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/CARICABATTERIE.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/CARICABATTERIE.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/ELEMENTI%20DI%20STAFFAGGIO.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/ELEMENTI%20DI%20STAFFAGGIO.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/alluminio.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/alluminio.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/sollevamento.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/sollevamento.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/APPARECCHIATURE%20MAGNETICHE.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/APPARECCHIATURE%20MAGNETICHE.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/Acciaio_Armonico_Nastro_Lamiera_Fogli_Lastre.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/Acciaio_Armonico_Nastro_Lamiera_Fogli_Lastre.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/catalogo/ADIPRENE.pdf",
+      "kind": "pdf",
+      "target": "/catalogo/ADIPRENE.pdf",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "note": "Conservare esattamente il percorso dopo acquisizione e approvazione del PDF."
+    },
+    {
+      "source": "/images/stories/virtuemart/product/1.jpg",
+      "kind": "image",
+      "target": "/images/stories/virtuemart/product/1.jpg",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "itemId": "acciaio-armonico-nastro"
+    },
+    {
+      "source": "/images/stories/virtuemart/product/adiprene.jpg",
+      "kind": "image",
+      "target": "/images/stories/virtuemart/product/adiprene.jpg",
+      "action": "retain",
+      "status": "blocked-asset-verification",
+      "itemId": "adiprene"
+    }
+  ]
+}

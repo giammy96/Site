@@ -8,7 +8,7 @@ Sito aziendale statico, riprogettato da zero. Un HTML, un CSS, un marchio SVG lo
 python3 -m http.server 4173
 ```
 
-Aprire http://localhost:4173. Per il QA: `npm install`, `npx playwright install chromium`, `npm test`.
+Su Windows utilizzare `python` al posto di `python3`, con Python 3 disponibile nel PATH. Aprire http://localhost:4173. Per il QA: `npm install`, `npx playwright install chromium`, `npm test`.
 
 ## Regole per il collaboratore
 
@@ -24,4 +24,4 @@ Aggiungere nuove pagine o interazioni solo se necessarie. Le varianti sperimenta
 
 ## Pubblicazione
 
-GitHub Actions esegue Playwright prima del deploy di main; pubblica solo l'HTML, il CSS e il logo. Non espone le bozze nell'artefatto Pages. Il repository è pubblico, quindi le bozze restano consultabili su GitHub.
+GitHub Actions prepara `_site`, esegue Playwright direttamente sulla directory che sarà pubblicata e autorizza il deploy di main solo dopo il successo. Pubblica solo l'HTML, il CSS e il logo. Non espone le bozze nell'artefatto Pages. Il repository è pubblico, quindi le bozze restano consultabili su GitHub.

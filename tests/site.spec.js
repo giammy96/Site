@@ -6,6 +6,11 @@ for (const width of [320, 390, 768, 1440]) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const external = [];
+    const failed = [];
+    page.on('requestfailed', request => failed.push(request.url()));
+    page.on('response', response => {
+      if (response.status() >= 400) failed.push(response.url());
+    });
     page.on('request', request => {
       if (!request.url().startsWith('http://127.0.0.1:4173/')) external.push(request.url());
     });
@@ -18,6 +23,8 @@ for (const width of [320, 390, 768, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     expect(await page.locator('script').count()).toBe(0);
     expect(external).toEqual([]);
+    expect(failed).toEqual([]);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 245, 242)');
     expect(errors).toEqual([]);
   });
 }
@@ -28,6 +35,7 @@ test('local navigation and keyboard access', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Salta al contenuto' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);
+  await expect(page.locator('main')).toBeFocused();
   for (const [label, target] of [['Forniture', 'forniture'], ['Azienda', 'azienda'], ['Contatti', 'contatti']]) {
     await page.getByRole('navigation').getByRole('link', { name: label }).click();
     await expect(page).toHaveURL(new RegExp('#' + target + '$'));

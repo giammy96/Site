@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-for (const width of [320, 390, 768, 1440]) {
+for (const width of [320, 390, 768, 1024, 1440]) {
   test('homepage usable at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const errors = [];
@@ -17,6 +17,8 @@ for (const width of [320, 390, 768, 1440]) {
     const response = await page.goto('/');
     expect(response.ok()).toBeTruthy();
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Forniture per l’industria.');
+    expect(await page.locator('h1').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
     await expect(page.locator('.families li')).toHaveCount(8);
     await expect(page.getByRole('img', { name: 'Marchio Pavone' })).toBeVisible();
     expect(await page.locator('.hero-brand img').evaluate(img => img.complete && img.naturalWidth > 0)).toBeTruthy();

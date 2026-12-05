@@ -1,68 +1,44 @@
-name: Pavone — Build and deploy
-
+name: Pavone — QA and deploy
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  build:
-    name: Build Pages artifact
+  verify:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Prepare static site
-        run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp modello-02.html _site/
-          cp modello-03.html _site/
-          cp modello-04.html _site/
-          cp modello-05.html _site/
-          cp modello-06.html _site/
-          cp modello-07.html _site/
-          cp futuro.html _site/
-          cp video.mp4 _site/video.mp4
-          cp magazzino.html _site/
-          cp studio.html _site/
-          cp signal.html _site/
-          cp others.html _site/
-          cp piume.html _site/
-          cp -r assets _site/
-          cp prodotto.html _site/
-          # Publish only established concept notes; migration inventories stay out of Pages.
-          mkdir -p _site/docs
-          cp docs/benchmark-siti-pavone.md docs/concept-08-magazzino.md docs/esperienza-futuro.md docs/frontend-skills.md _site/docs/
-          touch _site/.nojekyll
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          name: github-pages-${{ github.run_id }}
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Prepare site
+        run: |
+          mkdir -p _site/assets
+          cp index.html _site/
+          cp assets/site.css assets/pavone-mark.svg _site/assets/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
           path: _site
-
   deploy:
-    name: Publish GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-24.04
-    needs: build
-    if: github.event_name != 'pull_request'
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Publish Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_id }}

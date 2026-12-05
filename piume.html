@@ -13,7 +13,7 @@ body{background:radial-gradient(ellipse at 50% 45%,#123c53 0,#081b2a 58%,#030b12
 .logo.zoom{transform:scale(2.7);transform-origin:var(--zx) var(--zy)}
 
 .feather-labels{position:absolute;inset:0;pointer-events:none;z-index:2}
-.feather-label{position:absolute;left:var(--x);top:var(--y);width:clamp(70px,12vw,104px);transform:translate(-50%,-50%) rotate(var(--angle));color:#f7fdff;font:700 clamp(7px,.92vw,10px)/1.12 Arial,sans-serif;letter-spacing:.055em;text-align:center;text-transform:uppercase;text-shadow:0 1px 3px #00263d,0 0 7px #00263d,0 0 12px #00263d;white-space:normal;line-height:1.18}
+.feather-label{position:absolute;left:var(--x);top:var(--y);width:150px;transform:translate(-50%,-50%) rotate(var(--angle));transform-origin:center;color:#f7fdff;font:700 clamp(7px,.9vw,9px)/1.05 Arial,sans-serif;letter-spacing:.045em;text-align:center;text-transform:uppercase;text-shadow:0 1px 3px #00263d,0 0 7px #00263d,0 0 12px #00263d;white-space:normal;line-height:1.12}
 .feather-label span{display:block}
 .logo.zoom~.feather-labels{opacity:0;transition:opacity .2s}
 .click-layer{position:absolute;inset:0;cursor:crosshair;touch-action:manipulation}
@@ -38,12 +38,12 @@ h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:9px 0}
  <div class="logo-wrap" id="wrap">
   <img class="logo" id="logo" src="./image.svg" alt="Logo originale PAVONE">
   <div class="feather-labels" aria-hidden="true">
-   <div class="feather-label" style="--x:20%;--y:45%;--angle:34deg"><span>Trasmissione</span><span>& movimento</span></div>
-   <div class="feather-label" style="--x:29%;--y:35%;--angle:48deg"><span>Pneumatica</span><span>& fluidica</span></div>
-   <div class="feather-label" style="--x:39%;--y:28%;--angle:66deg"><span>Materiali</span><span>tecnici</span></div>
-   <div class="feather-label" style="--x:51%;--y:27%;--angle:-78deg"><span>Utensileria</span></div>
-   <div class="feather-label" style="--x:62%;--y:32%;--angle:-57deg"><span>Sicurezza</span></div>
-   <div class="feather-label" style="--x:72%;--y:43%;--angle:-39deg"><span>Tenuta &</span><span>guarnizioni</span></div>
+   <div class="feather-label" style="--x:25%;--y:34%;--angle:42deg"><span>TRASMISSIONE</span><span>&amp; MOVIMENTO</span></div>
+   <div class="feather-label" style="--x:36%;--y:27%;--angle:58deg"><span>PNEUMATICA</span><span>&amp; FLUIDICA</span></div>
+   <div class="feather-label" style="--x:45%;--y:23%;--angle:76deg"><span>MATERIALI</span><span>TECNICI</span></div>
+   <div class="feather-label" style="--x:55%;--y:23%;--angle:-76deg"><span>UTENSILERIA</span></div>
+   <div class="feather-label" style="--x:64%;--y:28%;--angle:-58deg"><span>SICUREZZA</span></div>
+   <div class="feather-label" style="--x:70%;--y:38%;--angle:-42deg"><span>TENUTA &amp;</span><span>GUARNIZIONI</span></div>
   </div>
   <div class="click-layer" id="clickLayer" role="button" tabindex="0" aria-label="Seleziona una piuma del ventaglio"></div>
   <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>

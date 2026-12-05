@@ -17,7 +17,7 @@ body{background:radial-gradient(ellipse at 50% 45%,#123c53 0,#081b2a 58%,#030b12
 .logo.zoom{transform:scale(2.7);transform-origin:var(--zx) var(--zy)}
 
 .feather-labels{position:absolute;inset:0;pointer-events:none;z-index:2}
-.feather-label{position:absolute;left:var(--x);top:var(--y);width:112px;transform:translate(-50%,-50%) rotate(var(--angle));transform-origin:center;color:#f7fdff;font:700 clamp(6px,.78vw,8px)/1.05 Arial,sans-serif;letter-spacing:.045em;text-align:center;text-transform:uppercase;text-shadow:0 1px 3px #00263d,0 0 7px #00263d,0 0 12px #00263d;white-space:normal;line-height:1.12}
+.feather-label{position:absolute;left:var(--x);top:var(--y);width:auto;height:150px;transform:translate(-50%,-50%) rotate(var(--angle));transform-origin:center;color:#f7fdff;font:700 clamp(6px,.78vw,8px)/1.05 Arial,sans-serif;letter-spacing:.045em;text-align:center;text-transform:uppercase;text-shadow:0 1px 3px #00263d,0 0 7px #00263d,0 0 12px #00263d;white-space:normal;line-height:1.12;writing-mode:vertical-rl;text-orientation:upright}
 .feather-label span{display:block}
 .logo.zoom~.feather-labels{opacity:0;transition:opacity .2s}
 .click-layer{position:absolute;inset:0;cursor:crosshair;touch-action:manipulation}

@@ -1,0 +1,358 @@
+{
+  "status": "draft-not-approved",
+  "observedOn": "2026-12-05",
+  "purpose": "Contenuti storici normalizzati per la revisione aziendale. Non utilizzare come catalogo pubblico o inventario di magazzino.",
+  "inventory": "legacy-url-inventory.json",
+  "sources": {
+    "homepage": "https://www.pavonearticolitecnici.it/",
+    "company": "https://www.pavonearticolitecnici.it/l-azienda/azienda/chi-siamo/azienda",
+    "contacts": "https://www.pavonearticolitecnici.it/orari-info/azienda/organizzazione/orari-info",
+    "contactForm": "https://www.pavonearticolitecnici.it/contatti",
+    "suppliers": "https://www.pavonearticolitecnici.it/links/azienda/fornitori/links-fornitori",
+    "selection": "https://www.pavonearticolitecnici.it/homepage/articoli/selezione-articoli",
+    "transparency": "https://www.pavonearticolitecnici.it/trasparenza-obblighi-informativi/azienda/obblighi-informativi-per-le-erogazioni-pubbliche"
+  },
+  "company": {
+    "displayName": "Pavone Articoli Tecnici",
+    "legalName": {
+      "value": "PAVONE S.A.S. di PAVONE REMO & C.",
+      "source": "transparency"
+    },
+    "vat": {
+      "value": "01534590698",
+      "source": "contacts"
+    },
+    "established": {
+      "value": 1980,
+      "source": "suppliers"
+    },
+    "activity": {
+      "value": "Forniture industriali, articoli tecnici, materiali, utensileria e supporto tecnico.",
+      "source": "homepage"
+    },
+    "publication": "pending-company-approval"
+  },
+  "contacts": {
+    "source": "contacts",
+    "address": {
+      "street": "Viale Italia",
+      "number": "1",
+      "area": "Zona Industriale Allacciante B",
+      "postcode": "66050",
+      "city": "San Salvo",
+      "province": "CH",
+      "country": "IT",
+      "note": "Civico rilevato nel footer; confermare sede ufficiale."
+    },
+    "phones": [
+      "+390873342319",
+      "+390873342592"
+    ],
+    "mobile": "+393426858984",
+    "fax": "+390873342792",
+    "email": null,
+    "emailNote": "Indirizzi protetti nel sito consultato e discordanti nei prototipi; nessuna casella commerciale attuale confermata.",
+    "hours": {
+      "weekdays": [
+        "08:30–12:30",
+        "14:00–18:00"
+      ],
+      "saturday": "Solo mattina; fascia precisa da confermare",
+      "sunday": null
+    },
+    "registry": {
+      "province": null,
+      "observedValues": [
+        "CH",
+        "CB"
+      ],
+      "note": "Incongruenza tra corpo e footer; verificare visura."
+    },
+    "publication": "pending-company-approval"
+  },
+  "catalog": {
+    "publication": "pending-company-approval",
+    "families": [
+      {
+        "id": "materiali",
+        "title": "Materie prime e semilavorati",
+        "itemIds": [
+          "acciaio-armonico-filo",
+          "acciaio-armonico-nastro",
+          "adiprene",
+          "alluminio",
+          "bachelite",
+          "bronzo",
+          "turcite"
+        ],
+        "homepageTopics": [
+          "Tessuti PTFE"
+        ],
+        "documentFiles": [
+          "alluminio.pdf",
+          "Turcite-B.pdf",
+          "Acciaio_Armonico_Nastro_Lamiera_Fogli_Lastre.pdf",
+          "ADIPRENE.pdf"
+        ],
+        "classification": "proposed"
+      },
+      {
+        "id": "meccanica",
+        "title": "Trasmissione e meccanica",
+        "itemIds": [
+          "alberi-bussole",
+          "anelli-arresto",
+          "antivibranti",
+          "molle-trazione-compressione",
+          "viteria-rondelle"
+        ],
+        "homepageTopics": [
+          "Elementi normalizzati",
+          "Elementi di staffaggio",
+          "Magneti",
+          "Molle per stampi",
+          "Grani e posizionatori",
+          "Inserti filettati",
+          "Lubrificatori automatici Simalube",
+          "Chiusure a leva"
+        ],
+        "documentFiles": [
+          "RONDELLE.pdf",
+          "ELEMENTI%20DI%20STAFFAGGIO.pdf",
+          "APPARECCHIATURE%20MAGNETICHE.pdf"
+        ],
+        "classification": "proposed"
+      },
+      {
+        "id": "fluidica",
+        "title": "Pneumatica e fluidica",
+        "itemIds": [],
+        "homepageTopics": [
+          "Trattamento aria",
+          "Raccordi Storz",
+          "Tubi per aspirazione"
+        ],
+        "documentFiles": [
+          "TUBO%20A%20SEGMENTI%20FLEX.pdf"
+        ],
+        "classification": "proposed"
+      },
+      {
+        "id": "tenute",
+        "title": "Tenute e sigillanti",
+        "itemIds": [],
+        "homepageTopics": [
+          "O-ring e V-ring",
+          "Guarnizioni piane"
+        ],
+        "documentFiles": [
+          "ANELLI%20DI%20TENUTA%20SERIE%20G.pdf",
+          "GUARNIZIONI%20%28COMPLETO%29.pdf",
+          "LOXEAL.pdf",
+          "SIGILLANTI%20SILICONICI.pdf"
+        ],
+        "classification": "proposed"
+      },
+      {
+        "id": "utensileria",
+        "title": "Utensileria professionale",
+        "itemIds": [
+          "attrezzi-montaggio",
+          "avviatori-caricabatterie",
+          "caricabatterie",
+          "chiavi-fermec",
+          "chiavi-usag"
+        ],
+        "homepageTopics": [
+          "Elettrodi",
+          "Trapani magnetici"
+        ],
+        "documentFiles": [
+          "CARICABATTERIE.pdf",
+          "TASSELLI%20ED%20ANCORANTI%20CHIMICI.pdf"
+        ],
+        "classification": "proposed"
+      },
+      {
+        "id": "sicurezza",
+        "title": "Sicurezza e antinfortunistica",
+        "itemIds": [
+          "borsette-portaocchiali"
+        ],
+        "homepageTopics": [
+          "Antinfortunistica"
+        ],
+        "documentFiles": [
+          "SCARPE_COFRA.pdf"
+        ],
+        "classification": "proposed"
+      },
+      {
+        "id": "organizzazione",
+        "title": "Arredi e organizzazione industriale",
+        "itemIds": [
+          "arredi-tecnotelai",
+          "carrelli-officine",
+          "cassette-bauli",
+          "cassettiere-contenitori"
+        ],
+        "homepageTopics": [
+          "Portattrezzi",
+          "Imballaggi"
+        ],
+        "documentFiles": [
+          "ACCESSORI%20PORTATTREZZI.pdf"
+        ],
+        "classification": "proposed"
+      },
+      {
+        "id": "movimentazione",
+        "title": "Sollevamento e movimentazione",
+        "itemIds": [
+          "ancoraggi-auto-avvolgibili",
+          "bilanciatori",
+          "bilanciatori-zeca"
+        ],
+        "homepageTopics": [
+          "Accessori di sollevamento"
+        ],
+        "documentFiles": [
+          "sollevamento.pdf"
+        ],
+        "classification": "proposed"
+      }
+    ],
+    "unclassifiedItemIds": [
+      "assorbitori"
+    ],
+    "reviewNotes": [
+      "Verificare collocazione degli ancoraggi auto-avvolgibili, delle borsette portaocchiali, dei bilanciatori, dei tasselli e del tubo FLEX.",
+      "Assorbitori: categoria non determinata.",
+      "La voce homepage 'Norse, strettoie' non è stata normalizzata in assenza di conferma.",
+      "Le voci homepage sono temi editoriali osservati, non articoli aggiuntivi o SKU.",
+      "I titoli, gli URL, lo stato di accesso e le fonti dei documenti restano nell'inventario; documentFiles usa il nome URL esatto del PDF, non una copia."
+    ]
+  },
+  "brands": {
+    "publication": "pending-company-approval",
+    "items": [
+      {
+        "name": "USAG",
+        "source": "suppliers"
+      },
+      {
+        "name": "Terry",
+        "source": "suppliers"
+      },
+      {
+        "name": "ZECA",
+        "source": "suppliers"
+      },
+      {
+        "name": "Parker Legris",
+        "source": "suppliers"
+      },
+      {
+        "name": "Tyrolit",
+        "source": "suppliers"
+      },
+      {
+        "name": "GFM",
+        "source": "suppliers",
+        "note": "Identificazione da didascalia immagine; verificare denominazione."
+      },
+      {
+        "name": "Vuototecnica",
+        "source": "suppliers"
+      },
+      {
+        "name": "ABC Tools",
+        "source": "suppliers"
+      },
+      {
+        "name": "Univer",
+        "source": "suppliers"
+      },
+      {
+        "name": "Pneumax",
+        "source": "suppliers"
+      },
+      {
+        "name": "Teci",
+        "source": "suppliers"
+      },
+      {
+        "name": "SIT",
+        "source": "suppliers"
+      },
+      {
+        "name": "SKF",
+        "source": "suppliers"
+      },
+      {
+        "name": "Medias/Schaeffler",
+        "source": "suppliers"
+      },
+      {
+        "name": "Fermec",
+        "source": "suppliers"
+      },
+      {
+        "name": "Gandini",
+        "source": "suppliers"
+      },
+      {
+        "name": "OMOROCARR",
+        "source": "suppliers"
+      },
+      {
+        "name": "Mundial",
+        "source": "suppliers"
+      },
+      {
+        "name": "Stanley",
+        "source": "suppliers"
+      },
+      {
+        "name": "Tecnotelai",
+        "source": "suppliers"
+      },
+      {
+        "name": "Metabo",
+        "source": "suppliers"
+      },
+      {
+        "name": "Vapsint",
+        "source": "suppliers"
+      },
+      {
+        "name": "SACIT",
+        "source": "homepage"
+      },
+      {
+        "name": "NERI",
+        "source": "homepage"
+      },
+      {
+        "name": "AIREX",
+        "source": "homepage"
+      },
+      {
+        "name": "MUJELLI",
+        "source": "homepage"
+      },
+      {
+        "name": "Cofra",
+        "source": "selection"
+      }
+    ],
+    "note": "Presenza storica nel sito, non prova di rapporti attuali, autorizzazioni o disponibilità."
+  },
+  "releaseRules": [
+    "Non esporre questa bozza nel frontend.",
+    "Non pubblicare dati aziendali finché i conflitti non sono risolti.",
+    "Nessun dato di prezzo, stock, conformità o specifica tecnica inferito.",
+    "Verificare revisione e diritti dei PDF e delle fotografie.",
+    "Mantenere gli ID esistenti dell'inventario; completare le pagine mancanti prima di dichiarare il catalogo completo."
+  ]
+}

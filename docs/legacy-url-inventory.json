@@ -1,0 +1,361 @@
+{
+  "observedOn": "2026-12-05",
+  "purpose": "Migration inventory only; not a public catalog, stock feed or technical specification.",
+  "source": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici",
+  "coverage": {
+    "declaredEntries": 75,
+    "pageOneEntries": 24,
+    "additionalIndexedDetails": 2,
+    "remainingWithoutPageOneEvidence": 51,
+    "notes": "The two indexed details are not assigned to a page; do not subtract them from the 51 until pagination/export confirms membership."
+  },
+  "accessLegend": {
+    "consulted": "Individual HTML retrieved",
+    "indexed": "Search-index evidence; current HTTP status not established",
+    "unavailable-via-retrieval": "Link observed but retrieval failed; not proof of HTTP 404",
+    "previous-inventory": "URL from prior migration register; not reverified",
+    "text-retrieved-visual-check-unavailable": "PDF text retrieved; screenshot failed",
+    "linked-unavailable": "Link observed but file not retrievable"
+  },
+  "pagination": [
+    {
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/results%2C25-48",
+      "access": "unavailable-via-retrieval"
+    },
+    {
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/results%2C49-96",
+      "access": "unavailable-via-retrieval"
+    },
+    {
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/results%2C73-144",
+      "access": "unavailable-via-retrieval"
+    }
+  ],
+  "items": [
+    {
+      "id": "acciaio-armonico-filo",
+      "title": "Acciaio armonico – filo",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/acciaio-armonico/acciaio-armonico-filo-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "acciaio-armonico-nastro",
+      "title": "Acciaio armonico – nastro",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/acciaio-armonico/acciaio-armonico-nastro-detail",
+      "discovery": "catalog-page-1",
+      "access": "consulted",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "adiprene",
+      "title": "Adiprene",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/adiprene/adiprene-detail",
+      "discovery": "catalog-page-1",
+      "access": "consulted",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "alberi-bussole",
+      "title": "Alberi e bussole scanalate",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/alberi-bussole-scanalate/alberi%2C-bussole-scanalate-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "alluminio",
+      "title": "Alluminio",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/metalli-non-ferrosi/alluminio-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "ancoraggi-auto-avvolgibili",
+      "title": "Ancoraggi auto-avvolgibili",
+      "url": "https://www.pavonearticolitecnici.it/articles-front-page/sollevamento-alta-resistenza/ancoraggi-auto-avvolgibili-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "anelli-arresto",
+      "title": "Anelli d'arresto",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/anelli/anelli-darresto-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "antivibranti",
+      "title": "Antivibranti",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/antivibranti/antivibranti-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "arredi-tecnotelai",
+      "title": "Arredi e scaffalature Tecnotelai",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/arredo-industriale/arredi-e-scaffalature-industriali-tecnotelai-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "assorbitori",
+      "title": "Assorbitori",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/assorbitori/assorbitori-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "attrezzi-montaggio",
+      "title": "Attrezzi per montaggio e smontaggio",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/cuscinetti/montaggio-smontaggio/attrezzi-per-montaggio-e-smontaggio-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "avviatori-caricabatterie",
+      "title": "Avviatori e caricabatterie",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/avviatori/avviatori-e-caricabatterie-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "bachelite",
+      "title": "Bachelite",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/bachelite/bachelite-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "bilanciatori",
+      "title": "Bilanciatori",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/bilanciatori/bilanciatori-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "bilanciatori-zeca",
+      "title": "Bilanciatori ZECA",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/bilanciatori/bilanciatori-zeca-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "borsette-portaocchiali",
+      "title": "Borsette portaocchiali",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/accessori-portattrezzi/borse-a-rete-18-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "bronzo",
+      "title": "Bronzo",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/metalli-non-ferrosi/bronzo-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "caricabatterie",
+      "title": "Caricabatterie",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/caricabatterie/caricabatterie-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "turcite",
+      "title": "Turcite",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/turcite/turcite-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "carrelli-officine",
+      "title": "Carrelli e accessori per officine",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/carrelli/carrelli-e-accessori-per-officine-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "cassette-bauli",
+      "title": "Cassette e bauli",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/cassetti-e-bauli/cassette%2C-bauli-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "cassettiere-contenitori",
+      "title": "Cassettiere e contenitori",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/cassetti-e-bauli/cassettiere-e-contenitori-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "chiavi-fermec",
+      "title": "Chiavi a mano Fermec",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/utensilerie/chiavi/chiavi-a-mano-fermec-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "chiavi-usag",
+      "title": "Chiavi USAG",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/utensilerie/chiavi/chiavi-usag-detail",
+      "discovery": "catalog-page-1",
+      "access": "unavailable-via-retrieval",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "viteria-rondelle",
+      "title": "Viteria e rondelle",
+      "url": "https://www.pavonearticolitecnici.it/cataloghi-articoli-tecnici/cataloghi-2018/viteria%2C-rondelle/viteria%2C-rondelle-detail",
+      "discovery": "search-index",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "id": "molle-trazione-compressione",
+      "title": "Molle a trazione e compressione",
+      "url": "https://www.pavonearticolitecnici.it/articles-front-page/molle/molle-a-trazione-e-compressione-detail",
+      "discovery": "search-index",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Anelli di tenuta serie G",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/ANELLI%20DI%20TENUTA%20SERIE%20G.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Guarnizioni",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/GUARNIZIONI%20%28COMPLETO%29.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Rondelle",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/RONDELLE.pdf",
+      "access": "previous-inventory",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Scarpe Cofra",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/SCARPE_COFRA.pdf",
+      "access": "previous-inventory",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Tasselli e ancoranti chimici",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/TASSELLI%20ED%20ANCORANTI%20CHIMICI.pdf",
+      "access": "previous-inventory",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Loxeal",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/LOXEAL.pdf",
+      "access": "previous-inventory",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Sigillanti siliconici",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/SIGILLANTI%20SILICONICI.pdf",
+      "access": "previous-inventory",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Tubo a segmenti FLEX",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/TUBO%20A%20SEGMENTI%20FLEX.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Turcite B",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/Turcite-B.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Accessori portattrezzi",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/ACCESSORI%20PORTATTREZZI.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Caricabatterie",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/CARICABATTERIE.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Elementi di staffaggio",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/ELEMENTI%20DI%20STAFFAGGIO.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Alluminio",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/alluminio.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Accessori di sollevamento",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/sollevamento.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Apparecchiature magnetiche",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/APPARECCHIATURE%20MAGNETICHE.pdf",
+      "access": "indexed",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Acciaio armonico nastro e lamiera",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/Acciaio_Armonico_Nastro_Lamiera_Fogli_Lastre.pdf",
+      "access": "text-retrieved-visual-check-unavailable",
+      "publication": "pending-company-approval"
+    },
+    {
+      "title": "Adiprene",
+      "url": "https://www.pavonearticolitecnici.it/catalogo/ADIPRENE.pdf",
+      "access": "linked-unavailable",
+      "publication": "pending-company-approval"
+    }
+  ],
+  "images": [
+    {
+      "itemId": "acciaio-armonico-nastro",
+      "url": "https://www.pavonearticolitecnici.it/images/stories/virtuemart/product/1.jpg",
+      "access": "linked-unavailable"
+    },
+    {
+      "itemId": "adiprene",
+      "url": "https://www.pavonearticolitecnici.it/images/stories/virtuemart/product/adiprene.jpg",
+      "access": "linked-unavailable"
+    }
+  ],
+  "next": "Acquire Joomla/VirtueMart export, original PDFs/images, approvals and complete redirect map. No technical values extracted or approved."
+}

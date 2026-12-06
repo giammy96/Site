@@ -1,8 +1,7 @@
 {
-  "name": "pavone-site-qa",
-  "version": "1.0.0",
+  "name": "pavone-site",
+  "version": "0.1.0",
   "private": true,
-  "description": "Automated browser QA for all Pavone website concepts",
   "scripts": {
     "test": "playwright test"
   },

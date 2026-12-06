@@ -1,164 +1,83 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Responsabili manutenzione, acquisti tecnici, produzione e officine industriali - Pavone Articoli Tecnici"><title>Industria & manutenzione | Pavone</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
-.site-switch{display:flex;align-items:center;justify-content:center;gap:4px;padding:9px 4vw;background:#111b20;color:#d9e1df;flex-wrap:wrap;font:10px "DM Mono",monospace;letter-spacing:.5px}.site-switch span{color:#9eaaa8;margin-right:10px}.site-switch a{padding:8px 10px;text-decoration:none;color:inherit;border:1px solid transparent}.site-switch a[aria-current="page"]{border-color:#e4ff36;color:#e4ff36}.site-switch a:hover{background:#ffffff18}
-*{box-sizing:border-box}body{margin:0;color:#202a2d;background:#f4f4ef;font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.top{height:74px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between}.tabs{display:flex;padding:0 6vw;border-bottom:1px solid #ccc}.tabs button{border:0;background:none;padding:17px 24px;font:700 11px 'DM Mono';letter-spacing:1px;cursor:pointer;color:#777}.tabs button.on{color:inherit;border-bottom:3px solid currentColor}.hero{padding:70px 8vw;min-height:450px;position:relative;overflow:hidden}.hero h1{font-size:clamp(44px,6vw,82px);line-height:.98;letter-spacing:-3px;margin:18px 0;max-width:780px}.hero p{line-height:1.7;max-width:580px}.hero small,.heading small{font:500 10px 'DM Mono';letter-spacing:1.5px}.cta{display:inline-block;margin-top:24px;padding:14px 20px;font:700 10px 'DM Mono';letter-spacing:1px}.content{padding:65px 8vw}.heading{margin-bottom:28px}.heading h2{font-size:clamp(28px,3vw,42px);letter-spacing:-1.5px;margin:12px 0}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.product{padding:23px;background:#fff;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}.product .number{font:11px 'DM Mono'}.product h3{font-size:17px;margin:15px 0 7px}.product p{font-size:12px;line-height:1.5}.product a{font:10px 'DM Mono';display:inline-block;margin-top:14px}input{width:100%;padding:16px;border:1px solid #bbb;background:#fff;margin:0 0 20px;font:14px 'DM Sans'}[hidden]{display:none!important}.business .service-list,.service-list{max-width:760px}.business li,.service-list li{display:flex;gap:25px;align-items:center;list-style:none;padding:18px 0;border-bottom:1px solid #bbb;font-size:19px}.business li span,.service-list li span{font:12px 'DM Mono'}.notice{font:12px 'DM Mono';line-height:1.6;margin-top:20px}.business,.warehouse{display:none}body[data-view="business"] .business,body[data-view="warehouse"] .warehouse{display:block}body[data-view="business"] h1.business,body[data-view="warehouse"] h1.warehouse{display:block}
-@media(max-width:700px){.top{padding:0 5vw;height:65px}.tabs{padding:0 5vw}.hero{padding:48px 6vw;min-height:390px}.hero h1{font-size:clamp(40px,11vw,60px);letter-spacing:-2px}.content{padding:45px 6vw}.products{grid-template-columns:repeat(2,1fr)}.product{padding:16px;min-height:170px}.edition,.tag{display:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-body{background:#edf1f0;color:#1b3038}.top{background:#142c35;color:white}.brand{font:800 21px 'Space Grotesk';letter-spacing:1px}.tag{font:10px 'DM Mono';color:#b4c7c9}.hero{background:#dce7e5;display:grid;grid-template-columns:1.6fr .7fr;align-items:center;border-bottom:8px solid #e86d36}.hero h1{font:700 clamp(46px,6vw,78px)/.95 'Space Grotesk';letter-spacing:-4px}.hero-side{background:#193640;color:#fff;height:280px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}.cross{font-size:70px;color:#ed7a42}.hero-side b{font:700 26px 'Space Grotesk'}.hero-side span{font:9px 'DM Mono'}.stats{display:flex;justify-content:space-around;padding:20px 8vw;background:#fff}.stats div{display:flex;gap:12px;font:11px 'DM Mono'}.stats b{color:#e86d36}.content{display:grid;grid-template-columns:.7fr 1.3fr;gap:45px}.intro h2{font:700 34px 'Space Grotesk'}.content ol{padding:0;list-style:none}.content li{font-size:16px;border-bottom:1px solid #c5d0cf}.product{border-left:4px solid #e86d36}.cta{background:#e86d36;color:white}.hero-side{border-radius:0 0 70px 0}
-@media(max-width:700px){.hero{display:block}.hero-side,.orbit,.terminal{margin-top:30px}.stats{gap:15px;flex-wrap:wrap}.content{display:block}.intro{margin-bottom:30px}.steps,.codecards,.specgrid{grid-template-columns:1fr}.hero-image{min-height:230px}.hero-copy{padding:42px 6vw}.hero-bottom{display:block}.hero-index{top:25px}}
-
-/* Inventory explorer: category filtering + three demo objects per family */
-.inventory-explorer{--inv-accent:#a5c900;--inv-ink:#17212b;--inv-panel:#fff;--inv-muted:#68757c;color:var(--inv-ink);padding:28px 0}
-.inv-01{--inv-accent:#c7e52c;--inv-ink:#202a2d;--inv-panel:#fff;--inv-muted:#657174}
-.inv-02{--inv-accent:#e79c3b;--inv-ink:#3b3025;--inv-panel:#fffaf2;--inv-muted:#81705d}
-.inv-03{--inv-accent:#a6d400;--inv-ink:#17212b;--inv-panel:#fff;--inv-muted:#6b7780}
-.inv-04{--inv-accent:#f05a35;--inv-ink:#151515;--inv-panel:#fffaf2;--inv-muted:#625b52}
-.inv-05{--inv-accent:#b17c35;--inv-ink:#292b26;--inv-panel:#fffdf8;--inv-muted:#77776f}
-.inv-06{--inv-accent:#78a944;--inv-ink:#173c35;--inv-panel:#f8fbf8;--inv-muted:#648078}
-.inv-07{--inv-accent:#ff6b4a;--inv-ink:#211f1b;--inv-panel:#fffdf8;--inv-muted:#6e665d}
-.inv-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}
-.inv-kicker,.inv-index,.inv-count,.inv-code,.inv-demo,.inv-results,.inv-controls label{font:10px 'IBM Plex Mono','DM Mono','Space Mono',monospace;letter-spacing:.5px}
-.inv-kicker{color:var(--inv-accent);font-weight:700}
-.inv-intro h2{font-size:clamp(28px,4vw,48px);line-height:1.04;margin:10px 0}
-.inv-intro p{max-width:680px;color:var(--inv-muted);font-size:13px;line-height:1.65;margin:0}
-.inv-total{font:700 34px 'IBM Plex Mono','DM Mono','Space Mono',monospace;color:var(--inv-accent);text-align:right;line-height:1.1;white-space:nowrap}
-.inv-controls{display:grid;grid-template-columns:minmax(210px,.7fr) minmax(260px,1.3fr);gap:12px;padding:15px;background:var(--inv-panel);border:1px solid color-mix(in srgb,var(--inv-ink) 18%,transparent);margin:18px 0}
-.inv-controls label{display:flex;flex-direction:column;gap:8px;color:var(--inv-muted)}
-.inv-controls select,.inv-controls input{width:100%;min-height:44px;padding:11px 13px;border:1px solid color-mix(in srgb,var(--inv-ink) 25%,transparent);background:transparent;color:var(--inv-ink);font:13px inherit;font-family:inherit}
-.inv-results{display:flex;justify-content:space-between;color:var(--inv-muted);padding:6px 0 17px}
-.inv-category{margin:18px 0 26px}
-.inv-category-head{display:flex;align-items:center;gap:15px;border-bottom:2px solid var(--inv-ink);padding:0 0 10px;margin-bottom:12px}
-.inv-index{color:var(--inv-accent);font-weight:700}
-.inv-category-head h3{font-size:19px;margin:0;flex:1}
-.inv-count{color:var(--inv-muted)}
-.inv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.inv-item{background:var(--inv-panel);border:1px solid color-mix(in srgb,var(--inv-ink) 15%,transparent);padding:17px;min-height:150px;display:flex;flex-direction:column;align-items:flex-start}
-.inv-item[hidden],.inv-category[hidden]{display:none!important}
-.inv-item-top{display:flex;justify-content:space-between;gap:10px;width:100%;align-items:center}
-.inv-code{color:var(--inv-muted)}
-.inv-demo{background:color-mix(in srgb,var(--inv-accent) 20%,transparent);padding:5px 7px;color:var(--inv-ink)}
-.inv-item h4{font-size:17px;margin:15px 0 5px}
-.inv-item p{font-size:12px;color:var(--inv-muted);margin:0 0 16px;line-height:1.5}
-.inv-item a{margin-top:auto;color:var(--inv-ink);font:700 10px 'IBM Plex Mono','DM Mono','Space Mono',monospace;text-decoration:none;border-bottom:2px solid var(--inv-accent);padding-bottom:4px}
-.inv-disclaimer{font-size:11px;color:var(--inv-muted);border-top:1px solid color-mix(in srgb,var(--inv-ink) 20%,transparent);padding-top:14px;margin-top:24px}
-@media(max-width:720px){.inv-controls{grid-template-columns:1fr}.inv-grid{grid-template-columns:1fr}.inv-intro{align-items:flex-start}.inv-total{font-size:24px}.inv-category-head{gap:8px;flex-wrap:wrap}.inv-category-head h3{flex-basis:100%;order:3}.inv-results{font-size:9px}}
-
-/* Pavone warehouse art direction – seven distinct catalog experiences */
-.warehouse .inventory-explorer,.warehouse .facility-board,.warehouse .buyer-desk{position:relative}
-.warehouse [data-item]{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
-.warehouse [data-item]:hover{transform:translateY(-4px);box-shadow:0 14px 30px #17212b18}
-.warehouse .product-thumb{display:block;width:100%;height:118px;object-fit:contain;object-position:center;background:#f0f2ef;margin:0 0 12px;padding:8px}
-.warehouse .product-detail-link{display:inline-flex!important;align-items:center;gap:8px;margin-top:12px!important;padding:9px 11px!important;border:0!important;background:var(--inv-accent,#b8df6b)!important;color:#18251f!important;text-decoration:none!important;font:700 10px 'DM Mono','Space Mono',monospace!important;letter-spacing:.5px}
-.warehouse .product-detail-link:hover{filter:brightness(.92)}
-body[data-site="01"] .warehouse .inv-item{border:0;border-top:4px solid #e86d36;box-shadow:0 6px 20px #142c3510;padding:16px;background:#fff}
-body[data-site="01"] .warehouse .product-thumb{height:145px;background:linear-gradient(135deg,#e2eae8,#f8faf8)}
-body[data-site="01"] .warehouse .inv-category{padding:18px;background:#e1e9e7;border-left:5px solid #e86d36}
-body[data-site="02"] .warehouse .inv-item{border:2px solid #e8d7bd;border-radius:18px 18px 6px 18px;background:#fffaf2;padding:16px}
-body[data-site="02"] .warehouse .product-thumb{height:145px;border-radius:12px;background:#f3e8d8}
-body[data-site="02"] .warehouse .inv-category-head{border-bottom:0;background:#f1e4d1;border-radius:12px;padding:12px 15px}
-body[data-site="03"] .warehouse .inv-item{border:0;border-bottom:1px solid #d5dfd0;background:transparent;padding:14px 8px;min-height:0}
-body[data-site="03"] .warehouse .inv-grid{gap:16px}
-body[data-site="03"] .warehouse .product-thumb{height:112px;background:#f1f5ec;border:1px solid #dce5d5}
-body[data-site="03"] .warehouse .inv-category-head{border-bottom:1px solid #b8c5ae}
-body[data-site="04"] .warehouse .inv-item{border:0;background:#fffaf2;box-shadow:5px 5px 0 #f05a35;padding:12px}
-body[data-site="04"] .warehouse .product-thumb{height:138px;background:#eee7dc;filter:saturate(.88)}
-body[data-site="04"] .warehouse .inv-category{padding:15px 0;border-top:3px solid #151515}
-body[data-site="05"] .warehouse .inv-item{background:#f7f5ef;border:1px solid #c9c1b2;padding:12px}
-body[data-site="05"] .warehouse .product-thumb{height:128px;background:#e9e5dc;mix-blend-mode:multiply}
-body[data-site="05"] .warehouse .inv-category-head{border-bottom:1px double #9b713b}
-body[data-site="06"] .warehouse .facility-zone{box-shadow:0 8px 22px #173c350c}
-body[data-site="06"] .warehouse .product-thumb{height:120px;border-radius:8px;background:#eaf1e9}
-body[data-site="06"] .warehouse .facility-card{overflow:hidden;border-top:3px solid #78a944}
-body[data-site="07"] .warehouse .buyer-row{grid-template-columns:74px minmax(0,1fr) 68px 74px 96px;align-items:center}
-body[data-site="07"] .warehouse .buyer-row .product-thumb{width:58px;height:52px;padding:2px;margin:0;background:#f1e9de;grid-column:1;grid-row:1}
-body[data-site="07"] .warehouse .buyer-row .product-detail-link{grid-column:5;grid-row:1;margin:0!important;padding:8px 5px!important;font-size:8px!important;justify-content:center}
-body[data-site="07"] .warehouse .buyer-row button{grid-column:4;grid-row:1}
-body[data-site="07"] .warehouse .buyer-table-head{grid-template-columns:74px minmax(0,1fr) 68px 74px 96px}
-@media(max-width:850px){body[data-site="07"] .warehouse .buyer-row{grid-template-columns:54px minmax(0,1fr) 52px 60px;gap:5px}body[data-site="07"] .warehouse .buyer-row .product-thumb{width:46px;height:44px}body[data-site="07"] .warehouse .buyer-row .product-detail-link{grid-column:2;grid-row:2;justify-self:start;margin-top:5px!important}body[data-site="07"] .warehouse .buyer-row button{grid-column:4;grid-row:1}body[data-site="07"] .warehouse .buyer-table-head{grid-template-columns:54px minmax(0,1fr) 52px 60px}}
-@media(max-width:720px){.warehouse .product-thumb{height:150px}.warehouse [data-item]:hover{transform:none}}
-
-/* Filtering must override every concept-specific display layout. */
-.warehouse [data-item][hidden],.warehouse [data-category-section][hidden]{display:none!important}
-.pv-industrial{display:flex;align-items:center;gap:12px}.pv-industrial svg{width:39px;height:39px;color:#e86d36}.pv-industrial span{display:flex;flex-direction:column;line-height:1}.pv-industrial b{font:800 21px "Space Grotesk";letter-spacing:1px}.pv-industrial small{font:9px "DM Mono";letter-spacing:2px;color:#b4c7c9;margin-top:5px}
-
-
-/* PAVONE COLOR SYSTEM — 60 / 30 / 10
-   60% base: quiet neutral surfaces for legibility.
-   30% structure: Pavone blue / violet for navigation and major panels.
-   10% accent: signal yellow for actions, active states and key details.
-   Concept-specific typography, layout and imagery remain untouched. */
-:root{
- --pavone-base:#f4f6f3;
- --pavone-surface:#ffffff;
- --pavone-structure:#1787a3;
- --pavone-depth:#392f5a;
- --pavone-accent:#f1d418;
- --pavone-green:#329f5b;
- --pavone-ink:#102a34;
-}
-body{background-color:var(--pavone-base)}
-:where(.site-switch,.switch,.concept-bar,.bar){background-color:var(--pavone-ink);color:#fff}
-:where(.site-switch span,.switch b,.concept-bar b,.bar b){color:var(--pavone-accent)}
-:where(.site-switch a[aria-current],.switch a[aria-current],.concept-bar a[aria-current],.tabs button.on){
- color:var(--pavone-ink);
- background-color:var(--pavone-accent);
- border-color:var(--pavone-accent);
-}
-:where(.site-switch a:hover,.switch a:hover,.concept-bar a:hover){color:var(--pavone-accent)}
-:where(.hero-cta,.cta,.btn-primary,.button-primary,.primary-button,[data-primary-action]){
- background-color:var(--pavone-accent);
- color:var(--pavone-ink);
-}
-:where(.hero-cta,.cta,.btn-primary,.button-primary,.primary-button,[data-primary-action]):hover{filter:brightness(.96)}
-:where(.eyebrow,.kicker,.crumb){color:var(--pavone-structure)}
-:where(.card,.product-card,.inventory-card,.dept,.visual){background-color:var(--pavone-surface)}
-
-</style><style>.concept-bar{position:relative;z-index:1000;min-height:42px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;padding:5px 12px;background:#071b25;color:#dce8e8;font:9px "DM Mono",monospace;letter-spacing:.04em}.concept-bar span{color:#f1d418;margin:0 10px}.concept-bar a{padding:7px 9px;color:inherit;text-decoration:none;border:1px solid transparent;white-space:nowrap}.concept-bar a:hover,.concept-bar a[aria-current=page]{border-color:#f1d418;color:#f1d418}@media(max-width:700px){.concept-bar{justify-content:flex-start;gap:2px}.concept-bar span{width:100%;margin:2px 6px}.concept-bar a{font-size:8px;padding:6px}}</style><style>.site-switch{position:relative;z-index:1000;display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;min-height:42px;padding:5px 10px;background:#071b25;color:#dce8e8;font:9px 'DM Mono',monospace}.site-switch b{color:#f1d418;margin:0 10px}.site-switch a{padding:7px 8px;border:1px solid transparent;white-space:nowrap;color:inherit;text-decoration:none}.site-switch a:hover,.site-switch a[aria-current=page]{border-color:#f1d418;color:#f1d418}@media(max-width:760px){.site-switch{justify-content:flex-start}.site-switch b{width:100%;margin:2px 6px}.site-switch a{font-size:8px;padding:6px}}</style><style id="pavone-brand-system">
-/* Official Pavone GIF: preserve its native transparent background.
-   No white badge, border, shadow or artificial padding. */
-.pavone-brand-lockup{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;box-sizing:border-box!important;width:max-content!important;max-width:100%!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:0!important;flex:0 0 auto!important;vertical-align:middle!important}
-.pavone-brand-lockup img{display:block!important;width:clamp(160px,18vw,220px)!important;height:auto!important;max-height:58px!important;object-fit:contain!important;object-position:left center!important;background:transparent!important;border:0!important;box-shadow:none!important}
-@media(max-width:600px){.pavone-brand-lockup img{width:150px!important;max-height:46px!important}}
-
-/* PAVONE EDITORIAL IMAGE LAYER — photographic accents */
-.hero{background-image:linear-gradient(90deg,rgba(7,27,37,.91) 0%,rgba(7,27,37,.72) 54%,rgba(7,27,37,.24) 100%),url("https://images.pexels.com/photos/30625283/pexels-photo-30625283/free-photo-of-spacious-warehouse-interior-with-shelving-and-cart.jpeg?auto=compress&dpr=1&h=1200&w=2000");background-size:cover;background-position:center 48%;color:#fff}.hero h1,.hero p,.hero small,.hero-side{color:#fff}.hero-side{background:rgba(7,27,37,.48);backdrop-filter:blur(8px);padding:24px;border:1px solid rgba(255,255,255,.2);border-radius:4px}
-</style></head><body data-view="business" data-site="01"><nav class="concept-bar" aria-label="Selezione concept"><span>ESPLORA PAVONE</span><a href="./index.html" aria-current="page">01 INDUSTRIA</a><a href="./modello-02.html" >02 HOBBY</a><a href="./modello-03.html" >03 CATALOGO</a><a href="./modello-04.html" >04 FIELDWORK</a><a href="./modello-05.html" >05 ARCHIVIO</a><a href="./modello-06.html" >06 FACILITY</a><a href="./modello-07.html" >07 ACQUISTI</a><a href="./magazzino.html" >08 MAGAZZINO</a><a href="./futuro.html" >09 FUTURO</a><a href="./studio.html">10 STUDIO</a><a href="./signal.html">11 SIGNAL</a><a href="./piume.html">13 PIUME</a><a href="./others.html">12 OTHERS</a><a href="./others.html">12 OTHERS</a></nav><header class="top"><div class="pv-logo pv-industrial"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 3 46 14.5v23L26 49 6 37.5v-23Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M29 9 17 28h9l-3 15 13-21h-9Z" fill="currentColor"/></svg><span><b>PAVONE</b><small>INDUSTRIAL SUPPLY</small></span></div><div class="tag">FORNITURE TECNICHE · DAL 1980</div></header><nav class="tabs"><button data-tab="business" class="on">BUSINESS</button><button data-tab="warehouse">MAGAZZINO</button></nav><main><section class="hero"><div class="hero-copy"><small>SUPPORTO ALLA MANUTENZIONE / 01</small><h1 class="business">La produzione non può fermarsi.</h1><h1 class="warehouse">Trova il componente. Riparti.</h1><p>Componenti, utensili e supporto tecnico per chi deve tenere gli impianti in movimento.</p><a class="cta" href="mailto:info@pavonearticolitecnici.it">PARLA CON UN TECNICO ↗</a></div><aside class="hero-side"><div class="cross">✳</div><b>INDUSTRIAL<br>SUPPLY</b><span>RICERCA · FORNITURA · SUPPORTO</span></aside></section><section class="stats"><div><b>01</b><span>Ricerca prodotto</span></div><div><b>02</b><span>Supporto tecnico</span></div><div><b>03</b><span>Richiesta offerta</span></div></section><section class="content"><div class="intro"><small>IL METODO PAVONE</small><h2 class="business">Un partner operativo, non solo un catalogo.</h2><h2 class="warehouse">Famiglie tecniche, accesso diretto.</h2><p>Un percorso semplice per individuare articoli, materiali e soluzioni.</p></div><div class="business"><ol><li><span>01</span><div>Supporto tecnico per la manutenzione</div></li><li><span>02</span><div>Ricerca di componenti e ricambi</div></li><li><span>03</span><div>Forniture per continuità operativa</div></li></ol></div><div class="warehouse catalog"><div class="inventory-explorer inv-01"><div class="inv-intro"><div><span class="inv-kicker">MAGAZZINO / CATALOGO DIMOSTRATIVO</span><h2>Il magazzino industriale</h2><p>Esempi dimostrativi per esplorare famiglie e articoli. Codici, descrizioni e prodotti non rappresentano disponibilità reale.</p></div><span class="inv-total">06<br>FAMIGLIE</span></div><div class="inv-controls"><label>FILTRA PER CATEGORIA<select data-category-filter><option value="all">Tutte le categorie</option><option value="trasmissione-e-movimento">Trasmissione e movimento</option><option value="pneumatica-e-fluidica">Pneumatica e fluidica</option><option value="tenuta-industriale">Tenuta industriale</option><option value="utensileria-e-sicurezza">Utensileria e sicurezza</option><option value="materie-plastiche-tecniche">Materie plastiche tecniche</option><option value="metalli-e-semilavorati">Metalli e semilavorati</option></select></label><label class="inv-search-label">CERCA UN ARTICOLO<input data-search type="search" placeholder="Nome, codice o descrizione…"></label></div><div class="inv-results" aria-live="polite"><span data-result-count>18 articoli dimostrativi</span><span>3 OGGETTI PER CATEGORIA</span></div><section class="inv-category" data-category-section="trasmissione-e-movimento"><div class="inv-category-head"><span class="inv-index">01 / FAMIGLIA</span><h3>Trasmissione e movimento</h3><span class="inv-count">03 ESEMPI</span></div><div class="inv-grid"><article class="inv-item" data-item data-category="trasmissione-e-movimento"><div class="inv-item-top"><span class="inv-code">PB-1011</span><span class="inv-demo">ESEMPIO</span></div><h4>Cuscinetto radiale 6204</h4><p>Cuscinetto per applicazioni rotanti</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1011%20-%20Cuscinetto%20radiale%206204">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="trasmissione-e-movimento"><div class="inv-item-top"><span class="inv-code">PB-1012</span><span class="inv-demo">ESEMPIO</span></div><h4>Supporto UCP 204</h4><p>Supporto ritto con inserto</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1012%20-%20Supporto%20UCP%20204">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="trasmissione-e-movimento"><div class="inv-item-top"><span class="inv-code">PB-1013</span><span class="inv-demo">ESEMPIO</span></div><h4>Bussola conica H 204</h4><p>Accessorio per montaggio su albero</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1013%20-%20Bussola%20conica%20H%20204">RICHIEDI INFORMAZIONI ↗</a></article></div></section><section class="inv-category" data-category-section="pneumatica-e-fluidica"><div class="inv-category-head"><span class="inv-index">02 / FAMIGLIA</span><h3>Pneumatica e fluidica</h3><span class="inv-count">03 ESEMPI</span></div><div class="inv-grid"><article class="inv-item" data-item data-category="pneumatica-e-fluidica"><div class="inv-item-top"><span class="inv-code">PB-1021</span><span class="inv-demo">ESEMPIO</span></div><h4>Raccordo rapido G 1/4</h4><p>Connessione pneumatica</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1021%20-%20Raccordo%20rapido%20G%201%2F4">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="pneumatica-e-fluidica"><div class="inv-item-top"><span class="inv-code">PB-1022</span><span class="inv-demo">ESEMPIO</span></div><h4>Tubo poliuretano Ø 8</h4><p>Tubo flessibile per aria compressa</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1022%20-%20Tubo%20poliuretano%20%C3%98%208">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="pneumatica-e-fluidica"><div class="inv-item-top"><span class="inv-code">PB-1023</span><span class="inv-demo">ESEMPIO</span></div><h4>Filtro-regolatore 1/4</h4><p>Trattamento aria compressa</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1023%20-%20Filtro-regolatore%201%2F4">RICHIEDI INFORMAZIONI ↗</a></article></div></section><section class="inv-category" data-category-section="tenuta-industriale"><div class="inv-category-head"><span class="inv-index">03 / FAMIGLIA</span><h3>Tenuta industriale</h3><span class="inv-count">03 ESEMPI</span></div><div class="inv-grid"><article class="inv-item" data-item data-category="tenuta-industriale"><div class="inv-item-top"><span class="inv-code">PB-1031</span><span class="inv-demo">ESEMPIO</span></div><h4>O-ring NBR 30×2</h4><p>Anello di tenuta elastomerico</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1031%20-%20O-ring%20NBR%2030%C3%972">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="tenuta-industriale"><div class="inv-item-top"><span class="inv-code">PB-1032</span><span class="inv-demo">ESEMPIO</span></div><h4>V-ring VA-25</h4><p>Tenuta assiale per alberi</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1032%20-%20V-ring%20VA-25">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="tenuta-industriale"><div class="inv-item-top"><span class="inv-code">PB-1033</span><span class="inv-demo">ESEMPIO</span></div><h4>Guarnizione piana DN 25</h4><p>Guarnizione per flange</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1033%20-%20Guarnizione%20piana%20DN%2025">RICHIEDI INFORMAZIONI ↗</a></article></div></section><section class="inv-category" data-category-section="utensileria-e-sicurezza"><div class="inv-category-head"><span class="inv-index">04 / FAMIGLIA</span><h3>Utensileria e sicurezza</h3><span class="inv-count">03 ESEMPI</span></div><div class="inv-grid"><article class="inv-item" data-item data-category="utensileria-e-sicurezza"><div class="inv-item-top"><span class="inv-code">PB-1041</span><span class="inv-demo">ESEMPIO</span></div><h4>Set chiavi combinate</h4><p>Serie di chiavi per manutenzione</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1041%20-%20Set%20chiavi%20combinate">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="utensileria-e-sicurezza"><div class="inv-item-top"><span class="inv-code">PB-1042</span><span class="inv-demo">ESEMPIO</span></div><h4>Pinza universale 180 mm</h4><p>Utensile manuale da officina</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1042%20-%20Pinza%20universale%20180%20mm">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="utensileria-e-sicurezza"><div class="inv-item-top"><span class="inv-code">PB-1043</span><span class="inv-demo">ESEMPIO</span></div><h4>Occhiali protettivi</h4><p>Dispositivo di protezione individuale</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1043%20-%20Occhiali%20protettivi">RICHIEDI INFORMAZIONI ↗</a></article></div></section><section class="inv-category" data-category-section="materie-plastiche-tecniche"><div class="inv-category-head"><span class="inv-index">05 / FAMIGLIA</span><h3>Materie plastiche tecniche</h3><span class="inv-count">03 ESEMPI</span></div><div class="inv-grid"><article class="inv-item" data-item data-category="materie-plastiche-tecniche"><div class="inv-item-top"><span class="inv-code">PB-1051</span><span class="inv-demo">ESEMPIO</span></div><h4>Lastra PA6</h4><p>Semilavorato in poliammide</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1051%20-%20Lastra%20PA6">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="materie-plastiche-tecniche"><div class="inv-item-top"><span class="inv-code">PB-1052</span><span class="inv-demo">ESEMPIO</span></div><h4>Barra POM-C Ø 30</h4><p>Barra tecnica per lavorazioni</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1052%20-%20Barra%20POM-C%20%C3%98%2030">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="materie-plastiche-tecniche"><div class="inv-item-top"><span class="inv-code">PB-1053</span><span class="inv-demo">ESEMPIO</span></div><h4>Lastra PTFE</h4><p>Materiale tecnico a basso attrito</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1053%20-%20Lastra%20PTFE">RICHIEDI INFORMAZIONI ↗</a></article></div></section><section class="inv-category" data-category-section="metalli-e-semilavorati"><div class="inv-category-head"><span class="inv-index">06 / FAMIGLIA</span><h3>Metalli e semilavorati</h3><span class="inv-count">03 ESEMPI</span></div><div class="inv-grid"><article class="inv-item" data-item data-category="metalli-e-semilavorati"><div class="inv-item-top"><span class="inv-code">PB-1061</span><span class="inv-demo">ESEMPIO</span></div><h4>Barra tonda C45 Ø 20</h4><p>Acciaio per lavorazioni meccaniche</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1061%20-%20Barra%20tonda%20C45%20%C3%98%2020">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="metalli-e-semilavorati"><div class="inv-item-top"><span class="inv-code">PB-1062</span><span class="inv-demo">ESEMPIO</span></div><h4>Lastra alluminio 6082</h4><p>Semilavorato in lega di alluminio</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1062%20-%20Lastra%20alluminio%206082">RICHIEDI INFORMAZIONI ↗</a></article><article class="inv-item" data-item data-category="metalli-e-semilavorati"><div class="inv-item-top"><span class="inv-code">PB-1063</span><span class="inv-demo">ESEMPIO</span></div><h4>Barra acciaio inox AISI 304</h4><p>Semilavorato in acciaio inox</p><a href="mailto:info@pavonearticolitecnici.it?subject=Richiesta%20informazioni%20PB-1063%20-%20Barra%20acciaio%20inox%20AISI%20304">RICHIEDI INFORMAZIONI ↗</a></article></div></section><p class="inv-disclaimer">Catalogo dimostrativo: articoli, codici e descrizioni sono fittizi. Nessun prezzo, stock o disponibilità è reale.</p></div></div></section></main><footer style="padding:24px 6vw;background:#18242a;color:#fff;font:10px 'DM Mono';display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>PAVONE ARTICOLI TECNICI · SAN SALVO</span><span>INDUSTRIA & MANUTENZIONE · PROTOTIPO CONCETTUALE</span><span>© 2026</span></footer><script>
-const tabs=[...document.querySelectorAll('[data-tab]')];
-function show(v){document.body.dataset.view=v;tabs.forEach(t=>{const a=t.dataset.tab===v;t.classList.toggle('on',a);t.setAttribute('aria-pressed',String(a))});const u=new URL(location.href);u.searchParams.set('view',v);history.replaceState(null,'',u)}
-tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab)));
-if(new URLSearchParams(location.search).get('view')==='warehouse')show('warehouse');
-const explorer=document.querySelector('.inventory-explorer');
-if(explorer){
- const search=explorer.querySelector('[data-search]');
- const filter=explorer.querySelector('[data-category-filter]');
- const items=[...explorer.querySelectorAll('[data-item]')];
- const groups=[...explorer.querySelectorAll('[data-category-section]')];
- const count=explorer.querySelector('[data-result-count]');
- function filterInventory(){
-  const q=(search.value||'').trim().toLowerCase();
-  const cat=filter.value;
-  let visible=0;
-  groups.forEach(group=>{
-   const category=group.dataset.categorySection;
-   const categoryMatches=cat==='all'||cat===category;
-   let groupVisible=0;
-   group.querySelectorAll('[data-item]').forEach(item=>{
-    const matches=categoryMatches&&item.textContent.toLowerCase().includes(q);
-    item.hidden=!matches;
-    if(matches){visible++;groupVisible++}
-   });
-   group.hidden=groupVisible===0;
-  });
-  count.textContent=visible+' articoli visibili';
- }
- search.addEventListener('input',filterInventory);
- filter.addEventListener('change',filterInventory);
- filterInventory();
-}
-
-const pavoneImages={bearing:"https://images.tcdn.com.br/img/img_prod/835310/rolamento_rigido_de_esferas_skf_6206_z_657_3_bfb52c2090a83e53214a8ee360f4647f.jpg",pneumatic:"https://www.festo.com/media/catalog/35995_488x366-j.jpg",seal:"https://media.rs-online.com/F0689697-01.jpg",tool:"https://media.cdn.bauhaus/m/1900579-2/prod_xl_square.jpg",plastic:"https://www.roechling.com/fileadmin/_processed_/e/f/csm_1543_5330a726d7.jpg",metal:"https://alternametals.com/_next/image?q=75&url=%2Fimages%2Fproducts%2Fstainless-steel-round-bar.png&w=3840",ppe:"https://www.3m.com/wps/wcm/connect/33d6d03e-2d47-4b0c-87cd-2815f6d76372/SecureFit-400_0300-2_410x205.jpg?CACHEID=ROOTWORKSPACE-33d6d03e-2d47-4b0c-87cd-2815f6d76372-nfHTVGN&MOD=AJPERES",storage:"https://www.premium-format.com/fileadmin/_processed_/c/d/csm_Erasmus-Kanban-2_Ref_4e7545c82c.jpg"};
-function pavoneImageFor(item){const t=item.textContent.toLowerCase(),c=(item.dataset.category||'').toLowerCase(),v=t+' '+c;if(/cuscinet|supporto|bussola|trasmissione|movimento/.test(v))return pavoneImages.bearing;if(/pneumat|fluid|aria|raccord|tubo|filtro-regolatore/.test(v))return pavoneImages.pneumatic;if(/tenuta|guarn|oring|o-ring|v-ring|gomma/.test(v))return pavoneImages.seal;if(/sicurezza|dpi|occhial|guanto|protezione/.test(v))return pavoneImages.ppe;if(/plastic|pom|sustarin|polietilene|nylon/.test(v))return pavoneImages.plastic;if(/metall|acciaio|semilavorat/.test(v))return pavoneImages.metal;if(/organizz|stoccaggio|magazzino|contenitor/.test(v))return pavoneImages.storage;return pavoneImages.tool}
-const pavoneSite=document.body.dataset.site||'01';
-document.querySelectorAll('[data-item]').forEach(item=>{const title=item.querySelector('h4')?.textContent.trim()||item.querySelector('[data-name]')?.dataset.name||'Articolo dimostrativo',code=item.querySelector('.inv-code')?.textContent.trim()||item.querySelector('[data-add]')?.dataset.add||'DEMO',desc=item.querySelector('p')?.textContent.trim()||'Articolo dimostrativo del catalogo',cat=item.dataset.category||'catalogo';const img=document.createElement('img');img.className='product-thumb';img.src=pavoneImageFor(item);img.alt='Immagine di riferimento: '+title;img.loading='lazy';const target=item.querySelector('h4')||item.querySelector('p');if(target&&target.parentElement===item)item.insertBefore(img,target);else if(target&&target.parentElement)target.parentElement.insertBefore(img,target);const url='prodotto.html?site='+encodeURIComponent(pavoneSite)+'&code='+encodeURIComponent(code)+'&name='+encodeURIComponent(title)+'&category='+encodeURIComponent(cat)+'&description='+encodeURIComponent(desc);let link=item.querySelector('.product-detail-link');if(!link){link=document.createElement('a');link.className='product-detail-link';link.textContent='VEDI SCHEDA ↗';item.appendChild(link)}link.href=url});
-</script><script id="pavone-brand-apply">
-(()=>{const logo='<img src="https://www.pavonearticolitecnici.it/immagini/logo8little.gif" alt="Pavone — Articoli tecnici e forniture industriali" width="205" height="52">';document.querySelectorAll('.pv-logo,.pv-product-logo,header.header .brand').forEach(el=>{el.innerHTML=logo;el.classList.add('pavone-brand-lockup');el.setAttribute('aria-label','Pavone Articoli Tecnici')});})();
-</script></body></html>
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pavone Articoli Tecnici: forniture industriali, utensileria, componenti e materiali tecnici a San Salvo.">
+  <meta name="theme-color" content="#f5f5f2">
+  <title>Pavone — Articoli tecnici e forniture industriali</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Salta al contenuto</a>
+  <header class="header shell">
+    <a class="wordmark" href="#inizio" aria-label="Pavone, inizio">PAVONE</a>
+    <nav aria-label="Navigazione principale">
+      <a href="#forniture">Forniture</a>
+      <a href="#azienda">Azienda</a>
+      <a class="nav-contact" href="#contatti">Contatti <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero shell" id="inizio">
+      <div class="hero-copy">
+        <p class="eyebrow">Articoli tecnici · San Salvo</p>
+        <h1>Forniture per <span>l’industria.</span></h1>
+        <p class="lead">Componenti, utensili e materiali tecnici per officine, imprese e manutenzione.</p>
+        <a class="button" href="#forniture">Le nostre forniture <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-brand">
+        <img src="assets/pavone-mark.svg" width="787" height="569" alt="Marchio Pavone">
+      </div>
+    </section>
+    <section class="supplies shell" id="forniture">
+      <div class="section-head">
+        <p class="eyebrow">01 / Prodotti</p>
+        <h2>Le nostre forniture.</h2>
+      </div>
+      <nav class="feather-nav" aria-label="Navigazione rapida per categoria">
+        <p>Esplora per settore</p>
+        <svg viewBox="0 0 480 250" xmlns="http://www.w3.org/2000/svg" aria-label="Ventaglio delle otto categorie">
+          <a href="#meccanica" aria-label="Trasmissione e meccanica"><g transform="rotate(-77 240 230)"><path d="M230 220 L220 42 Q240 8 260 42 L250 220 Q240 236 230 220Z"/><circle cx="240" cy="50" r="6"/><text x="240" y="95" text-anchor="middle" aria-hidden="true">01</text></g></a>
+          <a href="#materiali" aria-label="Materie prime e semilavorati"><g transform="rotate(-55 240 230)"><path d="M230 220 L220 42 Q240 8 260 42 L250 220 Q240 236 230 220Z"/><circle cx="240" cy="50" r="6"/><text x="240" y="95" text-anchor="middle" aria-hidden="true">02</text></g></a>
+          <a href="#fluidica" aria-label="Pneumatica e fluidica"><g transform="rotate(-33 240 230)"><path d="M230 220 L220 42 Q240 8 260 42 L250 220 Q240 236 230 220Z"/><circle cx="240" cy="50" r="6"/><text x="240" y="95" text-anchor="middle" aria-hidden="true">03</text></g></a>
+          <a href="#tenute" aria-label="Tenute e sigillanti"><g transform="rotate(-11 240 230)"><path d="M230 220 L220 42 Q240 8 260 42 L250 220 Q240 236 230 220Z"/><circle cx="240" cy="50" r="6"/><text x="240" y="95" text-anchor="middle" aria-hidden="true">04</text></g></a>
+          <a href="#utensileria" aria-label="Utensileria professionale"><g transform="rotate(11 240 230)"><path d="M230 220 L220 42 Q240 8 260 42 L250 220 Q240 236 230 220Z"/><circle cx="240" cy="50" r="6"/><text x="240" y="95" text-anchor="middle" aria-hidden="true">05</text></g></a>
+          <a href="#sicurezza" aria-label="Sicurezza e antinfortunistica"><g transform="rotate(33 240 230)"><path d="M230 220 L220 42 Q240 8 260 42 L250 220 Q240 236 230 220Z"/><circle cx="240" cy="50" r="6"/><text x="240" y="95" text-anchor="middle" aria-hidden="true">06</text></g></a>
+          <a href="#organizzazione" aria-label="Arredi e organizzazione"><g transform="rotate(55 240 230)"><path d="M230 220 L220 42 Q240 8 260 42 L250 220 Q240 236 230 220Z"/><circle cx="240" cy="50" r="6"/><text x="240" y="95" text-anchor="middle" aria-hidden="true">07</text></g></a>
+          <a href="#movimentazione" aria-label="Sollevamento e movimentazione"><g transform="rotate(77 240 230)"><path d="M230 220 L220 42 Q240 8 260 42 L250 220 Q240 236 230 220Z"/><circle cx="240" cy="50" r="6"/><text x="240" y="95" text-anchor="middle" aria-hidden="true">08</text></g></a>
+        </svg>
+        <p class="feather-hint">Seleziona un numero per raggiungere la relativa categoria.</p>
+      </nav>
+      <ul class="families">
+        <li id="meccanica" tabindex="-1"><span class="number" aria-hidden="true">01</span><h3>Trasmissione e meccanica</h3><p>Alberi, bussole, molle ed elementi di montaggio.</p></li>
+        <li id="materiali" tabindex="-1"><span class="number" aria-hidden="true">02</span><h3>Materie prime e semilavorati</h3><p>Metalli, plastiche tecniche e materiali da lavorazione.</p></li>
+        <li id="fluidica" tabindex="-1"><span class="number" aria-hidden="true">03</span><h3>Pneumatica e fluidica</h3><p>Raccordi, tubi e trattamento dell'aria.</p></li>
+        <li id="tenute" tabindex="-1"><span class="number" aria-hidden="true">04</span><h3>Tenute e sigillanti</h3><p>Anelli di tenuta, guarnizioni e sigillanti.</p></li>
+        <li id="utensileria" tabindex="-1"><span class="number" aria-hidden="true">05</span><h3>Utensileria professionale</h3><p>Attrezzature e utensili per officina e manutenzione.</p></li>
+        <li id="sicurezza" tabindex="-1"><span class="number" aria-hidden="true">06</span><h3>Sicurezza e antinfortunistica</h3><p>Dotazioni e dispositivi di protezione.</p></li>
+        <li id="organizzazione" tabindex="-1"><span class="number" aria-hidden="true">07</span><h3>Arredi e organizzazione</h3><p>Carrelli, contenitori e scaffalature industriali.</p></li>
+        <li id="movimentazione" tabindex="-1"><span class="number" aria-hidden="true">08</span><h3>Sollevamento e movimentazione</h3><p>Attrezzature e accessori per la movimentazione.</p></li>
+      </ul>
+    </section>
+    <section class="company" id="azienda">
+      <div class="shell company-inner">
+        <p class="eyebrow">02 / Azienda</p>
+        <div><h2>Competenza tecnica, vicino a te.</h2>
+          <p>Pavone Articoli Tecnici opera a San Salvo nel settore delle forniture industriali. Un punto di riferimento per la ricerca di articoli tecnici e il supporto alle esigenze di officine e imprese.</p>
+        </div>
+      </div>
+    </section>
+    <section class="contact shell" id="contatti">
+      <p class="eyebrow">03 / Contatti</p>
+      <h2>Contattaci.</h2>
+      <p>Per informazioni su articoli, disponibilità e richieste di fornitura, consulta i recapiti aziendali.</p>
+      <a class="button" href="https://www.pavonearticolitecnici.it/contatti">Recapiti sul sito aziendale <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="footer shell">
+    <span>Pavone Articoli Tecnici · San Salvo</span>
+    <a href="#inizio">Torna in alto ↑</a>
+  </footer>
+</body>
+</html>

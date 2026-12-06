@@ -19,6 +19,12 @@
 .hit:hover{fill:#4bd5ff20;stroke:#55d9ff99;stroke-width:3}
 .icon-art{pointer-events:none;fill:none;stroke:#f5fbff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #00101c)}
 .icon-accent{stroke:#ffe21a}
+/* Nome categoria sulla piuma selezionata */
+#featherLabel{pointer-events:none}
+#featherLabel rect{fill:#26343a;stroke:#d1ad69;stroke-width:2;rx:7;filter:drop-shadow(0 2px 4px #0005)}
+#featherLabel text{fill:#fff;font:700 15px Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.02em;text-anchor:middle;dominant-baseline:middle}
+#featherLabel[visibility="hidden"]{display:none}
+
 .category-menu{position:absolute;z-index:4;left:50%;right:auto;top:49%;width:min(92vw,1050px);display:flex;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;opacity:0;transform:translate(-50%,-50%);pointer-events:none;transition:left 3.4s cubic-bezier(.16,1,.3,1),right 3.4s cubic-bezier(.16,1,.3,1),top 3.4s cubic-bezier(.16,1,.3,1),width 3.4s cubic-bezier(.16,1,.3,1),opacity .65s,transform 3.4s cubic-bezier(.16,1,.3,1)}
 .menu-title{display:none}
 .category-menu button{position:relative;display:grid;place-items:center;width:54px;height:54px;min-height:54px;padding:7px;border:1px solid #64bde344;border-radius:13px;background:#061b2ad9;color:#d9eaf4;cursor:pointer;transition:background .45s,border-color .45s,transform .45s,box-shadow .45s}
@@ -225,7 +231,7 @@ html,body{background:#f2f1ec;color:#26343a;font-family:Inter,"Segoe UI",Arial,sa
 <path class="hit" tabindex="0" role="button" aria-label="Piuma 10" data-feather="9" data-index="2" d="M765.015 388.513C772.327 381.414 779.009 373.703 786.069 366.354C790.438 361.806 794.591 357.045 798.913 352.448C803.442 347.631 807.94 342.796 812.441 337.954C814.649 335.58 816.95 333.296 819.157 330.921C819.158 330.92 820.285 329.686 820.287 329.684C822.891 326.772 825.409 323.851 828.124 321.032C834.072 314.857 839.766 308.459 845.643 302.219C850.272 297.305 854.698 292.218 859.361 287.33C864.121 282.341 868.496 277.021 873.303 272.066C876.717 268.548 880.014 265.046 883.186 261.305C883.745 260.646 884.327 260.001 884.911 259.364C884.912 259.363 885.243 259.011 885.244 259.01C887.683 256.465 890.307 254.103 892.72 251.533C896.494 247.514 897.979 244.817 901.85 241.039C904.393 238.557 907.404 235.557 910.022 233.099C909.119 253.606 908.423 265.19 917.975 282.97C921.333 289.219 929.333 298.402 934.591 302.386C937.277 304.421 940.343 306.066 943.21 307.838C951.61 313.031 964.391 316.865 974.226 317.786C977.399 318.083 980.561 318.282 983.738 318.51C980.87 320.521 977.975 322.491 975.047 324.414C969.695 327.928 964.116 331.081 958.675 334.455C954.205 337.227 949.648 339.81 945.236 342.683C938.504 347.067 931.49 350.995 924.653 355.215C919.138 358.62 913.535 361.875 908.031 365.302C903.409 368.18 898.651 370.784 894.078 373.753C887.669 377.916 881.045 381.832 874.481 385.749C872.806 386.748 871.11 387.712 869.457 388.75C866.695 390.486 864.033 392.377 861.281 394.129C856.922 396.902 852.357 399.361 847.965 402.09C841.822 405.908 835.674 409.732 829.497 413.492C829.495 413.493 829.141 413.708 829.14 413.709C829.138 413.71 828.049 414.347 828.047 414.348C825.632 415.739 823.14 416.994 820.737 418.406C817.981 420.025 815.484 422.047 812.785 423.759C808.678 426.364 804.385 428.633 800.312 431.305C795.28 434.605 789.968 437.419 784.981 440.783C783.987 441.453 782.992 442.12 781.977 442.758C781.976 442.759 781.168 443.268 781.166 443.269C777.93 445.25 774.584 447.046 771.345 449.022C768.959 450.478 765.739 453.231 763.139 454.285C763.167 453.803 763.195 453.319 763.274 452.842C763.274 452.84 763.344 452.445 763.344 452.443C765.712 440.003 767.913 421.329 767.08 408.169C766.684 401.917 766.182 395.67 765.254 389.475C765.205 389.147 765.119 388.827 765.015 388.513Z"/>
 <path class="hit" tabindex="0" role="button" aria-label="Piuma 11" data-feather="10" data-index="3" d="M758.494 472.438C759.188 472.063 760.128 471.437 760.73 471.064C764.033 469.016 767.237 466.815 770.55 464.784C773.194 463.163 776.016 461.851 778.726 460.342C781.515 458.788 784.063 456.844 786.764 455.143C791.205 452.345 795.74 449.705 800.171 446.884C805.73 443.344 811.468 440.102 817.029 436.561C822.388 433.149 827.964 430.133 833.246 426.594C838.181 423.287 843.406 420.451 848.347 417.144C853.323 413.813 858.726 411.193 863.708 407.855C871.015 402.959 878.698 398.656 886.284 394.204C890.58 391.683 894.669 388.826 898.89 386.18C898.892 386.179 899.443 385.843 899.445 385.842C901.72 384.489 904.031 383.199 906.323 381.875C910.085 379.702 913.576 377.089 917.311 374.87C921.15 372.589 924.997 370.371 928.789 368.005C929.534 367.54 930.276 367.069 931.022 366.605C931.024 366.604 931.467 366.334 931.468 366.333C935.493 363.928 939.592 361.721 943.509 359.133C949.559 355.134 955.834 351.519 961.964 347.652C967.081 344.423 972.29 341.351 977.346 338.019C980.849 335.711 984.516 333.598 988.188 331.568C985.923 339.084 983.948 346.731 983.248 354.549C982.561 362.221 982.728 367.975 983.849 375.926C985.966 390.934 995.654 406.641 1006.96 416.514C1012.82 421.64 1018.91 426.306 1025.74 430.089C1027.63 431.141 1029.48 432.289 1031.42 433.27C1030.13 433.415 1028.86 433.626 1027.6 433.949C1023.42 435.03 1019.3 436.319 1015.11 437.394C1008.91 438.984 1002.75 440.741 996.567 442.379C988.405 444.541 980.3 446.918 972.125 449.047C966.673 450.466 961.85 452.039 956.425 453.619C951.681 455.001 946.861 456.142 942.107 457.508C934.326 459.742 926.57 462.005 918.746 464.09C912.834 465.666 906.95 467.383 901.052 469.016C895.854 470.454 890.654 471.898 885.458 473.345C880.303 474.78 875.2 476.388 870.041 477.817C854.241 482.193 838.383 486.349 822.601 490.786C817.162 492.315 811.786 494.013 806.32 495.45C796.179 498.116 786.124 501.1 776.005 503.843C775.026 504.108 774.074 504.311 773.093 504.608C772.589 504.76 772.084 504.905 771.579 505.052C763.795 507.32 755.913 509.272 748.134 511.566C745.97 512.204 743.796 512.873 741.55 513.09C742.369 511.692 743.136 510.237 743.883 508.799C747.872 501.111 751.378 493.066 754.347 484.93C755.705 481.209 756.879 477.425 758.139 473.669C758.211 473.457 758.545 472.725 758.494 472.438Z"/>
 <path class="hit" tabindex="0" role="button" aria-label="Piuma 12" data-feather="11" data-index="4" d="M730.225 531.779C730.225 531.779 730.814 531.598 730.814 531.598C738.422 529.317 746.115 527.362 753.709 525.027C758.931 523.422 764.243 522.122 769.478 520.547C774.84 518.932 780.241 517.468 785.575 515.759C790.996 514.023 796.578 512.706 802.062 511.181C810.775 508.759 819.475 506.296 828.176 503.833C837.329 501.242 846.423 498.518 855.642 496.154C861.861 494.558 868.038 492.773 874.245 491.123C880.01 489.59 885.684 487.68 891.44 486.092C905.168 482.304 918.854 478.373 932.6 474.645C945.144 471.243 957.567 467.376 970.151 464.125C976.285 462.54 982.349 460.673 988.477 459.053C998.279 456.462 1008.02 453.631 1017.79 450.944C1024.84 449.006 1031.79 446.716 1038.87 444.9C1036.15 450.839 1031.43 458.786 1028.42 464.702C1024.93 471.559 1021.57 481.049 1020.28 488.775C1019.95 490.758 1019.67 492.747 1019.36 494.733C1018.18 502.206 1019.19 509.855 1020.68 517.272C1022.16 524.612 1025.39 531.569 1029.08 538.041C1031.47 542.238 1034.9 545.503 1038.13 549.05C1041.46 552.712 1045.32 555.99 1049.24 559.002C1049.97 559.557 1050.76 560.019 1051.52 560.52C1045.1 560.066 1038.6 560.066 1032.16 559.889C1018.03 559.5 1003.89 559.34 989.761 558.886C989.759 558.886 988.594 558.852 988.593 558.852C988.591 558.852 987.543 558.83 987.541 558.83C976.483 558.635 965.428 558.567 954.37 558.295C939.961 557.94 925.57 557.639 911.154 557.6C904.421 557.582 897.681 557.357 890.948 557.227C890.946 557.227 890.015 557.204 890.014 557.204C884.638 557.046 879.274 556.813 873.895 556.69C866.226 556.515 858.554 556.431 850.886 556.24C846.093 556.12 841.317 555.791 836.519 555.698C827.915 555.532 819.311 555.358 810.707 555.179C804.591 555.051 798.487 554.738 792.369 554.625C786.683 554.519 781.005 554.25 775.316 554.151C769.009 554.041 762.703 553.835 756.395 553.711C745.103 553.491 733.813 553.178 722.523 552.892C719.715 552.821 716.903 552.952 714.097 552.806C717.337 548.688 720.697 544.668 723.887 540.512C726.077 537.658 728.082 534.668 730.225 531.779Z"/></g>
-    </svg>
+    <g id="featherLabel" visibility="hidden"><rect/><text></text></g></svg>
   </div>
   <button class="back" id="back" type="button">← TORNA AL PAVONE</button>
   <aside class="category-menu" id="categoryMenu"><div class="menu-title">PAVONE / CATEGORIE</div></aside>
@@ -265,7 +271,27 @@ const icons=[
 const menu=document.getElementById("categoryMenu"),products=document.getElementById("products"),stage=document.getElementById("stage");
 data.forEach((d,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",d.name);b.setAttribute("title",d.name);b.innerHTML='<span class="menu-image" aria-hidden="true"><svg viewBox="0 0 114 100" focusable="false">'+icons[i]+'</svg></span><span class="menu-name">'+d.name+'</span>';b.addEventListener("click",()=>selectCategory(i));menu.appendChild(b)});
 function selectCategory(i, featherEl){
+
  const d=data[i];stage.classList.remove("products-visible");stage.classList.add("selected");
+ const selectedFeather=featherEl||document.querySelector('.hit[data-index="'+i+'"]');
+ const label=document.getElementById("featherLabel");
+ if(label&&selectedFeather){
+  const length=selectedFeather.getTotalLength(),center={x:600,y:520};
+  let outer={x:0,y:0},maxDistance=-1;
+  for(let n=0;n<=120;n++){
+   const p=selectedFeather.getPointAtLength(length*n/120);
+   const distance=Math.hypot(p.x-center.x,p.y-center.y);
+   if(distance>maxDistance){maxDistance=distance;outer={x:p.x,y:p.y};}
+  }
+  const dx=center.x-outer.x,dy=center.y-outer.y,mag=Math.hypot(dx,dy)||1;
+  const x=outer.x+dx/mag*48,y=outer.y+dy/mag*48;
+  const text=label.querySelector("text"),rect=label.querySelector("rect");
+  text.textContent=d.name;text.setAttribute("x",x);text.setAttribute("y",y);
+  const width=Math.max(94,text.getComputedTextLength()+22);
+  rect.setAttribute("x",x-width/2);rect.setAttribute("y",y-15);
+  rect.setAttribute("width",width);rect.setAttribute("height",30);
+  label.setAttribute("visibility","visible");
+ }
  document.querySelectorAll(".hit").forEach(el=>el.classList.toggle("selected",el===featherEl));
  document.getElementById("catCode").textContent="CATEGORIA / 0"+(i+1);
  document.getElementById("catTitle").textContent=d.name;
@@ -276,7 +302,7 @@ function selectCategory(i, featherEl){
  // poi attiva la classe: così il browser esegue davvero le transizioni CSS.
  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add("products-visible")));
 }
-function reset(){stage.classList.remove("selected","products-visible");document.querySelectorAll(".hit").forEach(el=>el.classList.remove("selected"));menu.querySelectorAll("button").forEach(b=>b.classList.remove("active"))}
+function reset(){document.getElementById("featherLabel").setAttribute("visibility","hidden");stage.classList.remove("selected","products-visible");document.querySelectorAll(".hit").forEach(el=>el.classList.remove("selected"));menu.querySelectorAll("button").forEach(b=>b.classList.remove("active"))}
 // Centra ogni pittogramma sul baricentro della piuma, non sul suo riquadro
 // esterno: le sagome sono asimmetriche e il centro del bounding box le sposta.
 function featherCenter(path){

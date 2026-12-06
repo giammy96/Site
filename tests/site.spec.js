@@ -39,9 +39,23 @@ test('local navigation and keyboard access', async ({ page }) => {
   await expect(page).toHaveURL(/#main$/);
   await expect(page.locator('main')).toBeFocused();
   for (const [label, target] of [['Forniture', 'forniture'], ['Azienda', 'azienda'], ['Contatti', 'contatti']]) {
-    await page.getByRole('navigation').getByRole('link', { name: label }).click();
+    await page.getByRole('navigation', { name: 'Navigazione principale' }).getByRole('link', { name: label }).click();
     await expect(page).toHaveURL(new RegExp('#' + target + '$'));
     await expect(page.locator('#' + target)).toBeVisible();
   }
   await expect(page.getByRole('link', { name: 'Recapiti sul sito aziendale' })).toHaveAttribute('href', 'https://www.pavonearticolitecnici.it/contatti');
+});
+
+test('each feather has its own native category destination', async ({ page }) => {
+  await page.goto('/');
+  const links = page.getByRole('navigation', { name: 'Navigazione rapida per categoria' }).getByRole('link');
+  await expect(links).toHaveCount(8);
+  const targets = await links.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
+  expect(new Set(targets).size).toBe(8);
+  for (let i = 0; i < targets.length; i++) {
+    await links.nth(i).focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(new RegExp(targets[i] + '$'));
+    await expect(page.locator(targets[i])).toBeFocused();
+  }
 });

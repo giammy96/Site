@@ -25,3 +25,9 @@ Aggiungere nuove pagine o interazioni solo se necessarie. Le varianti sperimenta
 ## Pubblicazione
 
 GitHub Actions prepara `_site`, esegue Playwright direttamente sulla directory che sarà pubblicata e autorizza il deploy di main solo dopo il successo. Pubblica solo l'HTML, il CSS e il logo. Non espone le bozze nell'artefatto Pages. Il repository è pubblico, quindi le bozze restano consultabili su GitHub.
+
+## Ventaglio delle categorie
+
+La homepage riprende l'idea delle piume interattive con otto collegamenti SVG nativi alle otto sezioni, senza JavaScript. Il ventaglio è un elemento di navigazione, non un nuovo marchio. Le categorie sono leggibili anche nell'elenco HTML.
+
+Il prototipo del collaboratore al commit 4dfd509 e i suoi nuovi asset sono conservati senza modifiche in `docs/concepts/`, non distribuiti da Pages. I collegamenti interni al prototipo archiviato sono storici e non operativi. Il logo della homepage resta quello della base precedente in attesa di approvazione della variante nuova.

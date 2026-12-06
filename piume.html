@@ -1,16 +1,22 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061522"><title>PAVONE — Catalogo tecnico</title>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061522"><title>PAVONE — Catalogo tecnico</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#041522;color:#edf6fb;font-family:Arial,sans-serif}
 .site-switch{position:relative;z-index:10;display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;min-height:42px;padding:5px 10px;background:#071b25;color:#dce8e8;font:9px "Courier New",monospace;letter-spacing:.04em}
 .site-switch b{color:#f1d418;margin:0 10px}.site-switch a{padding:7px 8px;border:1px solid transparent;white-space:nowrap;color:inherit;text-decoration:none}.site-switch a:hover,.site-switch a[aria-current=page]{border-color:#f1d418;color:#f1d418}
-@media(max-width:760px){.site-switch{justify-content:flex-start;max-height:76px;overflow:auto}.site-switch b{width:100%;margin:2px 6px}.site-switch a{font-size:8px;padding:6px}}
-
 .stage{position:relative;width:100vw;height:calc(100dvh - 42px);overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#07436d 0,#06253d 52%,#03111f 100%)}
 .stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#087ac938,transparent 65%);pointer-events:none}
 .art{position:absolute;z-index:2;left:50%;top:48%;width:min(94vw,1120px);height:min(78vh,806px);transform:translate(-50%,-50%);filter:drop-shadow(0 18px 35px #0008);transition:left .85s cubic-bezier(.2,.8,.2,1),top .85s cubic-bezier(.2,.8,.2,1),width .85s cubic-bezier(.2,.8,.2,1),height .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
-svg{width:100%;height:100%;display:block}.feather{cursor:pointer;transition:filter .25s}.feather:hover,.feather:focus{filter:brightness(1.35) drop-shadow(0 0 9px #56d7ff);outline:none}
-.brand-p{font-family:Arial,sans-serif;font-weight:900;font-style:italic;fill:#fff;stroke:#111820;stroke-width:10px;paint-order:stroke;filter:drop-shadow(0 5px 3px #0009)}.brand-word{font-family:Arial,sans-serif;font-weight:900;font-style:italic;letter-spacing:-5px;fill:#087bc5;stroke:#071421;stroke-width:9px;paint-order:stroke;filter:drop-shadow(0 5px 2px #0009)}.subtitle{font-family:Arial,sans-serif;font-weight:900;letter-spacing:2px;fill:#a4b9c9;stroke:#253747;stroke-width:2px;paint-order:stroke}.eye{fill:#ffe500;stroke:#080d12;stroke-width:13;stroke-linejoin:round}
+.logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hit{fill:transparent;stroke:transparent;cursor:pointer;pointer-events:all}
+.hit:focus{outline:none;stroke:#fff;stroke-width:3;stroke-dasharray:8 7}
+.hit:hover{fill:#4bd5ff20;stroke:#55d9ff99;stroke-width:3}
+.icon-art{pointer-events:none;fill:none;stroke:#f5fbff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #00101c)}
+.icon-accent{stroke:#ffe21a}
 .category-menu{position:absolute;z-index:4;right:3.2vw;top:24px;width:min(34vw,390px);display:flex;flex-direction:column;gap:7px;opacity:0;transform:translateX(35px);pointer-events:none;transition:opacity .55s .35s,transform .65s .25s}
 .menu-title{font:10px "Courier New",monospace;letter-spacing:.2em;color:#56d7ff;padding:0 0 8px;border-bottom:1px solid #53c9f455}
 .category-menu button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border:1px solid #64bde329;background:#061b2ac9;color:#d9eaf4;text-align:left;cursor:pointer;transition:.2s}
@@ -29,63 +35,59 @@ svg{width:100%;height:100%;display:block}.feather{cursor:pointer;transition:filt
 .stage.selected .catalogue{opacity:1;transform:translateY(0);pointer-events:auto;transition-delay:.12s}
 .stage.selected .product{opacity:1;transform:translateY(0)}
 .stage.selected .back{opacity:1;pointer-events:auto}
-.stage.selected .art .brand-word{opacity:0;transition:opacity .2s}
-.stage.selected .art .subtitle{opacity:0;transition:opacity .2s}
-@media(max-width:760px){.site-switch{justify-content:flex-start;max-height:76px;overflow:auto}.site-switch b{width:100%;margin:2px 6px}.site-switch a{font-size:8px;padding:6px}.stage{height:calc(100dvh - 76px)}.art{width:100vw;height:68vh;top:43%}.stage.selected .art{left:2vw;top:1vh;width:44vw;height:22vh}.category-menu{right:3vw;top:8px;width:49vw;gap:4px}.menu-title{font-size:8px;padding-bottom:4px}.category-menu button{padding:7px 8px;gap:7px}.menu-name{font-size:9px}.catalogue{left:3vw;right:3vw;height:62%;}.catalogue-head{padding-bottom:7px}.catalogue h1{font-size:20px}.catalogue-note{display:none}.products{grid-template-columns:1fr;gap:7px;padding:8px 0 10px;overflow:auto}.product{min-height:110px;display:grid;grid-template-columns:90px 1fr;grid-template-rows:1fr auto;padding:8px 12px}.product-art{grid-row:1/3;height:90px}.product-art svg{width:80px;height:75px}.product h2{align-self:end;font-size:12px}.product p{align-self:start;font-size:9px}.back{left:8px;top:auto;bottom:8px}}
+@media(max-width:760px){.site-switch{justify-content:flex-start;max-height:76px;overflow:auto}.site-switch b{width:100%;margin:2px 6px}.site-switch a{font-size:8px;padding:6px}.stage{height:calc(100dvh - 76px)}.art{width:100vw;height:68vh;top:43%}.stage.selected .art{left:2vw;top:1vh;width:44vw;height:22vh}.category-menu{right:3vw;top:8px;width:49vw;gap:4px}.menu-title{font-size:8px;padding-bottom:4px}.category-menu button{padding:7px 8px;gap:7px}.menu-name{font-size:9px}.catalogue{left:3vw;right:3vw;height:62%}.catalogue-head{padding-bottom:7px}.catalogue h1{font-size:20px}.catalogue-note{display:none}.products{grid-template-columns:1fr;gap:7px;padding:8px 0 10px;overflow:auto}.product{min-height:110px;display:grid;grid-template-columns:90px 1fr;grid-template-rows:1fr auto;padding:8px 12px}.product-art{grid-row:1/3;height:90px}.product-art svg{width:80px;height:75px}.product h2{align-self:end;font-size:12px}.product p{align-self:start;font-size:9px}.back{left:8px;top:auto;bottom:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
-</style></head><body><nav class="site-switch" aria-label="Selezione sito"><b>ESPLORA PAVONE</b><a href="./index.html">01 INDUSTRIA</a><a href="./modello-02.html">02 HOBBY</a><a href="./modello-03.html">03 CATALOGO</a><a href="./modello-04.html">04 FIELDWORK</a><a href="./modello-05.html">05 ARCHIVIO</a><a href="./modello-06.html">06 FACILITY</a><a href="./modello-07.html">07 ACQUISTI</a><a href="./magazzino.html">08 MAGAZZINO</a><a href="./futuro.html">09 FUTURO</a><a href="./studio.html">10 STUDIO</a><a href="./signal.html">11 SIGNAL</a><a href="./others.html">12 OTHERS</a><a href="./piume.html" aria-current="page">13 PIUME</a></nav>
-<main class="stage" id="stage"><div class="art"><svg id="pavone" viewBox="0 0 1200 864" role="img" aria-labelledby="logoTitle logoDesc" xmlns="http://www.w3.org/2000/svg">
-<title id="logoTitle">PAVONE — ventaglio delle categorie</title><desc id="logoDesc">Logo vettoriale con piume blu radiali, occhi gialli e categorie industriali.</desc>
-<defs>
- <radialGradient id="bg" cx="50%" cy="47%" r="70%"><stop stop-color="#075b91"/><stop offset=".58" stop-color="#063452"/><stop offset="1" stop-color="#031321"/></radialGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#159de9"/><stop offset="1" stop-color="#0064b1"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff44a"/><stop offset="1" stop-color="#e6c900"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="1200" height="864" fill="url(#bg)"/>
-<ellipse cx="600" cy="450" rx="480" ry="350" fill="#087bc9" opacity=".14" filter="url(#glow)"/>
-<!-- Le undici penne si aprono dal punto centrale come raggi -->
-<g id="feathers" fill="url(#blue)" stroke="#06304c" stroke-width="9" stroke-linejoin="round">
- <path class="feather" tabindex="0" data-i="0" d="M555 535 L58 493 Q91 447 124 410 L558 503Z"/>
- <path class="feather" tabindex="0" data-i="1" d="M555 522 L104 359 Q142 319 182 285 L568 493Z"/>
- <path class="feather" tabindex="0" data-i="2" d="M565 505 L203 238 Q246 198 292 169 L581 485Z"/>
- <path class="feather" tabindex="0" data-i="3" d="M576 490 L329 147 Q377 113 425 91 L590 477Z"/>
- <path class="feather" tabindex="0" data-i="4" d="M589 478 L466 78 Q524 55 580 48 L600 472Z"/>
- <path class="feather" tabindex="0" data-i="5" d="M600 472 L600 43 Q662 46 718 65 L612 478Z"/>
- <path class="feather" tabindex="0" data-i="6" d="M612 478 L742 82 Q800 104 849 137 L624 488Z"/>
- <path class="feather" tabindex="0" data-i="7" d="M624 488 L871 157 Q920 190 961 231 L638 502Z"/>
- <path class="feather" tabindex="0" data-i="8" d="M638 502 L981 260 Q1022 302 1055 348 L646 519Z"/>
- <path class="feather" tabindex="0" data-i="9" d="M646 519 L1069 375 Q1098 424 1119 475 L649 537Z"/>
- <path class="feather" tabindex="0" data-i="10" d="M649 537 L1122 506 Q1125 560 1114 610 L645 553Z"/>
-</g>
-<!-- Occhi delle piume -->
-<g stroke="#080d12" stroke-linejoin="round">
- <path class="eye" d="M54 493 Q51 449 86 425 Q115 405 146 426 Q167 442 158 476 Q149 508 108 526 Q72 530 54 493Z"/>
- <path class="eye" d="M101 359 Q102 319 139 297 Q171 280 199 305 Q221 326 207 360 Q193 393 153 405 Q116 397 101 359Z"/>
- <path class="eye" d="M203 238 Q211 198 250 181 Q283 166 307 194 Q324 221 305 252 Q284 280 245 281 Q211 270 203 238Z"/>
- <path class="eye" d="M329 147 Q341 108 383 94 Q419 83 442 114 Q459 144 435 173 Q407 199 370 184 Q337 174 329 147Z"/>
- <path class="eye" d="M466 78 Q486 42 529 39 Q569 37 584 74 Q595 111 565 137 Q529 158 493 133 Q466 112 466 78Z"/>
- <path class="eye" d="M551 49 Q575 12 614 17 Q655 21 667 59 Q674 99 639 120 Q600 139 570 111 Q546 86 551 49Z"/>
- <path class="eye" d="M718 65 Q744 30 784 43 Q823 55 828 94 Q827 131 789 148 Q751 155 727 126 Q708 99 718 65Z"/>
- <path class="eye" d="M849 137 Q874 102 915 112 Q951 121 958 159 Q959 196 923 216 Q885 224 861 197 Q840 169 849 137Z"/>
- <path class="eye" d="M961 231 Q990 198 1027 214 Q1064 231 1062 270 Q1058 307 1020 321 Q981 321 963 290 Q946 259 961 231Z"/>
- <path class="eye" d="M1055 348 Q1087 318 1122 338 Q1157 359 1145 398 Q1134 434 1096 439 Q1059 432 1048 399 Q1040 370 1055 348Z"/>
- <path class="eye" d="M1069 506 Q1097 474 1135 490 Q1170 507 1161 548 Q1152 583 1113 592 Q1076 583 1064 550 Q1056 526 1069 506Z"/>
-</g>
-<g class="eye-dot">
- <circle cx="107" cy="469" r="8"/><circle cx="158" cy="344" r="8"/><circle cx="262" cy="230" r="8"/><circle cx="388" cy="140" r="8"/><circle cx="528" cy="88" r="8"/><circle cx="609" cy="68" r="8"/><circle cx="772" cy="94" r="8"/><circle cx="903" cy="165" r="8"/><circle cx="1010" cy="265" r="8"/><circle cx="1096" cy="380" r="8"/><circle cx="1112" cy="540" r="8"/>
-</g>
-<!-- Etichette disposte lungo l'asse di ciascun raggio -->
-
-<!-- Marchio centrale sovrapposto alle piume -->
-<path d="M527 407 L670 407 Q731 410 724 474 L704 559 Q698 590 668 594 L646 597 L654 523 Q658 494 630 494 L530 494 L514 458Z" fill="#fff" stroke="#101820" stroke-width="10" stroke-linejoin="round"/>
-<path class="brand-p" d="M534 488 L644 488 Q690 488 679 536 L657 724 L588 730 L609 568 L527 568Z" font-size="300"/>
-<text x="654" y="748" class="brand-word" font-size="166">PAVONE</text>
-<text x="600" y="824" class="subtitle" font-size="43" text-anchor="middle">ARTICOLI TECNICI · FORNITURE INDUSTRIALI</text>
-</svg></div>
-<button class="back" id="back">← TORNA AL PAVONE</button>
-<aside class="category-menu" id="categoryMenu"><div class="menu-title">PAVONE / CATEGORIE</div></aside>
-<section class="catalogue" id="catalogue"><header class="catalogue-head"><div><div class="eyebrow" id="catCode">SELEZIONE / 01</div><h1 id="catTitle">Categoria</h1></div><div class="catalogue-note">SELEZIONA UN'ALTRA CATEGORIA DAL MENU</div></header><div class="products" id="products"></div></section>
+</style>
+</head>
+<body>
+<nav class="site-switch" aria-label="Selezione sito"><b>ESPLORA PAVONE</b><a href="./index.html">01 INDUSTRIA</a><a href="./modello-02.html">02 HOBBY</a><a href="./modello-03.html">03 CATALOGO</a><a href="./modello-04.html">04 FIELDWORK</a><a href="./modello-05.html">05 ARCHIVIO</a><a href="./modello-06.html">06 FACILITY</a><a href="./modello-07.html">07 ACQUISTI</a><a href="./magazzino.html">08 MAGAZZINO</a><a href="./futuro.html">09 FUTURO</a><a href="./studio.html">10 STUDIO</a><a href="./signal.html">11 SIGNAL</a><a href="./others.html">12 OTHERS</a><a href="./piume.html" aria-current="page">13 PIUME</a></nav>
+<main class="stage" id="stage">
+  <div class="art">
+    <!-- Logo originale: file image.svg caricato senza modificarne il contenuto -->
+    <img class="logo" src="./image.svg" alt="Logo originale PAVONE">
+    <!-- Solo sovrapposizioni: icone e aree cliccabili, senza toccare il logo sottostante -->
+    <svg class="overlay" viewBox="0 0 1200 864" aria-label="Seleziona una categoria">
+      <g class="icon-art" transform="translate(238 430) rotate(17) scale(.72)">
+        <path d="M22 35h25v30H22zM47 42h40v16H47M87 35h18v30H87M31 35v-8h14v8M31 65v8h14v-8M22 43h-9v14h9M105 43h9v14h-9"/>
+        <path class="icon-accent" d="M47 50h40"/>
+      </g>
+      <g class="icon-art" transform="translate(347 335) rotate(34) scale(.72)">
+        <path d="M57 15v10M38 22l6 9M76 22l-6 9M28 42h58L75 67H39zM48 67v8h18v-8M57 75v9"/>
+        <path class="icon-accent" d="M57 10v-5M20 30l-5-4M94 30l5-4"/>
+      </g>
+      <g class="icon-art" transform="translate(448 260) rotate(51) scale(.72)">
+        <path d="M57 15v14M57 72v14M15 50h14M85 50h14M27 21l10 10M77 69l10 10M87 21L77 31M37 69L27 79"/>
+        <circle class="icon-accent" cx="57" cy="50" r="22"/><circle cx="57" cy="50" r="8"/>
+      </g>
+      <g class="icon-art" transform="translate(531 207) rotate(72) scale(.72)">
+        <circle cx="57" cy="50" r="30"/><circle class="icon-accent" cx="57" cy="50" r="13"/><path d="M57 10v12M57 78v12M17 50h12M85 50h12"/>
+      </g>
+      <g class="icon-art" transform="translate(650 207) rotate(-72) scale(.72)">
+        <path d="M25 25l32 32M25 25l-8 8 32 32 8-8M57 57l24 24 10-10-24-24M72 18l14 14-9 9-14-14z"/>
+        <path class="icon-accent" d="M22 83l18-18"/>
+      </g>
+      <g class="icon-art" transform="translate(758 256) rotate(-51) scale(.72)">
+        <path d="M57 10c-18 0-28 15-24 31l4 14v18h40V55l4-14C85 25 74 10 57 10zM43 83h28M47 91h20"/>
+        <path class="icon-accent" d="M57 22v23M46 34h22"/>
+      </g>
+      <g class="icon-art" transform="translate(856 335) rotate(-34) scale(.72)">
+        <path d="M25 25h64v14H25zM31 39v35h52V39M43 50h28M43 61h28"/>
+        <circle class="icon-accent" cx="57" cy="32" r="5"/>
+      </g>
+      <g id="hitAreas">
+        <path class="hit" tabindex="0" role="button" aria-label="Trasmissione e movimento" data-index="0" d="M25 400L540 492 560 535 35 510Z"/>
+        <path class="hit" tabindex="0" role="button" aria-label="Pneumatica" data-index="1" d="M88 275L550 480 570 520 80 385Z"/>
+        <path class="hit" tabindex="0" role="button" aria-label="Idraulica" data-index="2" d="M190 160L570 470 590 505 180 260Z"/>
+        <path class="hit" tabindex="0" role="button" aria-label="Materiali tecnici" data-index="3" d="M315 80L590 465 610 490 300 170Z"/>
+        <path class="hit" tabindex="0" role="button" aria-label="Utensileria" data-index="4" d="M450 30L610 465 630 490 570 35Z"/>
+        <path class="hit" tabindex="0" role="button" aria-label="Sicurezza" data-index="5" d="M620 35L650 470 675 490 760 75Z"/>
+        <path class="hit" tabindex="0" role="button" aria-label="Tenute e guarnizioni" data-index="6" d="M760 75L680 490 705 510 900 150Z"/>
+      </g>
+    </svg>
+  </div>
+  <button class="back" id="back" type="button">← TORNA AL PAVONE</button>
+  <aside class="category-menu" id="categoryMenu"><div class="menu-title">PAVONE / CATEGORIE</div></aside>
+  <section class="catalogue" id="catalogue"><header class="catalogue-head"><div><div class="eyebrow" id="catCode">SELEZIONE / 01</div><h1 id="catTitle">Categoria</h1></div><div class="catalogue-note">SELEZIONA UN'ALTRA CATEGORIA DAL MENU</div></header><div class="products" id="products"></div></section>
 </main>
 <script>
 const data=[
@@ -99,16 +101,15 @@ const data=[
 ];
 const icons=[
  '<path d="M22 35h25v30H22zM47 42h40v16H47M87 35h18v30H87M31 35v-8h14v8M31 65v8h14v-8" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M22 43h-9v14h9M105 43h9v14h-9" fill="none" stroke="#f1d719" stroke-width="5"/>',
- '<path d="M57 15v10M38 22l6 9M76 22l-6 9M28 42h58L75 67H39zM48 67v8h18v-8M57 75v9" fill="none" stroke="#f1d719" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 10v-5M20 30l-5-4M94 30l5-4" stroke="currentColor" stroke-width="4"/>',
+ '<path d="M57 15v10M38 22l6 9M76 22l-6 9M28 42h58L75 67H39zM48 67v8h18v-8M57 75v9" fill="none" stroke="#f1d719" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
  '<path d="M57 15v14M57 72v14M15 50h14M85 50h14M27 21l10 10M77 69l10 10M87 21L77 31M37 69L27 79" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="57" cy="50" r="22" fill="none" stroke="#f1d719" stroke-width="9"/><circle cx="57" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="5"/>',
- '<circle cx="57" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="57" cy="50" r="13" fill="none" stroke="#f1d719" stroke-width="7"/><path d="M57 10v12M57 78v12M17 50h12M85 50h12" stroke="currentColor" stroke-width="7"/>',
- '<path d="M25 25l32 32M25 25l-8 8 32 32 8-8M57 57l24 24 10-10-24-24M72 18l14 14-9 9-14-14z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M22 83l18-18" stroke="#f1d719" stroke-width="7" stroke-linecap="round"/>',
- '<path d="M57 10c-18 0-28 15-24 31l4 14v18h40V55l4-14C85 25 74 10 57 10zM43 83h28M47 91h20" fill="none" stroke="#f1d719" stroke-width="5" stroke-linecap="round"/><path d="M57 22v23M46 34h22" stroke="currentColor" stroke-width="4"/>',
+ '<circle cx="57" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="57" cy="50" r="13" fill="none" stroke="#f1d719" stroke-width="7"/>',
+ '<path d="M25 25l32 32M25 25l-8 8 32 32 8-8M57 57l24 24 10-10-24-24M72 18l14 14-9 9-14-14z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>',
+ '<path d="M57 10c-18 0-28 15-24 31l4 14v18h40V55l4-14C85 25 74 10 57 10zM43 83h28M47 91h20" fill="none" stroke="#f1d719" stroke-width="5" stroke-linecap="round"/>',
  '<path d="M25 25h64v14H25zM31 39v35h52V39M43 50h28M43 61h28" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><circle cx="57" cy="32" r="5" fill="#f1d719"/>'
 ];
-const labels=["TRASMISSIONE","PNEUMATICA","IDRAULICA","MATERIALI","UTENSILERIA","SICUREZZA","TENUTE"];
 const menu=document.getElementById("categoryMenu"),products=document.getElementById("products"),stage=document.getElementById("stage");
-data.forEach((d,i)=>{const b=document.createElement("button");b.innerHTML='<span class="menu-no">0'+(i+1)+'</span><span class="menu-name">'+d.name+'</span>';b.addEventListener("click",()=>selectCategory(i));menu.appendChild(b)});
+data.forEach((d,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML='<span class="menu-no">0'+(i+1)+'</span><span class="menu-name">'+d.name+'</span>';b.addEventListener("click",()=>selectCategory(i));menu.appendChild(b)});
 function selectCategory(i){
  const d=data[i];stage.classList.add("selected");
  document.getElementById("catCode").textContent="CATEGORIA / 0"+(i+1);
@@ -116,9 +117,14 @@ function selectCategory(i){
  [...menu.querySelectorAll("button")].forEach((b,n)=>b.classList.toggle("active",n===i));
  products.innerHTML="";
  d.items.forEach((p,n)=>{const card=document.createElement("article");card.className="product";card.innerHTML='<div class="product-art"><svg viewBox="0 0 114 100" aria-hidden="true">'+icons[(i+n)%icons.length]+'</svg></div><h2>'+p[0]+'</h2><p>'+p[1]+'</p>';products.appendChild(card)});
- document.querySelectorAll(".feather").forEach((el,n)=>el.style.opacity=n===i?"1":".48");
 }
-function reset(){stage.classList.remove("selected");document.querySelectorAll(".feather").forEach(el=>el.style.opacity="1");menu.querySelectorAll("button").forEach(b=>b.classList.remove("active"))}
-document.querySelectorAll(".feather").forEach(el=>{el.addEventListener("click",()=>selectCategory(Math.min(Number(el.dataset.i),6)));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCategory(Math.min(Number(el.dataset.i),6))}})});
-document.getElementById("back").addEventListener("click",reset);document.addEventListener("keydown",e=>{if(e.key==="Escape")reset()});
-</script></body></html>
+function reset(){stage.classList.remove("selected");menu.querySelectorAll("button").forEach(b=>b.classList.remove("active"))}
+document.querySelectorAll(".hit").forEach(el=>{
+ const activate=()=>selectCategory(Number(el.dataset.index));
+ el.addEventListener("click",activate);
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}});
+});
+document.getElementById("back").addEventListener("click",reset);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")reset()});
+</script>
+</body></html>

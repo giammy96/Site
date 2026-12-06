@@ -103,6 +103,44 @@ html,body{background:#f2f1ec;color:#26343a;font-family:Inter,"Segoe UI",Arial,sa
   .product .photo-credit{font-size:10px}
 }
 
+
+/* PIUME 2 — schede più alte, con più spazio per immagini e descrizioni */
+.products{
+  grid-auto-rows:minmax(270px,auto);
+  align-content:start;
+}
+.product{
+  min-height:270px;
+  padding:18px 18px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+}
+.product-art{height:clamp(125px,17vh,165px);flex:0 0 auto}
+.product h2{font-size:clamp(18px,1.45vw,22px);margin:12px 0 7px}
+.product p{font-size:15px;line-height:1.6}
+.product .product-description{font-size:15px;line-height:1.6;margin-top:8px}
+.product .photo-credit{font-size:11px;margin-top:auto;padding-top:10px}
+@media(min-width:761px) and (max-width:1050px){
+  .products{grid-auto-rows:minmax(260px,auto)}
+  .product{min-height:260px}
+}
+@media(max-width:760px){
+  .products{grid-auto-rows:auto}
+  .product{
+    min-height:180px;
+    display:grid;
+    grid-template-columns:100px 1fr;
+    grid-template-rows:auto auto 1fr auto;
+    padding:13px;
+  }
+  .product-art{height:120px}
+  .product h2{font-size:18px;margin:4px 0 6px}
+  .product .product-spec{font-size:13px}
+  .product .product-description{font-size:14px;line-height:1.5}
+  .product .photo-credit{font-size:10px;padding-top:6px}
+}
+
 </style>
 </head>
 <body>

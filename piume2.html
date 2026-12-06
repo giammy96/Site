@@ -160,6 +160,16 @@ function selectCategory(i, featherEl){
  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add("products-visible")));
 }
 function reset(){stage.classList.remove("selected","products-visible");document.querySelectorAll(".hit").forEach(el=>el.classList.remove("selected"));menu.querySelectorAll("button").forEach(b=>b.classList.remove("active"))}
+// Centra ogni pittogramma sul riquadro reale della rispettiva area selezionabile.
+document.querySelectorAll(".icon-art[data-feather]").forEach(icon=>{
+ const feather=document.querySelector('.hit[data-feather="'+icon.dataset.feather+'"]');
+ if(!feather)return;
+ const b=feather.getBBox();
+ const scale=.55;
+ const x=b.x+b.width/2-57*scale;
+ const y=b.y+b.height/2-50*scale;
+ icon.setAttribute("transform","translate("+x+" "+y+") scale("+scale+")");
+});
 document.querySelectorAll(".hit").forEach(el=>{
  const activate=()=>selectCategory(Number(el.dataset.index),el);
  el.addEventListener("click",activate);

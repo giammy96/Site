@@ -209,10 +209,10 @@ html,body{background:#f2f1ec;color:#26343a;font-family:Inter,"Segoe UI",Arial,sa
 }
 @keyframes hintBreath{0%,100%{opacity:1;transform:translate(-50%,0)}50%{opacity:.72;transform:translate(-50%,-3px)}}
 .hit.touch-cue{fill:#287fbd;fill-opacity:.38;stroke:#287fbd;stroke-opacity:.55;stroke-width:2}
-.hit.touch-cue.pulse-done{animation:featherCue 2.8s ease-in-out 1 forwards}
+.hit.touch-cue.pulse-done{animation:featherCue 2.4s ease-in-out 1 both}
 @keyframes featherCue{
- 0%,100%{fill:#287fbd;fill-opacity:.34}
- 35%,70%{fill:#123f70;fill-opacity:.58}
+ 0%,100%{fill:#287fbd;fill-opacity:.28}
+ 45%,70%{fill:#123f70;fill-opacity:.68}
 }
 @media(min-width:761px){.mobile-feather-hint{display:none}}
 @media(max-width:760px){
@@ -297,11 +297,16 @@ mobileHint.className="mobile-feather-hint";
 mobileHint.textContent="SCEGLI LA CATEGORIA";
 mobileHint.setAttribute("aria-hidden","true");
 stage.appendChild(mobileHint);
-// Alcune piume si illuminano una sola volta per suggerire che sono selezionabili.
-const cueIndexes=[0,3,6,9,10];
+// Cinque piume distribuite lungo il ventaglio si illuminano, lentamente e in sequenza.
+const cueIndexes=[1,4,7,9,11];
 cueIndexes.forEach((index,n)=>{
  const feather=document.querySelector('.hit[data-index="'+index+'"]');
- if(feather){feather.classList.add("touch-cue");setTimeout(()=>feather.classList.add("pulse-done"),180+n*110);}
+ if(feather){
+  setTimeout(()=>{
+   feather.classList.add("touch-cue","pulse-done");
+   setTimeout(()=>feather.classList.remove("touch-cue","pulse-done"),2500);
+  },n*2700);
+ }
 });
 
 data.forEach((d,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",d.name);b.setAttribute("title",d.name);b.innerHTML='<span class="menu-image" aria-hidden="true"><svg viewBox="0 0 114 100" focusable="false">'+icons[i]+'</svg></span><span class="menu-name">'+d.name+'</span>';b.addEventListener("click",()=>selectCategory(i));menu.appendChild(b)});

@@ -189,15 +189,29 @@ function selectCategory(i, featherEl){
  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add("products-visible")));
 }
 function reset(){stage.classList.remove("selected","products-visible");document.querySelectorAll(".hit").forEach(el=>el.classList.remove("selected"));menu.querySelectorAll("button").forEach(b=>b.classList.remove("active"))}
-// Centra ogni pittogramma sul riquadro reale della rispettiva area selezionabile.
+// Centra ogni pittogramma sul baricentro della piuma, non sul suo riquadro
+// esterno: le sagome sono asimmetriche e il centro del bounding box le sposta.
+function featherCenter(path){
+ const length=path.getTotalLength(), samples=240;
+ let points=[];
+ for(let i=0;i<samples;i++){
+  const p=path.getPointAtLength(length*i/samples);
+  points.push([p.x,p.y]);
+ }
+ let area2=0,cx=0,cy=0;
+ for(let i=0;i<points.length;i++){
+  const a=points[i],b=points[(i+1)%points.length];
+  const cross=a[0]*b[1]-b[0]*a[1];
+  area2+=cross;cx+=(a[0]+b[0])*cross;cy+=(a[1]+b[1])*cross;
+ }
+ if(Math.abs(area2)<.001){const b=path.getBBox();return {x:b.x+b.width/2,y:b.y+b.height/2};}
+ return {x:cx/(3*area2),y:cy/(3*area2)};
+}
 document.querySelectorAll(".icon-art[data-feather]").forEach(icon=>{
  const feather=document.querySelector('.hit[data-feather="'+icon.dataset.feather+'"]');
  if(!feather)return;
- const b=feather.getBBox();
- const scale=.55;
- const x=b.x+b.width/2-57*scale;
- const y=b.y+b.height/2-50*scale;
- icon.setAttribute("transform","translate("+x+" "+y+") scale("+scale+")");
+ const center=featherCenter(feather),scale=.55;
+ icon.setAttribute("transform","translate("+(center.x-57*scale)+" "+(center.y-50*scale)+") scale("+scale+")");
 });
 document.querySelectorAll(".hit").forEach(el=>{
  const activate=()=>selectCategory(Number(el.dataset.index),el);

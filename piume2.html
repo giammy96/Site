@@ -74,6 +74,35 @@ html,body{background:#f2f1ec;color:#26343a;font-family:Inter,"Segoe UI",Arial,sa
  .stage{background:linear-gradient(160deg,#f5f4ef,#e4e5de)}
  .product{border-radius:8px}
 }
+
+/* PIUME 2 — griglia più ariosa e testi più leggibili */
+.products{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:none;
+  grid-auto-rows:minmax(165px,auto);
+  gap:16px;
+  overflow-y:auto;
+  align-content:start;
+  padding:12px 4px 16px;
+}
+.product{min-height:165px;padding:15px 16px}
+.product-art{height:clamp(88px,12vh,128px)}
+.product h2{font-size:clamp(17px,1.35vw,21px);line-height:1.3;margin:10px 0 6px}
+.product p{font-size:14px;line-height:1.55}
+.product .product-description{font-size:14px;line-height:1.55;margin-top:7px}
+.product .photo-credit{font-size:11px;line-height:1.4;margin-top:8px}
+@media(min-width:761px) and (max-width:1050px){
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(175px,auto)}
+}
+@media(max-width:760px){
+  .products{grid-template-columns:1fr;grid-auto-rows:auto;gap:10px;padding:10px 0 14px}
+  .product{min-height:160px;padding:12px}
+  .product h2{font-size:17px}
+  .product .product-spec,.product p{font-size:13px;line-height:1.5}
+  .product .product-description{font-size:14px;line-height:1.5}
+  .product .photo-credit{font-size:10px}
+}
+
 </style>
 </head>
 <body>

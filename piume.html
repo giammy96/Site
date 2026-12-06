@@ -19,25 +19,25 @@
 .hit:hover{fill:#4bd5ff20;stroke:#55d9ff99;stroke-width:3}
 .icon-art{pointer-events:none;fill:none;stroke:#f5fbff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #00101c)}
 .icon-accent{stroke:#ffe21a}
-.category-menu{position:absolute;z-index:4;left:190px;right:24px;top:18px;width:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;opacity:0;transform:translateY(-18px);pointer-events:none;transition:opacity 1.5s 1.35s,transform 1.8s 1.2s}
+.category-menu{position:absolute;z-index:4;left:50%;right:auto;top:49%;width:min(92vw,1050px);display:flex;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;opacity:0;transform:translate(-50%,-50%);pointer-events:none;transition:left 3.4s cubic-bezier(.16,1,.3,1),right 3.4s cubic-bezier(.16,1,.3,1),top 3.4s cubic-bezier(.16,1,.3,1),width 3.4s cubic-bezier(.16,1,.3,1),opacity .65s,transform 3.4s cubic-bezier(.16,1,.3,1)}
 .menu-title{display:none}
 .category-menu button{display:flex;align-items:center;gap:8px;width:auto;min-height:38px;padding:9px 12px;border:1px solid #64bde344;background:#061b2ad9;color:#d9eaf4;text-align:left;cursor:pointer;transition:background .45s,border-color .45s,color .45s,transform .45s}
 .category-menu button:hover,.category-menu button.active{border-color:#f1d719;background:#0b3550;color:#fff;transform:translateY(-2px)}
 .menu-no{font:10px "Courier New",monospace;color:#f0d91a}.menu-name{font-size:12px;font-weight:700;letter-spacing:.04em}
-.catalogue{position:absolute;z-index:3;left:3.2vw;right:3.2vw;bottom:0;height:48%;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;pointer-events:none;transform:translateY(110%);transition:transform 2.3s cubic-bezier(.16,1,.3,1),opacity 1.8s}
+.catalogue{position:absolute;z-index:3;left:2.4vw;right:2.4vw;bottom:0;height:70%;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;pointer-events:none;transform:translateY(110%);transition:transform 3.4s cubic-bezier(.16,1,.3,1),opacity .8s}
 .catalogue-head{display:flex;align-items:end;justify-content:space-between;padding:0 4px 13px;border-bottom:1px solid #58c8ed55}.eyebrow{font:10px "Courier New",monospace;letter-spacing:.2em;color:#58c8ed}.catalogue h1{font-size:clamp(22px,3vw,34px);margin:5px 0 0}.catalogue-note{font:10px "Courier New",monospace;color:#8daebf}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:15px 0 22px;min-height:0}
-.product{min-height:190px;position:relative;overflow:hidden;padding:15px 17px;border:1px solid #65bddd33;background:linear-gradient(145deg,#0c3047ed,#061a29f2);box-shadow:0 14px 40px #0003;opacity:0;transform:translateY(180px);transition:opacity 1.15s,transform 1.55s cubic-bezier(.16,1,.3,1)}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;padding:12px 0 18px;min-height:0;flex:1}
+.product{min-height:0;position:relative;overflow:hidden;padding:12px 13px;border:1px solid #65bddd55;border-radius:16px;background:linear-gradient(145deg,#123b55f5,#061a29f7);box-shadow:0 14px 40px #0003;opacity:0;transform:translateY(115px);transition:opacity .9s,transform 1.05s cubic-bezier(.16,1,.3,1);transition-delay:calc(.18s + var(--i)*.23s)}
 .product:nth-child(1){transition-delay:2.1s}.product:nth-child(2){transition-delay:3.25s}.product:nth-child(3){transition-delay:4.4s}
-.product-art{height:100px;display:grid;place-items:center;color:#e3f3fa}.product-art svg{width:140px;height:95px;overflow:visible;filter:drop-shadow(0 7px 8px #0008)}
+.product-art{height:clamp(72px,11vh,112px);display:grid;place-items:center;color:#e3f3fa}.product-art svg{width:100%;height:100%;max-width:160px;overflow:visible;filter:drop-shadow(0 7px 8px #0008)}
 .product h2{font-size:14px;margin:6px 0 4px}.product p{font:10px "Courier New",monospace;color:#91afbf;margin:0}
 .back{position:absolute;z-index:6;left:22px;top:18px;border:1px solid #56c9ed77;background:#061522d9;color:#d9edf7;padding:9px 13px;font:10px "Courier New",monospace;letter-spacing:.1em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
 .stage.selected .art{left:16px;top:8px;width:150px;height:112px;transform:none}
-.stage.selected .category-menu{opacity:1;transform:translateY(0);pointer-events:auto}
-.stage.selected .catalogue{opacity:1;transform:translateY(0);pointer-events:auto;transition-delay:1.55s}
+.stage.selected .category-menu{left:190px;right:24px;top:18px;width:auto;justify-content:flex-end;opacity:1;transform:translate(0,0);pointer-events:auto}
+.stage.selected .catalogue{opacity:1;transform:translateY(0);pointer-events:auto;transition-delay:0s}
 .stage.products-visible .product{opacity:1;transform:translateY(0)}
 .stage.selected .back{opacity:1;pointer-events:auto}
-@media(max-width:760px){.site-switch{justify-content:flex-start;max-height:76px;overflow:auto}.site-switch b{width:100%;margin:2px 6px}.site-switch a{font-size:8px;padding:6px}.stage{height:calc(100dvh - 76px)}.art{width:100vw;height:68vh;top:43%}.stage.selected .art{left:8px;top:6px;width:88px;height:70px}.category-menu{left:104px;right:8px;top:5px;width:auto;justify-content:flex-start;gap:4px}.category-menu button{min-height:30px;padding:6px 7px;gap:5px}.menu-no{font-size:8px}.menu-name{font-size:8px}.catalogue{left:3vw;right:3vw;height:62%}.catalogue-head{padding-bottom:7px}.catalogue h1{font-size:20px}.catalogue-note{display:none}.products{grid-template-columns:1fr;gap:7px;padding:8px 0 10px;overflow:auto}.product{min-height:110px;display:grid;grid-template-columns:90px 1fr;grid-template-rows:1fr auto;padding:8px 12px}.product-art{grid-row:1/3;height:90px}.product-art svg{width:80px;height:75px}.product h2{align-self:end;font-size:12px}.product p{align-self:start;font-size:9px}.back{left:8px;top:auto;bottom:8px}}
+@media(max-width:760px){.site-switch{justify-content:flex-start;max-height:76px;overflow:auto}.site-switch b{width:100%;margin:2px 6px}.site-switch a{font-size:8px;padding:6px}.stage{height:calc(100dvh - 76px)}.art{width:100vw;height:68vh;top:43%}.stage.selected .art{left:8px;top:6px;width:88px;height:70px}.category-menu{left:50%;right:auto;top:45%;width:94vw;justify-content:center;gap:4px}.stage.selected .category-menu{left:104px;right:8px;top:5px;width:auto;justify-content:flex-start}.category-menu button{min-height:30px;padding:6px 7px;gap:5px}.menu-no{font-size:8px}.menu-name{font-size:8px}.catalogue{left:3vw;right:3vw;height:76%}.products{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(105px,auto);overflow:auto}.product{min-height:125px}.catalogue-head{padding-bottom:7px}.catalogue h1{font-size:20px}.catalogue-note{display:none}.products{grid-template-columns:1fr;gap:7px;padding:8px 0 10px;overflow:auto}.product{min-height:110px;display:grid;grid-template-columns:90px 1fr;grid-template-rows:1fr auto;padding:8px 12px}.product-art{grid-row:1/3;height:90px}.product-art svg{width:80px;height:75px}.product h2{align-self:end;font-size:12px}.product p{align-self:start;font-size:9px}.back{left:8px;top:auto;bottom:8px}}
 /* PAVONE: le animazioni di presentazione restano attive anche con reduced-motion */
 </style>
 </head>
@@ -80,14 +80,26 @@
   <section class="catalogue" id="catalogue"><header class="catalogue-head"><div><div class="eyebrow" id="catCode">SELEZIONE / 01</div><h1 id="catTitle">Categoria</h1></div><div class="catalogue-note">SELEZIONA UN'ALTRA CATEGORIA DAL MENU</div></header><div class="products" id="products"></div></section>
 </main>
 <script>
+const commonProducts=[
+ ["Cuscinetto radiale","SKF 6204 · supporto rotante",'<circle cx="57" cy="50" r="34" fill="#9aaab5" stroke="#e8f4fa" stroke-width="5"/><circle cx="57" cy="50" r="22" fill="#142b3b" stroke="#d7e3e9" stroke-width="5"/><circle cx="57" cy="50" r="10" fill="#071522" stroke="#9fb4c0" stroke-width="4"/><g fill="#e2edf2"><circle cx="57" cy="22" r="5"/><circle cx="57" cy="78" r="5"/><circle cx="29" cy="50" r="5"/><circle cx="85" cy="50" r="5"/></g>'],
+ ["Raccordo pneumatico","Raccordo rapido · Ø 8 mm",'<path d="M22 39h25V27h20v12h25v22H67v12H47V61H22z" fill="#b9c9d2" stroke="#eef7fa" stroke-width="4"/><path d="M47 27V18h20v9M47 72v10h20V72" fill="#708b9b" stroke="#dbe8ee" stroke-width="4"/><path d="M22 45h-9v10h9M92 45h9v10h-9" stroke="#f1d719" stroke-width="5"/>'],
+ ["Elettrovalvola","Valvola 24 V · corpo in ottone",'<rect x="28" y="45" width="58" height="35" rx="6" fill="#b78a45" stroke="#f2d6a0" stroke-width="4"/><rect x="40" y="18" width="34" height="29" rx="5" fill="#253f50" stroke="#c6d6df" stroke-width="4"/><path d="M47 18v-8h20v8M57 47V35M28 58H14M86 58h14" stroke="#f1d719" stroke-width="5" stroke-linecap="round"/>'],
+ ["Tubo flessibile","Tubo industriale · rinforzato",'<path d="M18 72C18 18 96 18 96 72" fill="none" stroke="#263d4c" stroke-width="23" stroke-linecap="round"/><path d="M18 72C18 18 96 18 96 72" fill="none" stroke="#a9c2cf" stroke-width="14" stroke-linecap="round"/><path d="M18 61v21M96 61v21" stroke="#f1d719" stroke-width="5"/>'],
+ ["Valvola idraulica","Valvola a sfera · alta pressione",'<rect x="24" y="39" width="66" height="34" rx="8" fill="#b2c2ca" stroke="#e8f2f6" stroke-width="4"/><circle cx="57" cy="56" r="13" fill="#263e4d" stroke="#f1d719" stroke-width="5"/><path d="M57 39V19h29M76 19h20" stroke="#dbe7ed" stroke-width="6" stroke-linecap="round"/><path d="M24 50H12M90 50h12" stroke="#f1d719" stroke-width="5"/>'],
+ ["O-ring","Guarnizione NBR · tenuta",'<ellipse cx="57" cy="52" rx="38" ry="25" fill="none" stroke="#141a20" stroke-width="13"/><ellipse cx="57" cy="49" rx="38" ry="25" fill="none" stroke="#586b76" stroke-width="4"/><path d="M27 27l9 5M82 69l8 5" stroke="#d3e1e8" stroke-width="3"/>'],
+ ["Punta elicoidale","Punta HSS · per metallo",'<path d="M51 12h12l8 60-14 17-14-17z" fill="#9fb2bc" stroke="#edf6fa" stroke-width="4"/><path d="M49 22l20 18M47 40l23 18M45 58l21 17" stroke="#334d5d" stroke-width="6"/><path d="M57 89v-9" stroke="#f1d719" stroke-width="5"/>'],
+ ["Chiave combinata","Chiave 13 mm · acciaio",'<path d="M27 24a22 22 0 0 0 27 27l25 25a10 10 0 0 0 14-14L68 37A22 22 0 0 0 41 10l13 13-14 14z" fill="#aebfc8" stroke="#edf6fa" stroke-width="4" stroke-linejoin="round"/><path d="M72 69l13 13" stroke="#536d7b" stroke-width="5"/>'],
+ ["Guanto protettivo","Guanto da lavoro · antitaglio",'<path d="M34 83l-9-33q-2-8 5-10 6-2 9 6l5 13-4-34q0-8 7-8t8 8l3 28 1-33q1-8 8-7t7 9l-1 35 5-22q2-8 9-5t4 12l-7 32q-4 18-21 18H48q-10 0-14-12z" fill="#315c68" stroke="#dceaf0" stroke-width="4"/><path d="M39 65l36 2" stroke="#f1d719" stroke-width="5"/>'],
+ ["Occhiali protettivi","Occhiali antiurto · trasparenti",'<path d="M12 37h15l6 29q2 8 11 8h7q8 0 10-9l2-15 2 15q2 9 10 9h7q9 0 11-8l6-29h15" fill="none" stroke="#d8e8ef" stroke-width="6" stroke-linecap="round"/><path d="M25 37h28l-3 25q-1 8-10 8h-4q-8 0-10-8zM61 37h28l-2 25q-2 8-10 8h-4q-9 0-10-8z" fill="#5bb8d1" fill-opacity=".35" stroke="#f1d719" stroke-width="4"/><path d="M53 43h8" stroke="#edf6fa" stroke-width="5"/>']
+];
 const data=[
- {name:"Trasmissione & movimento",items:[["Cuscinetto radiale","Supporto e rotazione"],["Giunto elastico","Collegamento alberi"],["Cinghia trapezoidale","Trasmissione di potenza"]]},
- {name:"Pneumatica",items:[["Raccordo pneumatico","Connessione rapida per tubi"],["Elettrovalvola","Controllo del flusso d'aria"],["Tubo tecnico","Distribuzione aria compressa"]]},
- {name:"Idraulica",items:[["Raccordo idraulico","Connessione per circuiti in pressione"],["Valvola di regolazione","Controllo del fluido"],["Tubo alta pressione","Trasporto fluidi"]]},
- {name:"Materiali tecnici",items:[["Lastra tecnica","Materiale per lavorazioni"],["Barra in tecnopolimero","Semilavorato industriale"],["Tondo metallico","Materiale per officina"]]},
- {name:"Utensileria",items:[["Punta elicoidale","Foratura metalli"],["Chiave professionale","Serraggio e montaggio"],["Disco da taglio","Lavorazione e finitura"]]},
- {name:"Sicurezza",items:[["Lampada da lavoro","Illuminazione tecnica"],["Guanti protettivi","Protezione delle mani"],["Occhiali di sicurezza","Protezione occhi"]]},
- {name:"Tenute & guarnizioni",items:[["O-ring","Tenuta statica e dinamica"],["Guarnizione piana","Tenuta per flange"],["Anello di tenuta","Protezione alberi rotanti"]]}
+ {name:"Trasmissione & movimento",items:commonProducts},
+ {name:"Pneumatica",items:commonProducts},
+ {name:"Idraulica",items:commonProducts},
+ {name:"Materiali tecnici",items:commonProducts},
+ {name:"Utensileria",items:commonProducts},
+ {name:"Sicurezza",items:commonProducts},
+ {name:"Tenute & guarnizioni",items:commonProducts}
 ];
 const icons=[
  '<path d="M22 35h25v30H22zM47 42h40v16H47M87 35h18v30H87M31 35v-8h14v8M31 65v8h14v-8" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M22 43h-9v14h9M105 43h9v14h-9" fill="none" stroke="#f1d719" stroke-width="5"/>',
@@ -107,12 +119,12 @@ function selectCategory(i, featherEl){
  document.getElementById("catTitle").textContent=d.name;
  [...menu.querySelectorAll("button")].forEach((b,n)=>b.classList.toggle("active",n===i));
  products.innerHTML="";
- d.items.forEach((p,n)=>{const card=document.createElement("article");card.className="product";card.innerHTML='<div class="product-art"><svg viewBox="0 0 114 100" aria-hidden="true">'+icons[(i+n)%icons.length]+'</svg></div><h2>'+p[0]+'</h2><p>'+p[1]+'</p>';products.appendChild(card)});
+ d.items.forEach((p,n)=>{const card=document.createElement("article");card.className="product";card.style.setProperty("--i",n);card.innerHTML='<div class="product-art"><svg viewBox="0 0 114 100" aria-hidden="true">'+p[2]+'</svg></div><h2>'+p[0]+'</h2><p>'+p[1]+'</p>';products.appendChild(card)});
  // Prima rendi effettivo lo stato iniziale (opacità 0 e card sotto il bordo),
  // poi attiva la classe: così il browser esegue davvero le transizioni CSS.
  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add("products-visible")));
 }
-function reset(){stage.classList.remove("selected");menu.querySelectorAll("button").forEach(b=>b.classList.remove("active"))}
+function reset(){stage.classList.remove("selected","products-visible");document.querySelectorAll(".hit").forEach(el=>el.classList.remove("selected"));menu.querySelectorAll("button").forEach(b=>b.classList.remove("active"))}
 document.querySelectorAll(".hit").forEach(el=>{
  const activate=()=>selectCategory(Number(el.dataset.index),el);
  el.addEventListener("click",activate);

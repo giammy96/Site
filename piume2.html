@@ -320,6 +320,36 @@ html,body{background:#f4f1e9;color:#303632}
   .product .photo-credit{font-size:10px;padding-top:8px}
 }
 
+
+/* IMMAGINI PRODOTTO — quadrate, ritagliate e senza fondino */
+.product-art{
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:1 / 1 !important;
+  flex:0 0 auto !important;
+  padding:0 !important;
+  margin:0 0 12px !important;
+  display:block !important;
+  overflow:hidden !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:16px !important;
+  box-shadow:none !important;
+}
+.product-art img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  aspect-ratio:1 / 1 !important;
+  object-fit:cover !important;
+  object-position:center !important;
+  border-radius:16px !important;
+  background:transparent !important;
+}
+
 </style>
 
 </head>

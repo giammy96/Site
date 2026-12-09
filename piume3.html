@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b2b">
+<title>PAVONE — Piume 3 | Protezione e DPI</title>
+<style>
+:root{--blue:#008FDC;--deep:#071b2b;--ink:#101d27;--yellow:#FEF203;--white:#FEFEFE;--muted:#a9bac5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--deep);color:var(--white);font-family:Inter,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+.topbar{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;color:#fff}
+.brand{font-size:12px;letter-spacing:.22em;font-weight:800}.brand span{color:var(--yellow)}
+.topnav{display:flex;gap:22px}.topnav a{color:#dbe8ef;text-decoration:none;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}.topnav a:hover{color:var(--yellow);opacity:1}
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#0b4261 0,#09283e 44%,#061725 78%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061725aa,transparent 55%,#06172555)}
+.hero-copy{position:absolute;z-index:3;left:8vw;bottom:12vh;max-width:480px}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--yellow);font-weight:800;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,7vw,92px);line-height:.92;letter-spacing:-.065em;margin:18px 0 20px;max-width:620px}
+.hero p{max-width:390px;color:#c5d5df;font-size:15px;line-height:1.7;margin:0}
+.hero-logo{position:absolute;width:min(78vw,1000px);height:min(78vh,720px);object-fit:contain;left:50%;top:43%;transform:translate(-50%,-50%);filter:drop-shadow(0 22px 40px #0008);opacity:.96}
+.scroll-cue{position:absolute;right:6vw;bottom:7vh;display:flex;align-items:center;gap:12px;color:#b9cbd6;font-size:9px;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl}
+.scroll-cue:after{content:"";height:58px;width:1px;background:var(--yellow);animation:line 1.8s ease-in-out infinite}
+@keyframes line{0%,100%{transform:scaleY(.35);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.story{position:relative;height:220vh;background:#f4f6f5;color:var(--ink)}
+.zoom-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(145deg,#eef3f4,#dce7ea)}
+.zoom-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 67% 42%,#008FDC22,transparent 48%)}
+.zoom-logo{position:absolute;width:min(88vw,1100px);height:86vh;object-fit:contain;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:67% 43%;will-change:transform;filter:drop-shadow(0 18px 28px #122c3b25);transition:filter .3s}
+.zoom-shade{position:absolute;inset:0;background:linear-gradient(90deg,#f4f6f5 0%,#f4f6f5e8 34%,transparent 75%);pointer-events:none}
+.story-copy{position:absolute;z-index:4;left:8vw;top:50%;transform:translateY(-50%);width:min(390px,36vw);opacity:var(--copy-opacity,0);transition:opacity .35s}
+.story-copy .kicker{color:#008FDC}
+.story-copy h2{font-size:clamp(36px,5vw,66px);line-height:.98;letter-spacing:-.055em;margin:15px 0}
+.story-copy p{font-size:15px;line-height:1.75;color:#53616a}
+.business-photo{position:absolute;z-index:4;right:7vw;top:50%;transform:translateY(-50%) translateX(40px);width:min(38vw,510px);height:min(56vh,480px);object-fit:cover;border-radius:22px;box-shadow:0 24px 60px #102d3d30;opacity:var(--photo-opacity,0);transition:opacity .55s,transform .7s cubic-bezier(.16,1,.3,1)}
+.story.show-content .business-photo{transform:translateY(-50%) translateX(0)}
+.story-end{position:absolute;z-index:5;bottom:8vh;left:8vw;right:8vw;display:flex;align-items:center;justify-content:space-between;color:#63727a;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:var(--copy-opacity,0)}
+.story-end strong{color:#008FDC}
+.products-section{position:relative;padding:120px 7vw 140px;background:#071b2b;overflow:hidden}
+.products-section:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#008FDC,transparent)}
+.section-head{max-width:700px;margin:0 auto 65px;text-align:center}
+.section-head .kicker{color:var(--yellow)}
+.section-head h2{font-size:clamp(38px,6vw,72px);line-height:.95;letter-spacing:-.06em;margin:16px 0}
+.section-head p{color:#b4c5cf;line-height:1.7;font-size:15px;max-width:560px;margin:0 auto}
+.dpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1250px;margin:auto}
+.dpi-card{position:relative;min-height:280px;padding:24px 22px 26px;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(145deg,#12344a,#0b2435);overflow:hidden;opacity:0;transform:translateY(90px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--n)*.09s)}
+.dpi-grid.visible .dpi-card{opacity:1;transform:translateY(0)}
+.dpi-card:before{content:"";position:absolute;width:170px;height:170px;right:-65px;top:-75px;border-radius:50%;background:#008FDC18}
+.dpi-icon{height:94px;display:grid;place-items:center;font-size:62px;filter:drop-shadow(0 8px 12px #0005);margin-bottom:20px}
+.dpi-card small{color:var(--yellow);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.dpi-card h3{font-size:19px;margin:9px 0 8px;letter-spacing:-.02em}
+.dpi-card p{color:#b4c5cf;font-size:12px;line-height:1.6;margin:0}
+.closing{padding:70px 7vw;background:#008FDC;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.closing h2{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;margin:0;max-width:650px}
+.closing span{color:var(--yellow)}
+.closing a{flex:none;padding:15px 22px;border:1px solid #fff;border-radius:30px;color:#fff;text-decoration:none;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.closing a:hover{background:#fff;color:#071b2b}
+@media(max-width:800px){
+ .topbar{padding:17px 5vw}.topnav{gap:10px}.topnav a{font-size:8px}
+ .hero-logo{width:112vw;height:65vh;top:36%}.hero-copy{left:7vw;right:7vw;bottom:12vh}.hero h1{font-size:clamp(44px,13vw,68px)}.hero p{font-size:13px;max-width:300px}
+ .story{height:190vh}.zoom-logo{width:150vw;height:74vh;transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:67% 43%}
+ .zoom-shade{background:linear-gradient(180deg,#f4f6f5e8 0%,#f4f6f5c9 45%,transparent 100%)}
+ .story-copy{left:7vw;top:13vh;transform:none;width:86vw}.story-copy h2{font-size:42px;margin:9px 0}.story-copy p{font-size:13px;max-width:370px}
+ .business-photo{right:7vw;top:auto;bottom:10vh;transform:translateY(25px);width:86vw;height:30vh;border-radius:16px}
+ .story.show-content .business-photo{transform:translateY(0)}
+ .story-end{left:7vw;right:7vw;bottom:4vh;font-size:8px}
+ .products-section{padding:86px 6vw 90px}.section-head{margin-bottom:42px}.dpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dpi-card{min-height:245px;padding:17px 14px}.dpi-icon{height:76px;font-size:48px}.dpi-card h3{font-size:16px}.dpi-card p{font-size:11px}
+ .closing{padding:48px 7vw;display:block}.closing h2{margin-bottom:25px}.closing a{display:inline-block}
+}
+@media(max-width:420px){.topnav a:nth-child(1){display:none}.dpi-grid{grid-template-columns:1fr}.dpi-card{min-height:210px;display:grid;grid-template-columns:78px 1fr;grid-template-rows:auto auto 1fr;column-gap:13px}.dpi-icon{grid-column:1;grid-row:1/4;height:100%;font-size:42px;margin:0}.dpi-card small,.dpi-card h3,.dpi-card p{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dpi-card,.zoom-logo,.business-photo{transition:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">PAVONE<span> /</span> PRESENTAZIONE</div><nav class="topnav"><a href="./piume.html">Piume 1</a><a href="./piume2.html">Piume 2</a><a href="./piume3.html" aria-current="page">Piume 3</a></nav></header>
+<section class="hero">
+ <img class="hero-logo" src="./image.svg" alt="Logo PAVONE">
+ <div class="hero-copy"><div class="kicker">Protezione. Competenza. Persone.</div><h1>La sicurezza<br>parte da qui.</h1><p>Soluzioni per il lavoro quotidiano: dispositivi, componenti e attenzione concreta alle esigenze di chi opera sul campo.</p></div>
+ <div class="scroll-cue">Scorri per esplorare</div>
+</section>
+<section class="story" id="story">
+ <div class="zoom-pin">
+  <div class="zoom-glow"></div>
+  <img class="zoom-logo" src="./image.svg" alt="">
+  <div class="zoom-shade"></div>
+  <div class="story-copy"><div class="kicker">Una piuma. Un mondo di protezione.</div><h2>Qualunque tipo<br>di DPI.</h2><p>Dalla protezione della testa a quella delle mani, dagli occhi ai piedi: una selezione ampia di dispositivi per accompagnare ogni attività, ambiente e livello di rischio.</p></div>
+  <img class="business-photo" src="https://static.wixstatic.com/media/8c0ca4_15dd4f228bde428fb143d820a9cc6aa8~mv2.png/v1/fill/w_1000%2Ch_1000%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01/8c0ca4_15dd4f228bde428fb143d820a9cc6aa8~mv2.png" alt="Team di professionisti in magazzino con dispositivi di protezione individuale">
+  <div class="story-end"><span>Protezione per ogni esigenza</span><strong>Scopri la gamma ↓</strong></div>
+ </div>
+</section>
+<section class="products-section" id="dpi">
+ <div class="section-head"><div class="kicker">La gamma DPI</div><h2>Ogni dettaglio<br>fa la differenza.</h2><p>Dispositivi pensati per proteggere le persone nelle diverse attività professionali. La scelta corretta parte sempre dall'analisi del rischio e dalle caratteristiche del lavoro.</p></div>
+ <div class="dpi-grid" id="dpiGrid">
+  <article class="dpi-card" style="--n:0"><div class="dpi-icon">🪖</div><small>01 / Testa</small><h3>Caschi e protezione capo</h3><p>Elmetti, cuffie da elmetto e accessori per la protezione dagli urti e dai rischi specifici.</p></article>
+  <article class="dpi-card" style="--n:1"><div class="dpi-icon">🥽</div><small>02 / Occhi e viso</small><h3>Occhiali e visiere</h3><p>Occhiali protettivi, maschere e schermi facciali per spruzzi, polveri e proiezioni.</p></article>
+  <article class="dpi-card" style="--n:2"><div class="dpi-icon">🎧</div><small>03 / Udito</small><h3>Protezione acustica</h3><p>Tappi auricolari e cuffie antirumore, selezionati in base all'esposizione.</p></article>
+  <article class="dpi-card" style="--n:3"><div class="dpi-icon">🧤</div><small>04 / Mani</small><h3>Guanti da lavoro</h3><p>Soluzioni per presa, abrasione, taglio, agenti chimici e condizioni operative differenti.</p></article>
+  <article class="dpi-card" style="--n:4"><div class="dpi-icon">😷</div><small>05 / Respirazione</small><h3>Maschere e filtri</h3><p>Dispositivi filtranti e protezioni respiratorie adeguati al contaminante e all'attività.</p></article>
+  <article class="dpi-card" style="--n:5"><div class="dpi-icon">🦺</div><small>06 / Corpo</small><h3>Abbigliamento protettivo</h3><p>Indumenti da lavoro, alta visibilità e protezioni per condizioni ambientali specifiche.</p></article>
+  <article class="dpi-card" style="--n:6"><div class="dpi-icon">🥾</div><small>07 / Piedi</small><h3>Calzature di sicurezza</h3><p>Scarpe e stivali con caratteristiche di protezione coerenti con il contesto d'impiego.</p></article>
+  <article class="dpi-card" style="--n:7"><div class="dpi-icon">🪢</div><small>08 / Quota</small><h3>Anticaduta</h3><p>Imbracature, cordini e sistemi di collegamento per i lavori in quota.</p></article>
+ </div>
+</section>
+<footer class="closing"><h2>La protezione giusta.<br><span>Per ogni lavoro.</span></h2><a href="./piume.html">Esplora il catalogo</a></footer>
+<script>
+const story=document.getElementById('story');
+const grid=document.getElementById('dpiGrid');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function updateStory(){
+ const rect=story.getBoundingClientRect();
+ const travel=story.offsetHeight-window.innerHeight;
+ const progress=Math.max(0,Math.min(1,-rect.top/Math.max(1,travel)));
+ const zoom=1+Math.pow(progress,1.35)*2.7;
+ story.style.setProperty('--zoom',zoom.toFixed(3));
+ const reveal=Math.max(0,Math.min(1,(progress-.27)/.28));
+ story.style.setProperty('--copy-opacity',reveal.toFixed(2));
+ story.style.setProperty('--photo-opacity',Math.max(0,Math.min(1,(progress-.38)/.25)).toFixed(2));
+ story.classList.toggle('show-content',progress>.38);
+}
+if(!reduce){window.addEventListener('scroll',updateStory,{passive:true});window.addEventListener('resize',updateStory);updateStory()}
+else{story.style.setProperty('--zoom','3.2');story.style.setProperty('--copy-opacity','1');story.style.setProperty('--photo-opacity','1')}
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)grid.classList.add('visible')}),{threshold:.12});
+observer.observe(grid);
+</script>
+</body></html>

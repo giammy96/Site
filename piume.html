@@ -556,6 +556,23 @@ html,body{background:#008FDC !important;color:#0C0B0B !important}
 .back{border-color:#FEF203 !important;background:#008FDC !important;color:#FEFEFE !important}
 .back:hover{background:#0C0B0B !important;color:#FEF203 !important}
 
+
+/* Pannello bianco del catalogo: segue la stessa animazione di apertura/chiusura */
+.stage:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:0;
+  right:0;
+  top:24%;
+  bottom:0;
+  background:#FEFEFE;
+  transform:translateY(105%);
+  transition:transform 3.4s cubic-bezier(.16,1,.3,1);
+  pointer-events:none;
+}
+.stage.selected:after{transform:translateY(0)}
+
 </style>
 
 </head>

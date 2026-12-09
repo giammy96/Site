@@ -433,6 +433,46 @@ html,body{background:#f4f1e9;color:#303632}
   .product{height:430px !important;min-height:430px !important}
 }
 
+
+/* Prezzo e azione provvisoria in fondo alla card */
+.product-price{
+  margin:12px 0 8px !important;
+  color:#651d1b !important;
+  font:700 19px/1.2 Inter,"Segoe UI",Arial,sans-serif !important;
+  text-align:center !important;
+}
+.choose-button{
+  align-self:center !important;
+  min-width:118px !important;
+  min-height:38px !important;
+  padding:8px 18px !important;
+  border:1.5px solid #762d28 !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  color:#762d28 !important;
+  font:700 11px/1 Inter,"Segoe UI",Arial,sans-serif !important;
+  letter-spacing:.04em !important;
+  cursor:default !important;
+}
+.choose-button:hover{background:transparent !important;color:#762d28 !important}
+/* Griglia fluida: le card si adattano allo spazio disponibile */
+.products{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),250px)) !important;
+  grid-auto-rows:minmax(430px,auto) !important;
+  justify-content:center !important;
+}
+.product{
+  height:auto !important;
+  min-height:430px !important;
+}
+@media(max-width:760px){
+  .products{
+    grid-template-columns:minmax(0, min(100%, 340px)) !important;
+    grid-auto-rows:minmax(430px,auto) !important;
+  }
+  .product{min-height:430px !important}
+}
+
 </style>
 
 </head>
@@ -539,7 +579,7 @@ function selectCategory(i, featherEl){
  document.getElementById("catTitle").textContent=d.name;
  [...menu.querySelectorAll("button")].forEach((b,n)=>b.classList.toggle("active",n===i));
  products.innerHTML="";
- d.items.forEach((p,n)=>{const card=document.createElement("article");card.className="product";card.style.setProperty("--i",n);card.innerHTML='<div class="product-art"><img src="'+p[2]+'" alt="'+p[0]+'" loading="lazy"></div><h2>'+p[0]+'</h2><p class="product-spec">'+p[1]+'</p><p class="product-description">'+p[5]+'</p><a class="photo-credit" href="'+p[3]+'" target="_blank" rel="noopener">Foto: Wikimedia Commons · '+p[4]+'</a>';products.appendChild(card)});
+ d.items.forEach((p,n)=>{const card=document.createElement("article");card.className="product";card.style.setProperty("--i",n);card.innerHTML='<div class="product-art"><img src="'+p[2]+'" alt="'+p[0]+'" loading="lazy"></div><h2>'+p[0]+'</h2><p class="product-spec">'+p[1]+'</p><p class="product-description">'+p[5]+'</p><div class="product-price">Prezzo su richiesta</div><button type="button" class="choose-button">SCEGLI</button>';products.appendChild(card)});
  // Prima rendi effettivo lo stato iniziale (opacità 0 e card sotto il bordo),
  // poi attiva la classe: così il browser esegue davvero le transizioni CSS.
  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add("products-visible")));

@@ -582,6 +582,77 @@ html,body{background:#FEFEFE !important;color:#0C0B0B !important}
 .product{border-radius:20px !important}
 .product-art{margin-top:10px !important;border-radius:14px !important}
 
+
+/* Layout catalogo: scorre l'intera pagina, senza scrollbar interna */
+html,body{
+  width:100%;
+  height:auto !important;
+  min-height:100%;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  scrollbar-width:none;
+}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+.stage{
+  height:auto !important;
+  min-height:calc(100dvh - 42px);
+  overflow:visible !important;
+}
+.stage:after{
+  top:18% !important;
+  bottom:0 !important;
+  z-index:1 !important;
+}
+.catalogue{
+  overflow:visible !important;
+}
+.products{
+  overflow:visible !important;
+  grid-auto-rows:minmax(430px,auto) !important;
+  padding-top:22px !important;
+}
+.product{
+  border-radius:20px !important;
+}
+.product-art{
+  margin-top:10px !important;
+  border-radius:14px !important;
+}
+.product-art img{border-radius:14px !important}
+.stage.selected{
+  min-height:calc(100dvh - 42px);
+  padding:0 0 24px;
+}
+.stage.selected .catalogue{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:calc(100dvh - 150px);
+  margin:126px 2.4vw 0 !important;
+  transform:none !important;
+  opacity:1 !important;
+  pointer-events:auto !important;
+}
+.stage.selected .products{
+  overflow:visible !important;
+  align-content:start !important;
+}
+@media(max-width:760px){
+  .site-switch{max-height:none !important;overflow:visible !important}
+  .stage{min-height:calc(100dvh - 76px)}
+  .stage.selected .catalogue{
+    min-height:0;
+    margin:92px 3vw 0 !important;
+  }
+  .products{
+    overflow:visible !important;
+    padding:18px 0 24px !important;
+  }
+}
+
 </style>
 
 </head>

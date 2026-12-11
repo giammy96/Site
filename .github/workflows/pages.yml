@@ -35,6 +35,7 @@ jobs:
           cp modello-07.html _site/
           cp futuro.html _site/
           cp video.mp4 _site/video.mp4
+          cp a_mi_fai_un_video_che_.mp4 _site/a_mi_fai_un_video_che_.mp4
           cp magazzino.html _site/
           cp studio.html _site/
           cp signal.html _site/

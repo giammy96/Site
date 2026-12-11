@@ -85,7 +85,7 @@ body{margin:0;background:var(--deep);color:var(--white);font-family:Inter,"Segoe
   <img class="zoom-logo" src="./image.svg" alt="">
   <div class="zoom-shade"></div>
   <div class="story-copy"><div class="kicker">Una piuma. Un mondo di protezione.</div><h2>Qualunque tipo<br>di DPI.</h2><p>Dalla protezione della testa a quella delle mani, dagli occhi ai piedi: una selezione ampia di dispositivi per accompagnare ogni attività, ambiente e livello di rischio.</p></div>
-  <img class="business-photo" src="https://static.wixstatic.com/media/8c0ca4_15dd4f228bde428fb143d820a9cc6aa8~mv2.png/v1/fill/w_1000%2Ch_1000%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01/8c0ca4_15dd4f228bde428fb143d820a9cc6aa8~mv2.png" alt="Team di professionisti in magazzino con dispositivi di protezione individuale">
+  <video class="business-photo" id="presentationVideo" src="./a_mi_fai_un_video_che_.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Video di presentazione PAVONE"></video>
   <div class="story-end"><span>Protezione per ogni esigenza</span><strong>Scopri la gamma ↓</strong></div>
  </div>
 </section>
@@ -106,6 +106,7 @@ body{margin:0;background:var(--deep);color:var(--white);font-family:Inter,"Segoe
 <script>
 const story=document.getElementById('story');
 const grid=document.getElementById('dpiGrid');
+const presentationVideo=document.getElementById('presentationVideo');
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function updateStory(){
  const rect=story.getBoundingClientRect();
@@ -122,5 +123,7 @@ if(!reduce){window.addEventListener('scroll',updateStory,{passive:true});window.
 else{story.style.setProperty('--zoom','3.2');story.style.setProperty('--copy-opacity','1');story.style.setProperty('--photo-opacity','1')}
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)grid.classList.add('visible')}),{threshold:.12});
 observer.observe(grid);
+const videoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){presentationVideo.play().catch(()=>{});}else{presentationVideo.pause();}}),{threshold:.25});
+videoObserver.observe(presentationVideo);
 </script>
 </body></html>

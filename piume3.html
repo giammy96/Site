@@ -33,8 +33,14 @@ body{margin:0;background:var(--deep);color:var(--white);font-family:Inter,"Segoe
 .story-copy .kicker{color:#008FDC}
 .story-copy h2{font-size:clamp(36px,5vw,66px);line-height:.98;letter-spacing:-.055em;margin:15px 0}
 .story-copy p{font-size:15px;line-height:1.75;color:#53616a}
-.business-photo{position:absolute;z-index:4;right:7vw;top:50%;transform:translateY(-50%) translateX(40px);width:min(48vw,680px);height:min(68vh,620px);object-fit:contain;background:#071b2b;border-radius:22px;box-shadow:0 24px 60px #102d3d30;opacity:var(--photo-opacity,0);transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
-.story.show-content .business-photo{transform:translateY(-50%) translateX(0)}
+.business-photo{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#071b2b;border:0;border-radius:0;box-shadow:none;opacity:var(--photo-opacity,0);transform:none;transition:opacity .65s ease;pointer-events:none;will-change:opacity}
+.zoom-logo{z-index:3}
+.zoom-shade{z-index:2;background:linear-gradient(90deg,#061725c9 0%,#06172578 42%,#06172524 100%)}
+.story-copy{color:#fff}
+.story-copy .kicker{color:var(--yellow)}
+.story-copy p{color:#edf4f7}
+.story-end{color:#edf4f7}
+.story-end strong{color:var(--yellow)}
 .story-end{position:absolute;z-index:5;bottom:8vh;left:8vw;right:8vw;display:flex;align-items:center;justify-content:space-between;color:#63727a;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:var(--copy-opacity,0)}
 .story-end strong{color:#008FDC}
 .products-section{position:relative;padding:120px 7vw 140px;background:#071b2b;overflow:hidden}
@@ -62,8 +68,8 @@ body{margin:0;background:var(--deep);color:var(--white);font-family:Inter,"Segoe
  .story{height:320vh}.zoom-logo{width:150vw;height:74vh;transform:translate(-50%,-50%) scale(var(--zoom,1));transform-origin:67% 43%}
  .zoom-shade{background:linear-gradient(180deg,#f4f6f5e8 0%,#f4f6f5c9 45%,transparent 100%)}
  .story-copy{left:7vw;top:13vh;transform:none;width:86vw}.story-copy h2{font-size:42px;margin:9px 0}.story-copy p{font-size:13px;max-width:370px}
- .business-photo{right:7vw;top:auto;bottom:10vh;transform:translateY(25px);width:86vw;height:34vh;border-radius:16px}
- .story.show-content .business-photo{transform:translateY(0)}
+ .business-photo{inset:0;width:100%;height:100%;transform:none;border-radius:0;object-fit:cover}
+ .zoom-shade{background:linear-gradient(180deg,#061725a8 0%,#0617254d 50%,#0617259c 100%)}
  .story-end{left:7vw;right:7vw;bottom:4vh;font-size:8px}
  .products-section{padding:86px 6vw 90px}.section-head{margin-bottom:42px}.dpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dpi-card{min-height:245px;padding:17px 14px}.dpi-icon{height:76px;font-size:48px}.dpi-card h3{font-size:16px}.dpi-card p{font-size:11px}
  .closing{padding:48px 7vw;display:block}.closing h2{margin-bottom:25px}.closing a{display:inline-block}
@@ -110,14 +116,32 @@ const presentationVideo=document.getElementById('presentationVideo');
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scrollFrame=0;
 let videoReady=false;
-let lastVideoTime=-1;
+let targetVideoTime=0;
+let scrubFrame=0;
 
 function sizeStoryToVideo(){
  if(!Number.isFinite(presentationVideo.duration)||presentationVideo.duration<=0)return;
- // Circa un terzo di viewport di scorrimento per ogni secondo di filmato.
- const scrollLength=Math.max(window.innerHeight*1.2,presentationVideo.duration*window.innerHeight*.32);
+ // Una progressione più lunga offre più spazio alla rotella per ogni fotogramma.
+ const scrollLength=Math.max(window.innerHeight*1.5,presentationVideo.duration*window.innerHeight*.48);
  story.style.height=(scrollLength+window.innerHeight)+'px';
  updateStory();
+}
+function smoothVideoScrub(){
+ if(!videoReady||presentationVideo.seeking){scrubFrame=requestAnimationFrame(smoothVideoScrub);return}
+ const difference=targetVideoTime-presentationVideo.currentTime;
+ if(Math.abs(difference)<.012){
+  if(Math.abs(difference)>.001)try{presentationVideo.currentTime=targetVideoTime}catch(e){}
+  scrubFrame=0;
+  return;
+ }
+ // Interpolazione progressiva del timecode per evitare salti tra gli scroll event.
+ const nextTime=presentationVideo.currentTime+difference*.19;
+ try{presentationVideo.currentTime=nextTime}catch(e){}
+ scrubFrame=requestAnimationFrame(smoothVideoScrub);
+}
+function setVideoTarget(time){
+ targetVideoTime=Math.max(0,Math.min(presentationVideo.duration||0,time));
+ if(videoReady&&!scrubFrame)scrubFrame=requestAnimationFrame(smoothVideoScrub);
 }
 function updateStory(){
  const rect=story.getBoundingClientRect();
@@ -127,17 +151,9 @@ function updateStory(){
  const reveal=Math.max(0,Math.min(1,(progress-.27)/.28));
  story.style.setProperty('--zoom',zoom.toFixed(3));
  story.style.setProperty('--copy-opacity',reveal.toFixed(2));
- story.style.setProperty('--photo-opacity',Math.max(0,Math.min(1,(progress-.08)/.2)).toFixed(2));
- story.classList.toggle('show-content',progress>.08);
-
- // La posizione di scroll diventa il timecode del video: avanti e indietro.
- if(videoReady){
-  const target=progress*presentationVideo.duration;
-  if(Math.abs(target-lastVideoTime)>.035){
-   lastVideoTime=target;
-   try{presentationVideo.currentTime=target}catch(e){}
-  }
- }
+ story.style.setProperty('--photo-opacity',Math.max(0,Math.min(1,(progress-.035)/.13)).toFixed(2));
+ story.classList.toggle('show-content',progress>.035);
+ if(videoReady)setVideoTarget(progress*presentationVideo.duration);
 }
 function requestStoryUpdate(){
  if(scrollFrame)return;

@@ -3,24 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#000">
 <title>PAVONE — Piume 3</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:#000;overflow-x:hidden}
-html{scrollbar-width:none}
-html::-webkit-scrollbar{display:none}
-body::-webkit-scrollbar{display:none}
-#video-scroll{position:relative;width:100%;height:200vh;background:#000}
-#video-stage{position:sticky;top:0;width:100%;height:100svh;height:100dvh;overflow:hidden;background:#000}
+html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+#video-scroll{position:relative;width:100%;height:100vh;background:#000}
+#video-stage{position:sticky;top:0;width:100%;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:#000}
 #scroll-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#000}
-@media(orientation:portrait){#scroll-video{object-fit:contain}}
 </style>
 </head>
 <body>
 <main id="video-scroll">
  <div id="video-stage">
-  <video id="scroll-video" src="./a_mi_fai_un_video_che_.mp4" muted playsinline preload="auto" disablepictureinpicture aria-label="Video PAVONE controllato dallo scorrimento"></video>
+  <video id="scroll-video" src="./a_mi_fai_un_video_che_.mp4" muted autoplay playsinline preload="auto" disablepictureinpicture aria-label="Video PAVONE controllato dallo scorrimento"></video>
  </div>
 </main>
 <script>
@@ -28,53 +25,60 @@ const section=document.getElementById('video-scroll');
 const video=document.getElementById('scroll-video');
 let duration=0;
 let targetTime=0;
-let displayedTime=0;
-let raf=0;
-let lastSeek=0;
+let ready=false;
+let seekPending=false;
+let frame=0;
+let lastSeekAt=0;
 
-function resizeScrollTrack(){
+function updateScrollLength(){
  if(!duration)return;
- // Più distanza di scroll = controllo più preciso e movimento più fluido.
- section.style.height=(window.innerHeight+duration*window.innerHeight*.65)+'px';
- updateTarget();
+ section.style.height=(window.innerHeight+duration*window.innerHeight*.8)+'px';
+ updateFromScroll();
 }
-function updateTarget(){
+function updateFromScroll(){
  if(!duration)return;
  const rect=section.getBoundingClientRect();
- const distance=Math.max(1,section.offsetHeight-window.innerHeight);
- const progress=Math.max(0,Math.min(1,-rect.top/distance));
- targetTime=progress*duration;
- if(!raf)raf=requestAnimationFrame(scrub);
+ const maxScroll=Math.max(1,section.offsetHeight-window.innerHeight);
+ const progress=Math.max(0,Math.min(1,-rect.top/maxScroll));
+ targetTime=progress*Math.max(0,duration-.04);
+ if(ready&&!frame)frame=requestAnimationFrame(scrub);
 }
 function scrub(now){
- const delta=targetTime-displayedTime;
- displayedTime+=delta*.28;
- if(Math.abs(delta)<.012)displayedTime=targetTime;
- // Limita le richieste di seek per non sovraccaricare il decoder.
- if(now-lastSeek>32 && Math.abs(video.currentTime-displayedTime)>.045){
-  try{video.currentTime=Math.max(0,Math.min(duration,displayedTime));lastSeek=now}catch(e){}
- }
- if(Math.abs(targetTime-displayedTime)>.012){
-  raf=requestAnimationFrame(scrub);
- }else{
-  raf=0;
-  if(Math.abs(video.currentTime-targetTime)>.06){
-   try{video.currentTime=targetTime}catch(e){}
-  }
+ frame=0;
+ if(!ready)return;
+ // Non accumula richieste mentre il browser sta decodificando il fotogramma precedente.
+ if(!seekPending&&now-lastSeekAt>=45&&Math.abs(video.currentTime-targetTime)>.025){
+  seekPending=true;
+  lastSeekAt=now;
+  try{video.currentTime=targetTime}catch(e){seekPending=false}
  }
 }
 video.addEventListener('loadedmetadata',()=>{
  duration=video.duration;
- video.pause();
- displayedTime=0;
- video.currentTime=0;
- resizeScrollTrack();
+ updateScrollLength();
 });
-window.addEventListener('scroll',updateTarget,{passive:true});
-window.addEventListener('resize',resizeScrollTrack);
-if(video.readyState>=1){
+video.addEventListener('loadeddata',()=>{
+ // Avvia una volta il decoder per assicurarsi che il primo fotogramma sia realmente renderizzato.
+ video.play().then(()=>{video.pause();ready=true;video.currentTime=0;updateFromScroll()}).catch(()=>{
+  ready=true;
+  try{video.currentTime=0}catch(e){}
+  updateFromScroll();
+ });
+});
+video.addEventListener('seeked',()=>{
+ seekPending=false;
+ if(Math.abs(video.currentTime-targetTime)>.04&&!frame)frame=requestAnimationFrame(scrub);
+});
+video.addEventListener('error',()=>{
+ // In caso di errore di decodifica il browser espone il codice in console.
+ console.error('Impossibile caricare o decodificare il video PAVONE:',video.error);
+});
+window.addEventListener('scroll',updateFromScroll,{passive:true});
+window.addEventListener('resize',updateScrollLength);
+if(video.readyState>=2){
+ ready=true;
  duration=video.duration;
- resizeScrollTrack();
+ updateScrollLength();
 }
 </script>
 </body>

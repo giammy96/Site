@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#000000">
+<title>PAVONE — Piume 4</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+body{overscroll-behavior:none}
+#screen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:#000;overflow:hidden}
+#video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+@media (min-aspect-ratio:16/9){#video{object-fit:cover}}
+</style>
+</head>
+<body>
+<main id="screen">
+ <video id="video" src="./a_mi_fai_un_video_che_.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+</main>
+<script>
+(() => {
+ const video=document.getElementById('video');
+ const START=0.122;
+ const MARKERS=[2.870,4.172,7.988,7.807];
+ const SENSITIVITY=0.0032;
+ let ready=false,target=START,raf=0,seeking=false,lastSeek=0;
+ let position=0,stops=[START,...MARKERS],segments=[],totalDistance=0;
+
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function buildPath(){
+  segments=[];totalDistance=0;
+  stops.push(video.duration);
+  for(let i=0;i<stops.length-1;i++){
+   const distance=Math.abs(stops[i+1]-stops[i]);
+   segments.push({from:stops[i],to:stops[i+1],start:totalDistance,length:distance});
+   totalDistance+=distance;
+  }
+ }
+ function timeAtPosition(p){
+  if(p<=0)return stops[0];
+  for(const segment of segments){
+   if(p<=segment.start+segment.length || segment===segments[segments.length-1]){
+    const ratio=segment.length?clamp((p-segment.start)/segment.length,0,1):1;
+    return segment.from+(segment.to-segment.from)*ratio;
+   }
+  }
+  return video.duration;
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(render)}
+ function render(now){
+  raf=0;
+  if(!ready||seeking)return;
+  const current=video.currentTime||START,difference=target-current;
+  if(Math.abs(difference)<0.006)return;
+  const next=current+difference*0.36;
+  if(now-lastSeek>=30){
+   seeking=true;lastSeek=now;
+   try{video.currentTime=clamp(next,START,video.duration)}
+   catch(e){seeking=false}
+  }
+ }
+ function move(delta){
+  if(!ready)return;
+  position=clamp(position+delta*SENSITIVITY,0,totalDistance);
+  target=timeAtPosition(position);
+  schedule();
+ }
+ function initialize(){
+  if(ready||video.readyState<2||!Number.isFinite(video.duration))return;
+  ready=true;
+  buildPath();
+  position=0;
+  target=START;
+  video.currentTime=START;
+ }
+ video.addEventListener('loadedmetadata',initialize);
+ video.addEventListener('loadeddata',initialize);
+ video.addEventListener('canplay',initialize);
+ video.addEventListener('seeked',()=>{
+  seeking=false;
+  if(ready&&Math.abs(target-video.currentTime)>0.01)schedule();
+ });
+ video.addEventListener('error',()=>console.error('Errore caricamento video Piume 4',video.error));
+ window.addEventListener('wheel',event=>{
+  event.preventDefault();
+  move(clamp(event.deltaY,-180,180));
+ },{passive:false});
+ let touchY=null;
+ window.addEventListener('touchstart',event=>{
+  if(event.touches.length===1)touchY=event.touches[0].clientY;
+ },{passive:true});
+ window.addEventListener('touchmove',event=>{
+  if(touchY===null||!ready)return;
+  event.preventDefault();
+  const y=event.touches[0].clientY,delta=touchY-y;
+  touchY=y;
+  move(delta*1.7);
+ },{passive:false});
+ window.addEventListener('touchend',()=>{touchY=null},{passive:true});
+ if(video.readyState>=2)initialize();
+})();
+</script>
+</body>
+</html>

@@ -60,9 +60,10 @@ button.active{background:#008fdc;border-color:#008fdc}
  const hintEl=document.getElementById('hint');
  const markerButtons=[...document.querySelectorAll('[data-marker]')];
  const FPS=30; // riferimento per il numero di frame mostrato nel debug
+ const START_TIME=0.122; // taglia tutto ciò che precede questo istante
  const sensitivity=0.0032;
  let ready=false, target=0, raf=0, seeking=false, lastSeek=0;
- let markers=[null,null,null], pointMode=false, pathPosition=0, pathLength=0;
+ let markers=[2.870,4.172,7.988], pointMode=false, pathPosition=0, pathLength=0;
 
  const fmt=t=>{
   if(!Number.isFinite(t))return '--:--.---';
@@ -112,14 +113,14 @@ button.active{background:#008fdc;border-color:#008fdc}
    pathPosition=clamp(pathPosition+delta*sensitivity,0,pathLength);
    target=timeAtPath(pathPosition);
   }else{
-   target=clamp(target+delta*sensitivity,0,video.duration||0);
+   target=clamp(target+delta*sensitivity,START_TIME,video.duration||START_TIME);
   }
   schedule();
  }
  function initialize(){
   if(ready||video.readyState<2||!Number.isFinite(video.duration))return;
-  ready=true;target=video.currentTime=0;
-  statusEl.textContent='Video pronto · '+fmt(video.duration);
+  ready=true;target=START_TIME;video.currentTime=START_TIME;
+  statusEl.textContent='Video pronto · inizio tagliato a '+fmt(START_TIME)+' · punti A/B/C già impostati';
  }
  video.addEventListener('loadedmetadata',()=>{durationEl.textContent=fmt(video.duration);initialize()});
  video.addEventListener('loadeddata',initialize);
@@ -158,7 +159,7 @@ button.active{background:#008fdc;border-color:#008fdc}
   const y=e.touches[0].clientY,delta=touchY-y;touchY=y;
   const movement=delta*sensitivity*1.7;
   if(pointMode){pathPosition=clamp(pathPosition+movement,0,pathLength);target=timeAtPath(pathPosition)}
-  else target=clamp(target+movement,0,video.duration||0);
+  else target=clamp(target+movement,START_TIME,video.duration||START_TIME);
   schedule();
  },{passive:false});
  window.addEventListener('touchend',()=>{touchY=null},{passive:true});

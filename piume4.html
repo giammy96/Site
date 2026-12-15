@@ -43,7 +43,8 @@ body{overscroll-behavior:none}
  const MARKERS=[2.870,4.172,7.988,7.807];
  const SENSITIVITY=0.0032;
  let ready=false,target=START,raf=0,seeking=false,lastSeek=0;
- let position=0,stops=[START,...MARKERS],segments=[],totalDistance=0;\n const panels=[...document.querySelectorAll('.product-panel')];
+ let position=0,stops=[START,...MARKERS],segments=[],totalDistance=0;
+ const panels=[...document.querySelectorAll('.product-panel')];
 
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
  function buildPath(){

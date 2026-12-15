@@ -1,124 +1,21 @@
-<!doctype html>
-<html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#000000">
-<title>PAVONE — Piume 4</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
-body{overscroll-behavior:none}
-#screen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:#000;overflow:hidden}
-#video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-@media (min-aspect-ratio:16/9){#video{object-fit:cover}}
-
-#products-layer{position:fixed;z-index:4;left:0;right:0;bottom:0;padding:24px clamp(14px,4vw,56px) 28px;display:flex;justify-content:center;pointer-events:none}
-.product-panel{position:absolute;left:clamp(14px,4vw,56px);right:clamp(14px,4vw,56px);bottom:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,18px);max-width:1120px;margin:auto;opacity:0;visibility:hidden;transform:translateY(110%);transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .55s,visibility .55s}
-.product-panel.active{opacity:1;visibility:visible;transform:translateY(0)}
-.product-tile{min-width:0;padding:clamp(9px,1.4vw,16px);border:1px solid #ffffffa8;border-radius:17px;background:rgba(255,255,255,.94);box-shadow:0 12px 35px #0003;display:grid;grid-template-columns:minmax(65px,34%) 1fr;align-items:center;gap:12px;backdrop-filter:blur(14px)}
-.product-tile img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:10px;background:#f4f5f4}
-.product-tile h2{margin:0 0 5px;color:#0c0b0b;font:700 clamp(12px,1.25vw,17px)/1.2 Inter,"Segoe UI",Arial,sans-serif}
-.product-tile p{margin:0;color:#46545a;font:clamp(10px,1vw,12px)/1.4 Inter,"Segoe UI",Arial,sans-serif}
-.product-kicker{display:block;margin-bottom:5px;color:#008fdc;font:700 9px/1.2 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
-@media(max-width:650px){
- #products-layer{padding:12px 10px 14px}
- .product-panel{left:10px;right:10px;bottom:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .product-tile{grid-template-columns:62px 1fr;gap:8px;padding:8px;border-radius:12px}
- .product-tile:last-child{display:none}
- .product-tile h2{font-size:11px}
- .product-tile p{font-size:9px}
- .product-kicker{font-size:8px}
-}
-</style>
-</head>
-<body>
-<main id="screen">
- <video id="video" src="./a_mi_fai_un_video_che_.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
-</main>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#000"><title>PAVONE — Piume 4</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}body{overscroll-behavior:none}#screen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;background:#000}#video{display:block;width:100%;height:100%;object-fit:contain;background:#000}@media(min-aspect-ratio:16/9){#video{object-fit:cover}}
+#products{position:fixed;inset:auto 0 0;z-index:5;pointer-events:none}.panel{position:absolute;bottom:22px;left:clamp(12px,4vw,55px);right:clamp(12px,4vw,55px);max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;opacity:0;visibility:hidden;transform:translateY(120%);transition:transform .65s cubic-bezier(.16,1,.3,1),opacity .4s,visibility .4s}.panel.active{opacity:1;visibility:visible;transform:translateY(0)}.tile{min-width:0;min-height:110px;padding:14px;border:1px solid #ffffffad;border-radius:16px;background:#fffffff2;box-shadow:0 12px 35px #0005;display:flex;align-items:center;gap:12px;backdrop-filter:blur(12px)}.ico{flex:0 0 58px;width:58px;height:58px;border-radius:13px;background:#e8f5fb;display:grid;place-items:center;font-size:30px}.kicker{display:block;color:#008fdc;font:700 9px system-ui;letter-spacing:.13em;text-transform:uppercase;margin-bottom:5px}.tile h2{margin:0 0 5px;color:#0c0b0b;font:700 clamp(12px,1.2vw,16px)/1.2 system-ui}.tile p{margin:0;color:#46545a;font:clamp(10px,1vw,12px)/1.35 system-ui}
+@media(max-width:650px){.panel{left:9px;right:9px;bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tile{min-height:78px;padding:8px;gap:7px;border-radius:11px}.ico{flex-basis:40px;width:40px;height:40px;font-size:21px;border-radius:8px}.tile h2{font-size:11px}.tile p{font-size:9px}.kicker{font-size:8px}.tile:last-child{display:none}}
+</style></head><body><main id="screen"><video id="video" src="./a_mi_fai_un_video_che_.mp4" muted playsinline preload="auto" disablepictureinpicture></video></main><div id="products">
+<section class="panel"><article class="tile"><div class="ico">🧤</div><div><span class="kicker">Protezione</span><h2>Guanti da lavoro</h2><p>Protezione e presa professionale.</p></div></article><article class="tile"><div class="ico">🥽</div><div><span class="kicker">Protezione</span><h2>Occhiali protettivi</h2><p>Sicurezza per gli occhi.</p></div></article><article class="tile"><div class="ico">🦺</div><div><span class="kicker">Protezione</span><h2>Abbigliamento tecnico</h2><p>Soluzioni per il lavoro.</p></div></article></section>
+<section class="panel"><article class="tile"><div class="ico">🔧</div><div><span class="kicker">Utensileria</span><h2>Utensili manuali</h2><p>Attrezzatura da officina.</p></div></article><article class="tile"><div class="ico">🪛</div><div><span class="kicker">Utensileria</span><h2>Inserti e punte</h2><p>Accessori per lavorazioni precise.</p></div></article><article class="tile"><div class="ico">🧰</div><div><span class="kicker">Utensileria</span><h2>Attrezzatura</h2><p>Strumenti per la manutenzione.</p></div></article></section>
+<section class="panel"><article class="tile"><div class="ico">💨</div><div><span class="kicker">Pneumatica</span><h2>Raccordi pneumatici</h2><p>Connessioni per impianti aria.</p></div></article><article class="tile"><div class="ico">🔩</div><div><span class="kicker">Pneumatica</span><h2>Tubi e accessori</h2><p>Componenti per linee aria.</p></div></article><article class="tile"><div class="ico">⚙️</div><div><span class="kicker">Pneumatica</span><h2>Valvole</h2><p>Controllo dei fluidi.</p></div></article></section>
+<section class="panel"><article class="tile"><div class="ico">⭕</div><div><span class="kicker">Tenuta</span><h2>Guarnizioni</h2><p>Elementi di tenuta industriali.</p></div></article><article class="tile"><div class="ico">🛠️</div><div><span class="kicker">Oleodinamica</span><h2>Componenti idraulici</h2><p>Ricambi per impianti.</p></div></article><article class="tile"><div class="ico">🔗</div><div><span class="kicker">Tenuta</span><h2>O-ring e tenute</h2><p>Soluzioni per applicazioni tecniche.</p></div></article></section>
+<section class="panel"><article class="tile"><div class="ico">⚙️</div><div><span class="kicker">Trasmissione</span><h2>Cuscinetti</h2><p>Componenti per rotazione.</p></div></article><article class="tile"><div class="ico">🔄</div><div><span class="kicker">Trasmissione</span><h2>Supporti</h2><p>Supporti e accessori.</p></div></article><article class="tile"><div class="ico">🔩</div><div><span class="kicker">Componenti</span><h2>Minuteria tecnica</h2><p>Fissaggi e ricambi.</p></div></article></section></div>
 <script>
-(() => {
- const video=document.getElementById('video');
- const START=0.122;
- const MARKERS=[2.870,4.172,7.988,7.807];
- const SENSITIVITY=0.0032;
- let ready=false,target=START,raf=0,seeking=false,lastSeek=0;
- let position=0,stops=[START,...MARKERS],segments=[],totalDistance=0;
- const panels=[...document.querySelectorAll('.product-panel')];
-
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- function buildPath(){
-  segments=[];totalDistance=0;
-  stops.push(video.duration);
-  for(let i=0;i<stops.length-1;i++){
-   const distance=Math.abs(stops[i+1]-stops[i]);
-   segments.push({from:stops[i],to:stops[i+1],start:totalDistance,length:distance});
-   totalDistance+=distance;
-  }
- }
- function timeAtPosition(p){
-  if(p<=0)return stops[0];
-  for(const segment of segments){
-   if(p<=segment.start+segment.length || segment===segments[segments.length-1]){
-    const ratio=segment.length?clamp((p-segment.start)/segment.length,0,1):1;
-    return segment.from+(segment.to-segment.from)*ratio;
-   }
-  }
-  return video.duration;
- }
- function schedule(){if(!raf)raf=requestAnimationFrame(render)}
- function render(now){
-  raf=0;
-  if(!ready||seeking)return;
-  const current=video.currentTime||START,difference=target-current;
-  if(Math.abs(difference)<0.006)return;
-  const next=current+difference*0.36;
-  if(now-lastSeek>=30){
-   seeking=true;lastSeek=now;
-   try{video.currentTime=clamp(next,START,video.duration)}
-   catch(e){seeking=false}
-  }
- }
- function move(delta){
-  if(!ready)return;
-  position=clamp(position+delta*SENSITIVITY,0,totalDistance);
-  target=timeAtPosition(position);
-  schedule();
- }
- function initialize(){
-  if(ready||video.readyState<2||!Number.isFinite(video.duration))return;
-  ready=true;
-  buildPath();
-  position=0;
-  target=START;
-  video.currentTime=START;
- }
- video.addEventListener('loadedmetadata',initialize);
- video.addEventListener('loadeddata',initialize);
- video.addEventListener('canplay',initialize);
- video.addEventListener('seeked',()=>{
-  seeking=false;
-  if(ready&&Math.abs(target-video.currentTime)>0.01)schedule();
- });
- video.addEventListener('error',()=>console.error('Errore caricamento video Piume 4',video.error));
- window.addEventListener('wheel',event=>{
-  event.preventDefault();
-  move(clamp(event.deltaY,-180,180));
- },{passive:false});
- let touchY=null;
- window.addEventListener('touchstart',event=>{
-  if(event.touches.length===1)touchY=event.touches[0].clientY;
- },{passive:true});
- window.addEventListener('touchmove',event=>{
-  if(touchY===null||!ready)return;
-  event.preventDefault();
-  const y=event.touches[0].clientY,delta=touchY-y;
-  touchY=y;
-  move(delta*1.7);
- },{passive:false});
- window.addEventListener('touchend',()=>{touchY=null},{passive:true});
- if(video.readyState>=2)initialize();
-})();
-</script>
-</body>
-</html>
+(()=>{const video=document.getElementById('video'),panels=[...document.querySelectorAll('.panel')],START=.122,MARKERS=[2.870,4.172,7.988,7.807],STAGE_SCROLL=850;let ready=false,progress=0,target=START,raf=0,seeking=false,lastSeek=0,duration=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const points=()=>[START,...MARKERS,duration];
+function timeAt(p){const i=clamp(Math.floor(p),0,4),f=clamp(p-i,0,1),a=points();return a[i]+(a[i+1]-a[i])*f}
+function panelsUpdate(){const active=progress<.015?-1:clamp(Math.floor(progress),0,4);panels.forEach((p,i)=>p.classList.toggle('active',i===active))}
+function schedule(){if(!raf)raf=requestAnimationFrame(render)}
+function render(now){raf=0;if(!ready||seeking)return;const d=target-video.currentTime;if(Math.abs(d)<.006)return;if(now-lastSeek>24){lastSeek=now;seeking=true;try{video.currentTime=clamp(video.currentTime+d*.42,START,duration)}catch(e){seeking=false}}}
+function move(delta){if(!ready)return;progress=clamp(progress+delta/STAGE_SCROLL,0,5);target=timeAt(progress);panelsUpdate();schedule()}
+function init(){if(ready||video.readyState<2||!Number.isFinite(video.duration))return;duration=video.duration;ready=true;progress=0;target=START;video.currentTime=START;panelsUpdate()}
+video.addEventListener('loadedmetadata',init);video.addEventListener('loadeddata',init);video.addEventListener('canplay',init);video.addEventListener('seeked',()=>{seeking=false;if(ready&&Math.abs(target-video.currentTime)>.01)schedule()});video.addEventListener('error',()=>console.error('Errore video Piume 4',video.error));
+window.addEventListener('wheel',e=>{e.preventDefault();move(clamp(e.deltaY,-180,180))},{passive:false});let touchY=null;window.addEventListener('touchstart',e=>{if(e.touches.length===1)touchY=e.touches[0].clientY},{passive:true});window.addEventListener('touchmove',e=>{if(touchY===null||!ready)return;e.preventDefault();const y=e.touches[0].clientY,d=touchY-y;touchY=y;move(d*1.35)},{passive:false});window.addEventListener('touchend',()=>{touchY=null},{passive:true});if(video.readyState>=2)init()})();
+</script></body></html>
